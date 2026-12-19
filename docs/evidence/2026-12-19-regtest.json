@@ -1,0 +1,119 @@
+{
+  "gateCommit": "f409c965cb8065a4baafafc10f00881f823dc3c1",
+  "network": "regtest",
+  "actionPolicy": "account-creation.standard.v1",
+  "host": "macOS arm64",
+  "toolchain": {
+    "bun": "1.4.2",
+    "node": "24.13.0",
+    "typescript": "5.9.3",
+    "rustc": "1.91.1"
+  },
+  "hydra": {
+    "version": "0.12.0",
+    "commit": "8eca024bde6c2de74620dce2f9cc7fb9a544c5c0"
+  },
+  "bitcoinCore": {
+    "version": "31.1",
+    "archiveSha256": "16a097c09fbd7eb78b240ce1dae123663ea2e5e377cfd6a951e71e227e23cf2f"
+  },
+  "runs": [
+    {
+      "mode": "simulated-serial",
+      "startUtc": "2026-12-19T22:52:59Z",
+      "endUtc": "2026-12-19T22:54:55Z",
+      "exitCode": 0,
+      "journey": {
+        "seconds": 60,
+        "renewals": 1,
+        "realSharesAcknowledgedBeforeSynthetic": 42,
+        "leaseWindowsWithAcknowledgedShares": 2,
+        "minerAccepted": 48,
+        "minerRejected": 0,
+        "redemptionStatus": 200,
+        "replayStatus": 401,
+        "verifiedProgressFromRealShares": "42",
+        "newTip": {
+          "reconnects": 0,
+          "staleAnswered": 1,
+          "realSharesCreditedAfterTip": 5
+        },
+        "delivery": {
+          "acknowledgedLeaseWindows": 2,
+          "realAcknowledged": 47,
+          "syntheticAcknowledged": 1,
+          "refused": 1,
+          "pending": 0,
+          "refusedAsChallengeSatisfied": 1
+        },
+        "portReleased": true,
+        "restoration": "challenge_satisfied",
+        "restorationConfirmedAfterMilliseconds": 35002
+      },
+      "jobAdmission": {
+        "relayed": 4,
+        "admitted": 4,
+        "failedAdmissions": 0,
+        "admittedNotRelayed": 0,
+        "unadmittedRelayed": 0
+      },
+      "binarySha256": {
+        "gate-authority": "7261dce63611b5054c4c6e6ad3d784b33886e497f36e2a7836a5c69a4198ae40",
+        "pool-adapter": "3ca7a3d89f52e2151ca0dfddd93f54e217c41a7bf4a5ea0dea7304e7f1e61e25",
+        "reference-service": "8f94c110c2bfbe453a01f951b43ed69054d2bac35c89905a4955a31b747a6532",
+        "production-path-rehearsal": "f656a7f8634100b652e0251811daa81b9e0e7386ee066fd6d471ba4c52e79963",
+        "p2poolv2": "519da3afb56fbba9aacf661c3010fcf72cf92b342c34d8d6bfd48235e47a5e8d"
+      }
+    },
+    {
+      "mode": "standard-stratum-v1",
+      "startUtc": "2026-12-19T22:55:07Z",
+      "endUtc": "2026-12-19T22:57:13Z",
+      "exitCode": 0,
+      "journey": {
+        "seconds": 81,
+        "renewals": 1,
+        "realSharesAcknowledgedBeforeSynthetic": 42,
+        "leaseWindowsWithAcknowledgedShares": 2,
+        "minerAccepted": 158,
+        "minerRejected": 0,
+        "redemptionStatus": 200,
+        "replayStatus": 401,
+        "verifiedProgressFromRealShares": "42",
+        "newTip": {
+          "reconnects": 0,
+          "staleAnswered": 1,
+          "realSharesCreditedAfterTip": 5
+        },
+        "delivery": {
+          "acknowledgedLeaseWindows": 2,
+          "realAcknowledged": 48,
+          "syntheticAcknowledged": 1,
+          "refused": 110,
+          "pending": 0,
+          "refusedAsChallengeSatisfied": 110
+        },
+        "settingsShown": [
+          false,
+          true,
+          false
+        ],
+        "cutOffAfterRedemptionSeconds": 56
+      },
+      "jobAdmission": {
+        "relayed": 9,
+        "admitted": 9,
+        "failedAdmissions": 0,
+        "admittedNotRelayed": 0,
+        "unadmittedRelayed": 0
+      },
+      "binarySha256": {
+        "gate-authority": "a8e339022a6963511efb26f12c4461a7783f53c7368f21209ae30dbf11399ec3",
+        "pool-adapter": "175a3fa334bbfbedfe610c4a4c6a4c933b346e32410aa870bc368a83a40478c3",
+        "reference-service": "475d8efc8c50ab1ec3ca1cae08bb3c4e92f02d4d1d9ac6967aff366447e23f0a",
+        "production-path-rehearsal": "7ee095a33e5aba310e7621812e0dd4e126ebab2dfc7ab184bf546f14deaf3e94",
+        "p2poolv2": "5621e99e4209667536f0838619b01977c5d063be72583a4d89426de9499027c5"
+      }
+    }
+  ]
+}

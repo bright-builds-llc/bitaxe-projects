@@ -4,7 +4,7 @@
 
 ## Candidate revisions
 
-**M0 · 2026-12-19 · Open.** The [Gate follow-up](#gate-follow-up-on-2026-12-19) passed software CI. End-to-end compatibility remains open. This table preserves the original comparison of the published default branches.
+**M0 · 2026-12-19 · Open.** The [Gate follow-up](#gate-follow-up-on-2026-12-19) passed software CI and [both regtest journeys](#regtest-rehearsals-on-2026-12-19). Physical device compatibility remains open. This table preserves the original comparison of the published default branches.
 
 | Component             | Candidate                                                                                                                       | Evidence                                                                                                                                                                                                                                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,7 +24,30 @@
 
 The delay and invalid vector were temporary test inputs. Local `bun run verify` passed with four Rust test threads after an initial PostgreSQL connection error. The affected suite passed separately on retry. The full run counted 495 Rust and 1,588 Bun tests passed. The two Hydra integration cases require their separate runner.
 
-[GitHub Verify](https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/50547338281) passed on Linux for the new Gate candidate. The Client, Gate Authority, Pool Adapter and Relying Service profiles all ran and passed. The browser tests used a simulated serial device. Physical board behavior and the separate regtest rehearsals remain unverified for this pair.
+[GitHub Verify](https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/50547338281) passed on Linux for the new Gate candidate. The Client, Gate Authority, Pool Adapter and Relying Service profiles all ran and passed. The browser tests used a simulated serial device. That workflow does not run the standalone regtest rehearsals or qualify hardware.
+
+### Regtest rehearsals on 2026-12-19
+
+**Both software journeys passed.** The [Gate runner](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/f409c965cb8065a4baafafc10f00881f823dc3c1/scripts/rehearse-production-path.sh) ran twice from a clean checkout of `f409c96` on macOS arm64. Each run started an isolated regtest stack with Bitcoin Core 31.1, patched Hydra 0.12.0, PostgreSQL, the Gate Authority, Pool Adapter and reference service. Both used test keys and `account-creation.standard.v1`.
+
+| Observed result                                               | Simulated serial | Standard Stratum V1 |
+| ------------------------------------------------------------- | ---------------: | ------------------: |
+| Runner exit code                                              |                0 |                   0 |
+| Browser journey duration                                      |             60 s |                81 s |
+| Renewals / lease windows with acknowledged shares             |            1 / 2 |               1 / 2 |
+| Jobs relayed with matching admission                          |           4 of 4 |              9 of 9 |
+| Real shares credited at the first check after a new tip       |                5 |                   5 |
+| Real shares acknowledged at final read                        |               47 |                  48 |
+| Additional shares refused because the challenge was satisfied |                1 |                 110 |
+| Pending deliveries at final read                              |                0 |                   0 |
+| Redemption / replay HTTP status                               |        200 / 401 |           200 / 401 |
+
+Both CPU miners produced real regtest shares and advanced Verified Progress. Each lease survived a new Bitcoin tip with one stale response and no reconnect. The [browser driver](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/f409c965cb8065a4baafafc10f00881f823dc3c1/scripts/run-production-path-rehearsal.mjs) then requested **one synthetic share per run** to cross the work threshold. Neither run demonstrates completion from real shares alone.
+
+- **Simulated serial** — `bash scripts/rehearse-production-path.sh` confirmed restoration with reason `challenge_satisfied` after 35,002 ms. The CPU miner stopped and the simulated port was released.
+- **Standard Stratum V1** — `bash scripts/rehearse-production-path.sh --standard-worker` showed and withdrew temporary settings. The Pool Adapter cut off the worker 56 seconds after redemption. The pool accepted 158 shares in total. The Gate acknowledged 48 and refused credit for the other 110. The operator remains responsible for restoring the worker's ordinary pool settings.
+
+The [sanitized results](evidence/2026-12-19-regtest.json) include UTC run times, tool versions and separate binary digests for each build. The binaries differed across runs at the same source revision. See the [pinned sources and patch hashes](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/f409c965cb8065a4baafafc10f00881f823dc3c1/integration/hydra-solo/provenance.json). These runs used the existing single-destination test profile. They do not establish split payouts, mainnet behavior, physical device restoration or email delivery.
 
 ### Historical evidence
 
