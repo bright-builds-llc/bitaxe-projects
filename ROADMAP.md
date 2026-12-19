@@ -60,7 +60,7 @@ Record the term, exact work requirement, grace period and effect of early or lat
 
 ## P1 Prove independent solo mining
 
-Start by assessing Hydra's ability to isolate two payout identities. Decide the engine and ownership of shared patches before creating the standalone pool repository. Specify headless acceptance, missing-address behavior and rounding before admitting split jobs.
+The [two-client Hydra investigation](docs/research/hydra-solo-payouts.md) found that both first jobs paid the bootstrap address, even at 210 basis points. Next, test a per-session solo payout mode on regtest. Maintain the engine changes in our own Hydra fork. Keep the Gate’s existing patch set reproducible and defer upstream PRs. Specify headless acceptance, missing-address behavior and rounding before admitting split jobs.
 
 - [ ] Keep the current zero-fee profile reproducible. Add separate vectors for the [published reward policy](README.md#solo-reward-policy), including fractional satoshis and changes of policy revision.
 - [ ] On a controlled test network, produce blocks for two different miners and inspect the actual coinbase outputs, including transaction fees. Swap destinations, alter a fee and reject an invalid proposal before work reaches a miner.
