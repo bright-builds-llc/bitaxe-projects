@@ -14,6 +14,8 @@ This repository coordinates the open-source Bitcoin Work Gate, miner firmware, h
 
 ## Start here
 
+With the three existing repositories checked out side by side, run [`just status` and `just doctor`](ORCHESTRATION.md#start-from-the-workspace) here to inspect local revisions and prerequisites.
+
 Our first milestone is to [reproduce a working Gate and firmware combination](docs/compatibility.md#candidate-revisions). The first hosted demonstration will take a user from proof of work through verified signup to a live dashboard with USB disconnected.
 
 | If you want to…                                      | Read                                                   |

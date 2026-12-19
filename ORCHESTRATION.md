@@ -6,21 +6,27 @@ Use this repository to answer three questions. Which user journey is changing? W
 
 ## Start from the workspace
 
-Keep repositories as sibling checkouts. Run these read-only commands from `bitaxe-projects` to see branch, local changes, exact revision and the remote default branch. The last command needs GitHub access.
+Keep `bitaxe-projects`, `bitaxe-turnstile-system` and `bitaxe-esp-miner-c` as sibling checkouts. From anywhere inside the coordination repository, use Just, Bun and Git to inspect the workspace.
 
-```bash
-(
-  set -euo pipefail
-  for repo in . ../bitaxe-turnstile-system ../bitaxe-esp-miner-c; do
-    printf '\n%s\n' "$repo"
-    git -C "$repo" status --short --branch
-    git -C "$repo" rev-parse HEAD
-    git -C "$repo" ls-remote --symref origin HEAD
-  done
-)
+```sh
+just status
+just doctor
 ```
 
-Read each checkout's own instructions before changing it. A working branch may contain an upstream merge in progress. For a pinned run, use a clean disposable checkout of each selected commit with its own dependencies. Leave an occupied working tree alone. Avoid linking a build to whatever happens to be checked out next door.
+Both commands are read-only. They use locally cached Git refs and never fetch, switch branches, install tools, build firmware or access hardware. They leave other contributors' worktrees in place. The output includes branch names and commit IDs but omits changed filenames, remote URLs and tool diagnostics.
+
+| Command       | How to interpret the result                                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `just status` | Each row gives the branch, abbreviated commit, dirty state and upstream divergence. `+2 -1` means two commits ahead and one behind. A different cached default is compared separately.           |
+| `just doctor` | Adds Gate build tools, the browser runner, Chrome, Docker daemon access, firmware host-test tools, libsodium and yyjson. ESP-IDF and macOS arm64 rehearsal support are optional for host checks. |
+
+A missing, unreadable or uninitialized checkout fails either command. Dirty trees, detached HEAD, branch drift and unknown defaults are informational. Doctor returns a failure for missing required prerequisites and prints warnings for optional ones. It checks tool availability. For exact versions and test results, use the [verification sequence](docs/compatibility.md#verification-sequence).
+
+A cached comparison can be stale. When ready to synchronize a particular checkout, coordinate with its owner and use that repository's normal sync workflow. If the team is working in a sibling, leave its branch and index alone.
+
+Run `bun test scripts/workspace.test.ts` to exercise both recipes against isolated temporary Git repositories. No sibling checkout, daemon or hardware is needed for those tests.
+
+Read each checkout's own instructions before changing it. For a pinned run, use a clean disposable checkout of each selected commit with its own dependencies. Avoid linking a build to whatever happens to be checked out next door.
 
 When a new component is ready for implementation, confirm its public name, owner and license. Create its own Git root, adopt Bright Builds using the [local setup guidance](AGENTS.md#repo-local-guidance), publish a minimal testable contract and add it to the [ownership table](ARCHITECTURE.md#who-owns-each-decision). Use synthetic examples in public materials. Design work can stay here until implementation begins.
 
@@ -50,15 +56,14 @@ For a deployed regression, pause affected new work and restore the last compatib
 
 ## Automation plan
 
-The commands above and the component entry points in the [verification sequence](docs/compatibility.md#verification-sequence) work today. The following are proposed interfaces. There is no shared task runner yet.
+Stage 1 is available above. These later stages are proposals.
 
 | Stage | Proposed command                           | Acceptance condition                                                                                                                        |
 | ----- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | `just status` and `just doctor`            | Report missing or dirty checkouts, default-branch drift and prerequisites without changing files or printing secrets.                       |
 | 2     | `just compatibility`                       | Read selected revisions and fixture mappings, detect missing or changed vectors and report untested boundaries.                             |
 | 3     | `just verify`                              | Delegate to component checks, show a result per role and preserve nonzero exits. Never report a skipped check as passed.                    |
 | 4     | `just up`, `just test-e2e` and `just down` | Reuse the Gate's regtest harness, add the management app and test mailbox when available, and tear down only resources started by this run. |
 
-Start with a read-only inventory. Add a machine-readable revision manifest when the first repeated comparison needs automation. Keep human conclusions and limitations with the run evidence. Derive summaries from it.
+Add a machine-readable revision manifest when the first repeated comparison needs automation. Keep human conclusions and limitations with the run evidence. Derive summaries from it.
 
 **CI plan.** Component CI owns fast tests and published contracts. Coordination CI can check links, pinned fixtures and software journeys against a selected revision set. Run heavier rehearsals on compatible hosts. Keep live hardware, signing credentials and production data out of untrusted pull requests. A local rehearsal must never silently select a real pool, send real email or flash a miner.
