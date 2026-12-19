@@ -12,17 +12,20 @@
 
 This repository coordinates the open-source Bitcoin Work Gate, miner firmware, hosted fleet management, and an independently usable Bitcoin mining pool. It records product decisions and cross-repository acceptance tests. The services and firmware live in separate repositories.
 
+## Start here
+
+Our first milestone is to [reproduce a working Gate and firmware combination](docs/compatibility.md#candidate-revisions). The first hosted demonstration will take a user from proof of work through verified signup to a live dashboard with USB disconnected.
+
+| If you want to…                                      | Read                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------ |
+| Understand which repository owns a change            | [Architecture and service boundaries](ARCHITECTURE.md) |
+| Pick the next deliverable and check its dependencies | [Roadmap and acceptance criteria](ROADMAP.md)          |
+| Coordinate several checkouts or plan a rollout       | [Cross-repository workflow](ORCHESTRATION.md)          |
+| Find tested revisions, failures and evidence gaps    | [Compatibility record](docs/compatibility.md)          |
+
 ## Ownership
 
-| Repository                         | Responsibility                                                                              | Status            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------- | ----------------- |
-| `bitaxe-projects`                  | Shared roadmap, integration scenarios and evidence of compatible versions                   | Coordination home |
-| `bitaxe-turnstile-system`          | Bitcoin Work Gate (BWG), Gate Authority, browser SDK, Pool Adapter and conformance fixtures | Existing          |
-| `bitaxe-esp-miner-c`               | Reference firmware, local device identity, work leases and restoration of ordinary mining   | Existing          |
-| `bitaxe-worker-management`         | First hosted product, accounts, pairing, Device Relay, telemetry and account subscriptions  | Planned           |
-| `bitcoin-solo-pool` (working name) | Standalone pool deployment, engine integration, payout policies and operational tests       | Proposed          |
-
-Keep versioned interfaces and shared test fixtures with their producers. For each cross-repository change, link the owning tasks here and record the tested revisions, configuration, board and result together. A new firmware build needs its own evidence.
+The [ownership table](ARCHITECTURE.md#who-owns-each-decision) maps each component to its repository and separates current implementations from proposals.
 
 Publish source, build instructions, example configuration and reproducible tests wherever possible. Preserve upstream notices and document licenses per component. Use synthetic examples. Keep operator keys, private infrastructure settings and user records outside public repositories.
 
@@ -53,25 +56,19 @@ For every block found under the initial policy, pay **97.9% to the miner and 2.1
 
 ### Work before email
 
-1. Start an anonymous signup attempt. The management backend requests a challenge for one opaque action reference. The Gate receives no email address.
-1. Show the work requirement, participating device, cancellation behavior and reward destinations. Only start mining after explicit consent. A Work Lease temporarily authorizes mining.
-1. When the Gate Authority issues a Gate Pass, the lease ends and the miner returns to its previous state. Redeem the pass once to open a short-lived signup session bound to the same browser key.
-1. Collect the email and bind the session to its first recipient. Queue one verification message. Deduplicate retries by action reference, limit sends per recipient and source, and require fresh work to change the recipient. Require provider idempotency before claiming exactly-once delivery.
-1. Create the account only after verification. Require strong authentication and local device pairing before enabling remote control.
-
-Test direct calls without work, expired sessions, concurrent submissions for different recipients and retries after delivery timeouts. No attempt may authorize a second recipient. Keep existing-account recovery separate.
+[Follow a signup](ARCHITECTURE.md#from-work-to-an-account) from an anonymous challenge to a verified account. [M1](ROADMAP.md#m1-demonstrate-work-before-email) covers replay, delivery failures and concurrent recipients.
 
 ### Independent solo pool
 
-Offer a standard Stratum endpoint for ordinary miners. For gated work, route through the existing BWG Pool Adapter. The pool constructs and validates jobs and handles block submission. The adapter attributes accepted work to challenges. Ordinary mining and block submission must continue through a Gate outage.
-
-The current Hydra test profile isolates one payout destination per instance with zero fees. Its job validator requires the full reward to go to that destination. Add a separately tested split profile. Before releasing work, verify both destinations and amounts against the accepted policy. Test two concurrent miners across reconnects, template changes and a rate change. Each must retain the agreed split even when a block is found immediately before or after the change.
+[Pool admission](ARCHITECTURE.md#pool-admission) explains the gap between the existing single-destination profile and the proposed split. [P1](ROADMAP.md#p1-prove-independent-solo-mining) tests two miners and an outage.
 
 ### Remote fleet and renewal
 
-Pair two miners, unplug USB, close the browser, and observe both from another network. Renew once with either miner and verify both remain covered. Replaying the same renewal must never extend the term twice. Local mining continues during outages and subscription lapses.
+[Pair and observe two miners](ARCHITECTURE.md#from-one-miner-to-a-fleet), then [renew the whole account](ROADMAP.md#m3-renew-the-whole-account) with either device.
 
 ## Decisions still open
+
+The [roadmap](ROADMAP.md) places each decision alongside the first milestone that needs it.
 
 - How to handle users without a payout address and how ordinary miners will accept new terms on a headless device.
 - How to link ordinary pool work to an account and set the work requirement for each earning path.
@@ -81,4 +78,4 @@ Pair two miners, unplug USB, close the browser, and observe both from another ne
 
 ## Design references
 
-The Gate repository maintains the [ownership map](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/repository-ownership.md), [Worker Management design](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/v1-worker-management.md) and [Hydra solo profile](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/protocol/bwg-0.1-hydra-solo-integration.md). This plan adds a coordination home and proposes independent pool operations. The existing BWG policy defers recurring billing, so introducing renewal requires an explicit policy decision.
+The Gate repository maintains the [ownership map](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/repository-ownership.md), [Worker Management design](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/v1-worker-management.md) and [Hydra solo profile](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/protocol/bwg-0.1-hydra-solo-integration.md). The [subscription design](ARCHITECTURE.md#subscriptions-and-payouts) explains how the hosted product would extend the current BWG defaults.
