@@ -4,7 +4,7 @@
 
 ## Candidate revisions
 
-**M0 · 2026-12-19 · Open.** No end-to-end compatibility claim for this pair. These are the published default branches observed during planning. Pins identify the comparison even after the branches move.
+**M0 · 2026-12-19 · Open.** The [Gate follow-up](#gate-follow-up-on-2026-12-19) passed software CI. End-to-end compatibility remains open. This table preserves the original comparison of the published default branches.
 
 | Component             | Candidate                                                                                                                       | Evidence                                                                                                                                                                                                                                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,7 +12,19 @@
 | C reference firmware  | [master at 4696db23](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/4696db232a357ca64912c17443621dcf04c7a971)   | Existing CI passed [host tests](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/50528755772), [unit tests](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/50528755995) and [firmware build](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/50528755881). |
 | Shared fixtures       | Both pins above                                                                                                                 | All 19 copied JSON files matched byte for byte. No device or service ran in this comparison.                                                                                                                                                                                                                              |
 
-**First task for the Gate owner.** Reproduce the failed browser step with the pinned [CI environment](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/4facda4d805fee6f6a4687d56a6deddc9bf55f62/.github/workflows/verify.yml). Capture the final browser state, assertion and elapsed time. A snapshot marked `running` does not establish the cause. Preserve the failed run and link the follow-up attempt. If the fix changes the commit, create a new candidate.
+### Gate follow-up on 2026-12-19
+
+[Gate f409c96](https://github.com/bright-builds-llc/bitaxe-turnstile-system/commit/f409c965cb8065a4baafafc10f00881f823dc3c1) supersedes the original Gate candidate for browser verification. Keep firmware pinned at `4696db23`. The Gate diff changes the browser runner and simulated serial scenario only. All copied JSON inputs are unchanged from the comparison above.
+
+| Regression case                                       | Observed before                                                                     | Observed with the fix                                                                                                                                                                                                                                         |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Delay the Work Consent vector response by 1.6 seconds | The original runner inspected the page while it still said `running`.               | The runner waits for a terminal status and accepts a completed pass.                                                                                                                                                                                          |
+| Return an invalid vector after the delay              | Adding a wait alone let the echoed Playwright selector satisfy the old text search. | The failed status in the final snapshot causes a nonzero exit.                                                                                                                                                                                                |
+| Hide the simulated serial page, then leave it         | The old browser scenario expected hiding alone to release the lock.                 | Heartbeats continue while hidden. Leaving stops them, releases the lock and requires explicit readmission under [ADR-0110](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/adr/0110-worker-serial-session-needs-an-open-page.md). |
+
+The delay and invalid vector were temporary test inputs. Local `bun run verify` passed with four Rust test threads after an initial PostgreSQL connection error. The affected suite passed separately on retry. The full run counted 495 Rust and 1,588 Bun tests passed. The two Hydra integration cases require their separate runner.
+
+[GitHub Verify](https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/50547338281) passed on Linux for the new Gate candidate. The Client, Gate Authority, Pool Adapter and Relying Service profiles all ran and passed. The browser tests used a simulated serial device. Physical board behavior and the separate regtest rehearsals remain unverified for this pair.
 
 ### Historical evidence
 
@@ -56,7 +68,7 @@ Run from the coordination repository with both sibling clones and the two commit
 
 ## Verification sequence
 
-These are component-owned commands for a future run. Execute in separate clean checkouts at the intended pins. Record each result individually. A failure in one repository need not prevent independent checks in another.
+Use these component-owned commands to repeat a check or fill an evidence gap. Execute in separate clean checkouts at the intended pins. Record each result individually. A failure in one repository need not prevent independent checks in another.
 
 | Scope             | Working directory and prerequisites                                                                                                                                                          | Entry point                                                                                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |

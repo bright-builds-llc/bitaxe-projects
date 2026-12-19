@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](ARCHITECTURE.md) · [Cross-repository work](ORCHESTRATION.md) · [Compatibility](docs/compatibility.md)
 
-**Next action** — Reproduce the Gate browser verification failure on the revision in the [first comparison](docs/compatibility.md#candidate-revisions). The firmware and Gate share matching test data. Runtime compatibility remains open.
+**Next action** — Run the separate regtest rehearsals with simulated serial and standard Stratum workers. The [new Gate candidate](docs/compatibility.md#gate-follow-up-on-2026-12-19) passed Linux CI and all four role profiles. Hardware compatibility remains open.
 
 The first product demonstration is a user who completes a challenge, verifies one email address, pairs a miner, unplugs USB and views live readings from another network. The public pool is a parallel project. Its split-payout work can proceed independently of a private signup demonstration using the existing disclosed test profile.
 
@@ -23,8 +23,9 @@ The proposed sequence leaves dates open. Keep the plan here and link each implem
 ## M0 Establish a baseline
 
 - [x] Name the candidate revisions, compare the copied JSON fixtures and locate earlier hardware evidence.
-- [ ] Resolve the browser verification failure and record the result of a fresh run.
-- [ ] Run the [verification sequence](docs/compatibility.md#verification-sequence) on the selected revisions and record role-specific results.
+- [x] Resolve the browser verification failure and record the result of a fresh run.
+- [x] Record Gate verification and the four role results for the revised Gate candidate.
+- [ ] Complete the firmware host and image checks in the [verification sequence](docs/compatibility.md#verification-sequence) on a dedicated checkout and record the image digest.
 - [ ] Rehearse the reference journey with simulated serial and standard Stratum workers. Keep those results separate.
 - [ ] On a named reference board, demonstrate consent, credited work, one successful redemption, a refused replay, and restoration after success and interruption.
 - [ ] Publish the first scoped compatibility record, including gaps. Repeat on the second board before extending the claim to it.
