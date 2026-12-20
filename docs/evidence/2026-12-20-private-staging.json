@@ -1,0 +1,253 @@
+{
+  "dateUtc": "2026-12-20",
+  "scope": "Software, isolated regtest and synthetic identities only",
+  "revisions": {
+    "p2poolv2": "409540ddb425902b12fa1a26ca05e6528d242f60",
+    "hydrapool": "b2cbeea4f572415abcacbbeb8ad87ad2b867a02f",
+    "bitaxe-worker-management": "4bcfc35da977d067bf91752bfba336465bb9a190",
+    "bitaxe-esp-miner-c": "2b43b3897df0148eb119d4ca836c17a270ed15b2",
+    "bitaxe-turnstile-system": "058b913d326991b3c65d6eb74603af880ce2b986",
+    "bitaxe-infrastructure": "ba11f0caf86122ccf412f7b24202b88f9b183f15"
+  },
+  "firmware": {
+    "espIdf": "v6.1",
+    "baseline": {
+      "commit": "e5f8432cfd8f23837a07798d0af786779d9bae6c",
+      "appSha256": "160aec82c395d1e8f741becc4e97db9c4793426a5ec4ed306c364a543767a108",
+      "elfSha256": "20d7904bfd42ea05f9a1ff53e57318b8ee53ddc7ff9ca8d503a1b53c02a5423e"
+    },
+    "candidate": {
+      "referenceCommit": "2b43b3897df0148eb119d4ca836c17a270ed15b2",
+      "deployment": "regtest",
+      "scope": "software only, public reference trust, hardware and live connection untested",
+      "archive": "build/m2/regtest",
+      "appSha256": "9fddba85e344e8234707ef6633916e1c8c74e925aac2b174933662d378bec4ce",
+      "elfSha256": "9ad220e4864769ece163e54b22f41153f5d486c62faaa1e66952b220055b76ee",
+      "publicTrust": {
+        "trust.json": "17d63d0e1ebd0c9faef9229e01c65c846256d3f52cc5de8b4a0743233f8a23c5",
+        "capability-205.json": "dddf84bf95f16df3c66d58e6b5544f3480e1162a93a7a206cb30248f483ce10c",
+        "capability-601.json": "a83e6c310f993d498f26a37614577b05c176f96c59abdcb733577862d9830637"
+      },
+      "plainHostTests": 711,
+      "sanitizedHostTests": 711,
+      "qemuTests": 325,
+      "supervisedSessionRequired": true
+    }
+  },
+  "pool": {
+    "localBinarySha256": "61e5a9263dd030122104a4b3119c2058e1af3fec2e7a8243f0c1c82c23e2f677",
+    "ciRuns": [
+      50579301842,
+      50580536174
+    ],
+    "regtest": {
+      "210": {
+        "network": "regtest",
+        "basisPoints": 210,
+        "initialJobs": 2,
+        "reconnects": 1,
+        "crossSessionRefusals": 2,
+        "confirmedBlocks": [
+          {
+            "worker": "A",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 4895001026,
+            "serviceSats": 105000021
+          },
+          {
+            "worker": "B",
+            "height": 134,
+            "feeSats": 1048,
+            "minerSats": 4895001026,
+            "serviceSats": 105000022
+          }
+        ]
+      },
+      "0": {
+        "network": "regtest",
+        "basisPoints": 0,
+        "confirmedBlocks": [
+          {
+            "worker": "A",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 5000001047,
+            "serviceSats": 0
+          }
+        ]
+      },
+      "scaled": {
+        "network": "regtest",
+        "advertisedDifficulty": 1e-10,
+        "clients": 2
+      },
+      "malformed": {
+        "network": "regtest",
+        "authorizedMiners": 2,
+        "jobsDelivered": 0,
+        "malformedPayoutsWithheld": 2
+      },
+      "policy": {
+        "network": "regtest",
+        "concurrentPolicies": true,
+        "confirmedBlocks": [
+          {
+            "worker": "B",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 4925001032,
+            "serviceSats": 75000015,
+            "basisPoints": 150
+          },
+          {
+            "worker": "A",
+            "height": 134,
+            "feeSats": 1048,
+            "minerSats": 4895001026,
+            "serviceSats": 105000022,
+            "basisPoints": 210
+          }
+        ]
+      },
+      "reject": {
+        "network": "regtest",
+        "authorizedMiners": 2,
+        "jobsDelivered": 0,
+        "rejectedProposals": 2
+      }
+    }
+  },
+  "localIntegration": {
+    "scope": "Published Gate 058b913d with test keys, local test mailbox and CPU workers",
+    "transport": "loopback TCP",
+    "tools": {
+      "bun": "1.4.2",
+      "rust": "1.91.1"
+    },
+    "simulatedSerial": {
+      "renewals": 1,
+      "verifiedProgressFromRealShares": "42",
+      "delivery": {
+        "acknowledgedLeaseWindows": 2,
+        "pending": 0,
+        "realAcknowledged": 48,
+        "refusalReasons": {
+          "challenge_satisfied": 1
+        },
+        "refused": 1,
+        "syntheticAcknowledged": 1
+      },
+      "redemptionStatus": 200,
+      "replayStatus": 401,
+      "jobsAdmitted": 4,
+      "jobsRelayed": 4,
+      "serviceBasisPoints": 210,
+      "localMailboxVerified": true,
+      "passkeyEnrollmentReached": true
+    },
+    "standardStratum": {
+      "renewals": 1,
+      "verifiedProgressFromRealShares": "42",
+      "delivery": {
+        "acknowledgedLeaseWindows": 2,
+        "pending": 0,
+        "realAcknowledged": 48,
+        "refusalReasons": {
+          "challenge_satisfied": 109
+        },
+        "refused": 109,
+        "syntheticAcknowledged": 1
+      },
+      "redemptionStatus": 200,
+      "replayStatus": 401,
+      "jobsAdmitted": 9,
+      "jobsRelayed": 9,
+      "serviceBasisPoints": 210,
+      "localMailboxVerified": true,
+      "passkeyEnrollmentReached": true
+    },
+    "legacyZeroFee": {
+      "renewals": 1,
+      "verifiedProgressFromRealShares": "43",
+      "delivery": {
+        "acknowledgedLeaseWindows": 2,
+        "pending": 0,
+        "realAcknowledged": 49,
+        "refusalReasons": {},
+        "refused": 0,
+        "syntheticAcknowledged": 1
+      },
+      "redemptionStatus": 200,
+      "replayStatus": 401,
+      "jobsAdmitted": 4,
+      "jobsRelayed": 4,
+      "serviceBasisPoints": 0
+    }
+  },
+  "aws": {
+    "region": "us-east-2",
+    "core": "31.1",
+    "network": "regtest",
+    "dockerImageIds": {
+      "bitaxe-management:4bcfc35da977d067bf91752bfba336465bb9a190": "sha256:22abcbff249699499c8683f993b594a69eac3e9651f1bbdcf6b41a9e5ed026ec",
+      "bitaxe-hydrapool:10ca404aee73eaa1a91dee2baac234f5ae2d5019": "sha256:ec82c09c7808def9d2e0d07462e4e1cc1fae29a964d3ac3fdd7646762f920148",
+      "bitaxe-gate:058b913d326991b3c65d6eb74603af880ce2b986": "sha256:676b6fb629954bf5b02c947e0b683ab2464794cac4b38446f7c9dc32b5500a77",
+      "postgres:16-alpine": "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
+    },
+    "tlsPorts": [
+      443,
+      3333,
+      3334
+    ],
+    "wrongHostnameRefused": true,
+    "certificateRenewalDryRun": true,
+    "wrongNetworkFixtureRefused": true,
+    "nonTestDatabaseRefused": true,
+    "withGateAndAdapterStopped": {
+      "height": 133,
+      "minerSats": 4895000000,
+      "serviceSats": 105000000
+    },
+    "browser": {
+      "network": "regtest",
+      "transport": "tls",
+      "realCreditedBeforeFixture": 1,
+      "thresholdFixture": true,
+      "redemption": 200,
+      "verifiedMailbox": true,
+      "passkeyLogin": true,
+      "fleet": {
+        "simulatedMiners": 2,
+        "relay": "wss",
+        "accountCsv": true,
+        "revokedReconnectRefused": true,
+        "otherMinerContinued": true,
+        "revokedBoth": true
+      }
+    },
+    "mailDelivery": "local synthetic mailbox",
+    "authenticator": "Chrome virtual passkey",
+    "afterRestartAndCallbackRetry": {
+      "passes": 1,
+      "actions": 1,
+      "acknowledgements": 2,
+      "consumed": 1,
+      "accounts": 1,
+      "pendingVerificationMessages": 0
+    },
+    "consumedSignupRefused": true,
+    "hostRebootHealthUnchanged": true,
+    "gitHubRuns": [
+      50582277081,
+      50583443873,
+      50583443721,
+      50583462551
+    ],
+    "syntheticEmailDomainAbsentFrom": [
+      "authority",
+      "adapter",
+      "relying"
+    ]
+  }
+}

@@ -2,6 +2,51 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Private staging candidate
+
+**2026-12-20 UTC · Software scope only.** See [machine-readable results](evidence/2026-12-20-private-staging.json) for revisions, image hashes, fees, and separate local and AWS observations. The original checkouts and earlier results below remain historical references.
+
+| Owner                                                                                                                        | Revision   | Scope                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [Gate](https://github.com/bright-builds-llc/bitaxe-turnstile-system/commit/058b913d326991b3c65d6eb74603af880ce2b986)         | `058b913d` | Signed offer, TLS leases, independent adapter checks, reference redemption and signup bridge                                          |
+| [Firmware](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/2b43b3897df0148eb119d4ca836c17a270ed15b2)          | `2b43b389` | Host, QEMU and image checks, public reference trust only                                                                              |
+| [Pool library](https://github.com/bright-builds-llc/p2poolv2/commit/409540ddb425902b12fa1a26ca05e6528d242f60)                | `409540dd` | Independent job validation, admission before tracking and submission results                                                          |
+| [Hydrapool](https://github.com/bright-builds-llc/hydrapool/commit/b2cbeea4f572415abcacbbeb8ad87ad2b867a02f)                  | `b2cbeea4` | v2.7.0 fork, operator tests and scaled regtest difficulty. AWS builds `10ca404a`, the same application before harness and CI changes. |
+| [Management](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/4bcfc35da977d067bf91752bfba336465bb9a190)  | `4bcfc35d` | Private grant callback, passkeys, pairing and read-only monitoring                                                                    |
+| [Infrastructure](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/ba11f0caf86122ccf412f7b24202b88f9b183f15) | `ba11f0ca` | Private Ohio stacks, signed-offer rehearsal, isolation and recovery probes                                                            |
+
+### Checks by boundary
+
+- **M0.** All 19 shared fixture files matched at the Gate and firmware commits. ESP-IDF v6.1 built the baseline `e5f8432c` and the candidate. The latter passed 711 host tests, the same 711 with sanitizers and 325 QEMU tests. The build receipts include the application and ELF hashes. Keep the earlier image and device-specific settings available for recovery.
+- **P1.** [Library CI](https://github.com/bright-builds-llc/p2poolv2/actions/runs/50579301842) and [pool CI](https://github.com/bright-builds-llc/hydrapool/actions/runs/50580536174) passed. Two 210 bp blocks with 1,047 and 1,048 sats in fees paid the service 105,000,021 and 105,000,022 sats. A separate zero-fee block paid the miner in full. Separate concurrent listeners retained 210 bp for an existing miner and admitted a new miner at 150 bp. Neither malformed payout reached clients. Core rejection also withheld both jobs.
+- **M1.** The Gate suite passed 497 Rust tests with two separate integration cases ignored and 1,597 Bun tests. A stale zero-fee disclosure failed during review. The updated terms explain when the adapter checks the split and preserve the legacy limitation. Management tests cover direct signup refusal, copied references, single-use proof, racing recipients, expiry, restart and mail reconciliation.
+- **M2.** Management tests cover isolation, revocation, invalid sequencing, retention, temperature and offline alert deduplication. A local browser with a virtual passkey paired two simulated identities and verified export and independent revocation. Alerts used test delivery. The pilot supports one passkey per account and a single database writer. Recovery and re-pairing a revoked identity are open.
+
+### Local and AWS regtest
+
+[Gate CI](https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/50582277081) passed all four role profiles. On the Mac, run `scripts/rehearse-production-path.sh` in the Gate checkout with `BWG_REHEARSAL_HYDRAPOOL` set to the tested executable and `BWG_REHEARSAL_MANAGEMENT` set to the built management checkout. Repeat with `--standard-worker`. Unset both options to repeat the legacy control.
+
+| Local journey           | Jobs admitted and relayed | Real acknowledgements | Synthetic threshold events | Redemption / replay |
+| ----------------------- | ------------------------- | --------------------- | -------------------------- | ------------------- |
+| Simulated USB, split    | 4 / 4                     | 48                    | 1                          | 200 / 401           |
+| Standard Stratum, split | 9 / 9                     | 48                    | 1                          | 200 / 401           |
+| Legacy zero fee         | 4 / 4                     | 49                    | 1                          | 200 / 401           |
+
+Both split journeys verified one synthetic mailbox and reached passkey enrollment. Late deliveries after completion were refused. The worker continued briefly after the standard journey completed. See the separate acknowledged and refused counts in the JSON. These local runs used loopback TCP. The AWS run below used TLS.
+
+The [AWS runbook](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/ba11f0caf86122ccf412f7b24202b88f9b183f15) and [offline CI](https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/50583443721) cover an operator-restricted environment. The TLS checks accepted the configured hostname, rejected a wrong hostname on all three ports and passed a certificate renewal dry run. The initial fixture could not read the chain marker as an unprivileged user. Making just that public label readable allowed the negative cases to demonstrate rejection of a wrong network and a non-test database before SQL.
+
+1. With the Authority and adapter stopped, the ordinary TLS miner submitted block 133. Core confirmed 4,895,000,000 regtest satoshis for the miner and 105,000,000 for the service.
+1. Chrome checked the signed split and the CPU worker checked the actual coinbase. One real non-block share earned one unit of credit. The offline regtest fixture supplied the remaining threshold. This did not demonstrate enough organic work for a full signup.
+1. The browser redeemed once, verified a synthetic mailbox, registered a virtual passkey and signed back in. Two simulated devices paired, reported over WSS and exported account CSV. Revoking one refused its reconnect and left the second reporting. The test then revoked the second.
+1. Restarting PostgreSQL, management and the Gate services and retrying the callback preserved one pass, one action, two acknowledged events, one consumed grant and one account. The spent signup stayed closed. No verification message remained queued. A full host reboot preserved health, image IDs and chain height. A search of all three Gate databases found no synthetic email domain in their data.
+
+### Acceptance still required
+
+The software candidate uses a public firmware trust profile. The private AWS test issuer is independent. Do not flash or reuse that test signer for hardware. Before a supervised session, reconcile owner-signed trust, approved payout addresses, recovery settings and the network. Check each board independently for TLS failure handling, display behavior, thermal safety and restoration after interruption. Then repeat pairing and telemetry from another network with USB disconnected and the original computer offline.
+
+No Gamma 601 or Ultra 205 was flashed or qualified here. No live pool, mainnet sync, real payout or production email delivery was exercised. Subscription renewal, user recovery and public access remain outside this scope.
+
 ## Candidate revisions
 
 **M0 · 2026-12-19 · Open.** The [Gate follow-up](#gate-follow-up-on-2026-12-19) passed software CI and [both regtest journeys](#regtest-rehearsals-on-2026-12-19). Physical device compatibility remains open. This table preserves the original comparison of the published default branches.

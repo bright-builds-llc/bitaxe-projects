@@ -6,25 +6,39 @@ Use this repository to answer three questions. Which user journey is changing? W
 
 ## Start from the workspace
 
-Keep `bitaxe-projects`, `bitaxe-turnstile-system` and `bitaxe-esp-miner-c` as sibling checkouts. From anywhere inside the coordination repository, use Just, Bun and Git to inspect the workspace.
+Run these commands with Just, Bun and Git from anywhere inside the coordination repository. Keep the following seven repositories as sibling checkouts.
+
+| Project                | Checkout selected by the tools                            |
+| ---------------------- | --------------------------------------------------------- |
+| Coordination           | `bitaxe-projects`, the directory containing this Justfile |
+| Gate                   | `bitaxe-turnstile-system`                                 |
+| C firmware             | `bitaxe-esp-miner-c`                                      |
+| Pool library           | `p2poolv2-p1-port`, falling back to `p2poolv2`            |
+| Pool application       | `hydrapool-p1-port`, falling back to `hydrapool`          |
+| Management             | `bitaxe-worker-management`                                |
+| Staging infrastructure | `bitaxe-infrastructure`                                   |
 
 ```sh
 just status
 just doctor
+just compatibility
 ```
 
-Both commands are read-only. They use locally cached Git refs and never fetch, switch branches, install tools, build firmware or access hardware. They leave other contributors' worktrees in place. The output includes branch names and commit IDs but omits changed filenames, remote URLs and tool diagnostics.
+The commands use locally cached Git refs and disable optional Git writes. They never fetch, switch branches, install tools, run sibling scripts or access hardware. Output omits changed filenames, raw fixture contents, remote URLs, credentials and tool diagnostics.
 
-| Command       | How to interpret the result                                                                                                                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `just status` | Each row gives the branch, abbreviated commit, dirty state and upstream divergence. `+2 -1` means two commits ahead and one behind. A different cached default is compared separately.           |
-| `just doctor` | Adds Gate build tools, the browser runner, Chrome, Docker daemon access, firmware host-test tools, libsodium and yyjson. ESP-IDF and macOS arm64 rehearsal support are optional for host checks. |
+| Command              | How to interpret the result                                                                                                                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `just status`        | Each row gives the checkout, branch, abbreviated commit, dirty state and upstream divergence. `+2 -1` means two commits ahead and one behind. A different cached default is compared separately.                                                                     |
+| `just doctor`        | Includes status. Checks Gate build tools and browser, Chrome, Docker daemon access, firmware host tools and submodules, pool test tools and harness, and installed management dependencies. AWS CLI, ESP-IDF and macOS arm64 support are optional. No AWS API calls. |
+| `just compatibility` | Reads the Gate and firmware commits only. Compares committed Git blob IDs for all 19 [reviewed fixtures](scripts/workspace-fixtures.ts) and prints both full revisions. Staged and uncommitted edits do not affect the result.                                       |
 
-A missing, unreadable or uninitialized checkout fails either command. Dirty trees, detached HEAD, branch drift and unknown defaults are informational. Doctor returns a failure for missing required prerequisites and prints warnings for optional ones. It checks tool availability. For exact versions and test results, use the [verification sequence](docs/compatibility.md#verification-sequence).
+For the pool forks, a preferred P1 worktree can differ from the primary checkout while a proof is in progress. Status and doctor warn when the commits differ or the preferred folder is absent. A present but invalid P1 checkout fails instead of falling back silently. Missing, unreadable or uninitialized checkouts also fail these commands. Dirty trees, detached HEAD, branch drift and unknown defaults are informational. Doctor fails if a required prerequisite is missing and warns for optional ones.
+
+Compatibility fails if either commit cannot be read, a required fixture is absent or changed, or an unmapped JSON file appears in the firmware fixture tree. When changing versions, review the explicit mapping alongside both producers' contracts. A pass covers those shared inputs only. It leaves Gate-only additions, running services and board behavior untested. For the historical pinned comparison and integration checks, see the [compatibility record](docs/compatibility.md).
 
 A cached comparison can be stale. When ready to synchronize a particular checkout, coordinate with its owner and use that repository's normal sync workflow. If the team is working in a sibling, leave its branch and index alone.
 
-Run `bun test scripts/workspace.test.ts` to exercise both recipes against isolated temporary Git repositories. No sibling checkout, daemon or hardware is needed for those tests.
+Run `bun test scripts/workspace.test.ts` to exercise the three recipes against isolated temporary Git repositories. No sibling checkout, daemon or hardware is needed for those tests.
 
 Read each checkout's own instructions before changing it. For a pinned run, use a clean disposable checkout of each selected commit with its own dependencies. Avoid linking a build to whatever happens to be checked out next door.
 
@@ -56,11 +70,10 @@ For a deployed regression, pause affected new work and restore the last compatib
 
 ## Automation plan
 
-Stage 1 is available above. These later stages are proposals.
+Stages 1 and 2 are available above. These later stages are proposals.
 
 | Stage | Proposed command                           | Acceptance condition                                                                                                                        |
 | ----- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2     | `just compatibility`                       | Read selected revisions and fixture mappings, detect missing or changed vectors and report untested boundaries.                             |
 | 3     | `just verify`                              | Delegate to component checks, show a result per role and preserve nonzero exits. Never report a skipped check as passed.                    |
 | 4     | `just up`, `just test-e2e` and `just down` | Reuse the Gate's regtest harness, add the management app and test mailbox when available, and tear down only resources started by this run. |
 

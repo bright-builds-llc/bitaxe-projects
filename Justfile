@@ -8,3 +8,7 @@ status:
 # Check the workspace and prerequisites without installing or starting anything.
 doctor:
     @bun --no-env-file --no-install scripts/workspace.ts doctor
+
+# Compare the 19 shared Gate and firmware fixtures at the current local commits.
+compatibility:
+    @bun --no-env-file --no-install scripts/workspace.ts compatibility

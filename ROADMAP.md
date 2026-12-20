@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](ARCHITECTURE.md) · [Cross-repository work](ORCHESTRATION.md) · [Compatibility](docs/compatibility.md)
 
-**M0 status** — [Both regtest journeys passed](docs/compatibility.md#regtest-rehearsals-on-2026-12-19) after the Gate cleared all four role profiles. The remaining baseline work needs an agreed firmware revision, an isolated checkout and separate hardware evidence.
+**Current scope** — [Software and private staging evidence](docs/compatibility.md#private-staging-candidate) is separate from physical acceptance. Gamma 601, Ultra 205 and supervised mainnet remain open.
 
 The first product demonstration is a user who completes a challenge, verifies one email address, pairs a miner, unplugs USB and views live readings from another network. The public pool is a parallel project. Its split-payout work can proceed independently of a private signup demonstration using the existing disclosed test profile.
 
@@ -25,26 +25,27 @@ The proposed sequence leaves dates open. Keep the plan here and link each implem
 - [x] Name the candidate revisions, compare the copied JSON fixtures and locate earlier hardware evidence.
 - [x] Resolve the browser verification failure and record the result of a fresh run.
 - [x] Record Gate verification and the four role results for the revised Gate candidate.
-- [ ] Complete the firmware host and image checks in the [verification sequence](docs/compatibility.md#verification-sequence) on a dedicated checkout and record the image digest.
+- [x] Complete the firmware host and image checks in the [verification sequence](docs/compatibility.md#verification-sequence) on a dedicated checkout and record the image digest.
 - [x] Rehearse the reference journey with simulated serial and standard Stratum workers. Record [separate results](docs/compatibility.md#regtest-rehearsals-on-2026-12-19).
 - [ ] On a named reference board, demonstrate consent, credited work, one successful redemption, a refused replay, and restoration after success and interruption.
-- [ ] Publish the first scoped compatibility record, including gaps. Repeat on the second board before extending the claim to it.
+- [x] Publish the software compatibility record, including gaps. Report physical acceptance separately for each board.
 
 If a candidate fails, keep the failing revision and first failure in the record. Assign the fix to the producer or consumer whose contract is broken. Do not silently substitute the tip of another branch.
 
 ## M1 Demonstrate work before email
 
-Decide the signup session lifetime, resend behavior, provider idempotency and recovery path. When implementation starts, create `bitaxe-worker-management` with a minimal relying backend, browser integration and test mailbox. Use the existing Gate SDK. Exercise the new protected action against the reference policy before adding the fleet dashboard.
+[Worker management](https://github.com/bright-builds-llc/bitaxe-worker-management) binds a ten-minute grant to the original claimant. It uses a local mailbox by default. An ambiguous SES attempt requires reconciliation.
 
-- [ ] Direct email requests without work, expired signup sessions and invalid proofs send nothing.
-- [ ] Two concurrent recipient submissions produce one recipient binding. Replaying a pass cannot enqueue a second signup.
-- [ ] A lost response and a service restart recover the same outcome. Test a delivery timeout without assuming the provider deduplicates requests.
-- [ ] An unverified address creates no account. Successful verification creates one account with no device rights. Check that no email reached Gate records.
+- [x] Direct email requests without work, expired signup sessions and invalid proofs send nothing.
+- [x] Two concurrent recipient submissions produce one recipient binding. Replaying a pass cannot enqueue a second signup.
+- [x] A lost response and a service restart recover the same outcome. Test a delivery timeout without assuming the provider deduplicates requests.
+- [x] An unverified address creates no account. Successful verification creates one account with no device rights. Check that no email reached Gate records.
 
 ## M2 Monitor a remote fleet
 
-Start with read-only telemetry. Decide stale-state timing, retention, export and deletion before collecting pilot data.
+Keep monitoring read-only. The [pilot](https://github.com/bright-builds-llc/bitaxe-worker-management#device-pairing-and-monitoring) defines stale state, retention, export and revocation. Verify both physical miners before closing this milestone.
 
+- [x] Verify the simulated two-miner flow, account CSV, revoked reconnect refusal and continued reporting by the other miner.
 - [ ] Require fresh strong authentication and local confirmation per device. Reject pairing by serial number alone.
 - [ ] Pair two devices, unplug USB, close the original browser and inspect the account on another network. Compare readings with local observations.
 - [ ] Disconnect, reconnect and revoke one device. Mark stale data visibly and leave the other miner unaffected. A second account cannot read or control either device.
@@ -60,14 +61,14 @@ Record the term, exact work requirement, grace period and effect of early or lat
 
 ## P1 Prove independent solo mining
 
-The [Hydrapool v2.7.0 proof](docs/research/hydrapool-v27-solo-result.md) passed through the actual operator binary with the Bright Builds P2Pool V2 library pinned to an exact commit. The first independent pool milestone is complete on regtest. Keep the Gate's earlier zero-fee profile in place and defer upstream pull requests.
+The [initial independent proof](docs/research/hydrapool-v27-solo-result.md) and subsequent [hardening runs](docs/compatibility.md#private-staging-candidate) passed on regtest. The forks remain separate from upstream. The legacy zero-fee profile remains available.
 
 - [x] Confirm the 2.1% split in two accepted regtest blocks from different miners, including transaction fees and rounding.
 - [x] Reconnect a miner, refuse the other miner's job, and repeat with a fresh 1.5% policy and a zero-fee control.
 - [x] Run ordinary pool mining without a Gate Authority or Pool Adapter.
 - [x] Reject Bitcoin Core proposal responses and withhold jobs from two authorized miners.
-- [ ] Inject malformed payout bytes at the network boundary and test a live policy change with existing sessions.
-- [ ] Integrate the new pool profile with signed Gate offers and verify challenge work attribution in a separate milestone.
+- [x] Inject malformed payout bytes at the network boundary and test a live policy change with existing sessions.
+- [x] Integrate the new pool profile with signed Gate offers and verify challenge work attribution in a separate milestone.
 
 ## M4 Rehearse the hosted pilot
 

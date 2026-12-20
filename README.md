@@ -14,9 +14,9 @@ This repository coordinates the open-source Bitcoin Work Gate, miner firmware, h
 
 ## Start here
 
-With the three existing repositories checked out side by side, run [`just status` and `just doctor`](ORCHESTRATION.md#start-from-the-workspace) here to inspect local revisions and prerequisites.
+Check out the [workspace repositories](ORCHESTRATION.md#start-from-the-workspace) side by side. Run `just status`, `just doctor` and `just compatibility` here to check revisions, tools and shared fixtures.
 
-Our first milestone is to [reproduce a working Gate and firmware combination](docs/compatibility.md#candidate-revisions). The first hosted demonstration will take a user from proof of work through verified signup to a live dashboard with USB disconnected.
+The [software evidence](docs/compatibility.md#private-staging-candidate) covers the split pool, work-gated signup, firmware candidate and simulated fleet. The next acceptance session needs supervised hardware.
 
 | If you want to…                                      | Read                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------ |
@@ -54,7 +54,7 @@ For every block found under the initial policy, pay **97.9% to the miner and 2.1
 - Keep each accepted policy fixed through renewals of the same Work Lease, reconnects and job changes. Offer a revised rate for new work only after disclosure and fresh acceptance. Never reprice work already performed.
 - Calculate the service share in whole satoshis by rounding down and give the miner the remainder. For example, a reward of 320,000,000 satoshis pays 313,280,000 to the miner and 6,720,000 to the service.
 
-## Proposed first journeys
+## First journeys
 
 ### Work before email
 
@@ -62,7 +62,7 @@ For every block found under the initial policy, pay **97.9% to the miner and 2.1
 
 ### Independent solo pool
 
-[Pool admission](ARCHITECTURE.md#pool-admission) explains the boundary. The [Hydrapool v2.7.0 proof](docs/research/hydrapool-v27-solo-result.md) confirmed split payouts for two independent miners on regtest. The existing Gate profile remains separate.
+[Pool admission](ARCHITECTURE.md#pool-admission) explains how the [Hydrapool v2.7.0 fork](docs/research/hydrapool-v27-solo-result.md) handles two independent miners. The Gate can use a signed split offer or the original zero-fee profile.
 
 ### Remote fleet and renewal
 
@@ -74,9 +74,9 @@ The [roadmap](ROADMAP.md) places each decision alongside the first milestone tha
 
 - How to handle users without a payout address and how ordinary miners will accept new terms on a headless device.
 - How to link ordinary pool work to an account and set the work requirement for each earning path.
-- How to connect our proven P2Pool V2 library change to our Hydrapool fork, then verify the complete operator application.
-- The initial service term, renewal work requirement, grace period and telemetry retention.
-- Hosting provider, public repository names and licenses for new components.
+- How to recover accounts after passkey loss.
+- The initial service term, renewal work requirement and grace period.
+- Device transfer after revocation and production hosting limits.
 
 ## Design references
 
