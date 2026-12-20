@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](ARCHITECTURE.md) · [Cross-repository work](ORCHESTRATION.md) · [Compatibility](docs/compatibility.md)
 
-**Current scope** — [Software and private staging evidence](docs/compatibility.md#private-staging-candidate) is separate from physical acceptance. Gamma 601, Ultra 205 and supervised mainnet remain open.
+**Current scope** — [Software and private staging evidence](docs/compatibility.md#private-staging-candidate) is separate from physical acceptance. Follow the [supervised acceptance plan](docs/supervised-acceptance.md) for Gamma 601, Ultra 205 and the separate mainnet decision.
 
 The first product demonstration is a user who completes a challenge, verifies one email address, pairs a miner, unplugs USB and views live readings from another network. The public pool is a parallel project. Its split-payout work can proceed independently of a private signup demonstration using the existing disclosed test profile.
 
