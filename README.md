@@ -74,7 +74,7 @@ The [roadmap](ROADMAP.md) places each decision alongside the first milestone tha
 
 - How to handle users without a payout address and how ordinary miners will accept new terms on a headless device.
 - How to link ordinary pool work to an account and set the work requirement for each earning path.
-- Whether Hydra can support the chosen multi-user payout model with a small generic change or needs an alternative engine.
+- How to connect our proven P2Pool V2 library change to our Hydrapool fork, then verify the complete operator application.
 - The initial service term, renewal work requirement, grace period and telemetry retention.
 - Hosting provider, public repository names and licenses for new components.
 
