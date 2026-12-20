@@ -60,12 +60,14 @@ Record the term, exact work requirement, grace period and effect of early or lat
 
 ## P1 Prove independent solo mining
 
-The [two-client Hydra investigation](docs/research/hydra-solo-payouts.md) found that both first jobs paid the bootstrap address, even at 210 basis points. Next, test a per-session solo payout mode on regtest. Maintain the operator application in our Hydrapool fork and the shared engine changes in our P2Pool V2 fork. Keep the Gate’s existing patch set reproducible and defer upstream PRs. Specify headless acceptance, missing-address behavior and rounding before admitting split jobs.
+The [Hydrapool v2.7.0 proof](docs/research/hydrapool-v27-solo-result.md) passed through the actual operator binary with the Bright Builds P2Pool V2 library pinned to an exact commit. The first independent pool milestone is complete on regtest. Keep the Gate's earlier zero-fee profile in place and defer upstream pull requests.
 
-- [ ] Keep the current zero-fee profile reproducible. Add separate vectors for the [published reward policy](README.md#solo-reward-policy), including fractional satoshis and changes of policy revision.
-- [ ] On a controlled test network, produce blocks for two different miners and inspect the actual coinbase outputs, including transaction fees. Swap destinations, alter a fee and reject an invalid proposal before work reaches a miner.
-- [ ] Reconnect across a new template and a fee change. Existing consent stays in force. New terms apply only to newly accepted work.
-- [ ] Stop the Authority and adapter during ordinary mining. Demonstrate continued public job delivery and block submission. Restore the Gate path and verify work attribution once.
+- [x] Confirm the 2.1% split in two accepted regtest blocks from different miners, including transaction fees and rounding.
+- [x] Reconnect a miner, refuse the other miner's job, and repeat with a fresh 1.5% policy and a zero-fee control.
+- [x] Run ordinary pool mining without a Gate Authority or Pool Adapter.
+- [x] Reject Bitcoin Core proposal responses and withhold jobs from two authorized miners.
+- [ ] Inject malformed payout bytes at the network boundary and test a live policy change with existing sessions.
+- [ ] Integrate the new pool profile with signed Gate offers and verify challenge work attribution in a separate milestone.
 
 ## M4 Rehearse the hosted pilot
 

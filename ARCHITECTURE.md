@@ -86,7 +86,7 @@ Recurring service work extends the [current BWG defaults](https://github.com/bri
 
 The [tested Hydra profile](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/protocol/bwg-0.1-hydra-solo-integration.md) isolates one payout identity per instance. Its [job admission checks](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/protocol/bwg-0.1-mainnet-job-admission.md) require the entire reward to go to that identity. Changing a percentage in the dashboard cannot implement split payouts.
 
-For a separate split profile, bind the job to its accepted policy revision and payout destinations. Construct the coinbase in the pool. Independently verify the exact outputs, totals and rounding and obtain Bitcoin Core proposal acceptance before releasing the job. Withhold work on ambiguity or mismatch. Keep network block submission independent of Gate event delivery. The first pool experiment should determine whether Hydra can do this per miner under concurrent load without introducing account or Gate logic into the engine.
+For a separate split profile, bind the job to its accepted policy revision and payout destinations. Construct the coinbase in the pool. Independently verify the exact outputs, totals and rounding and obtain Bitcoin Core proposal acceptance before releasing the job. Withhold work on ambiguity or mismatch. Keep network block submission independent of Gate event delivery. The [Hydrapool v2.7.0 regtest proof](docs/research/hydrapool-v27-solo-result.md) exercised two miners through the operator binary. Gate consent and public mainnet operation still need separate evidence.
 
 ## Deployment and outages
 

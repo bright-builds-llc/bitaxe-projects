@@ -62,7 +62,7 @@ For every block found under the initial policy, pay **97.9% to the miner and 2.1
 
 ### Independent solo pool
 
-[Pool admission](ARCHITECTURE.md#pool-admission) explains the gap between the existing single-destination profile and the proposed split. [P1](ROADMAP.md#p1-prove-independent-solo-mining) tests two miners and an outage.
+[Pool admission](ARCHITECTURE.md#pool-admission) explains the boundary. The [Hydrapool v2.7.0 proof](docs/research/hydrapool-v27-solo-result.md) confirmed split payouts for two independent miners on regtest. The existing Gate profile remains separate.
 
 ### Remote fleet and renewal
 

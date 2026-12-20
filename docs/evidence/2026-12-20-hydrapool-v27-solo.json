@@ -1,0 +1,90 @@
+{
+  "schema": "bitaxe-projects-hydrapool-v27-solo-regtest-v1",
+  "recordedAtUtc": "2026-12-20T02:32:02+00:00",
+  "source": {
+    "hydrapool": "0246e99b50eef555cc105665dced68b385c137ff",
+    "p2poolv2": "be7da322e4bc044417c89acebabb7386ffe232cc",
+    "hydrapoolBinarySha256": "efc78c164a3dcd19d23daa3badf55f9f3baa2f968e8497fecc48cbdabbf9748a"
+  },
+  "environment": {
+    "network": "regtest",
+    "bitcoinCore": "31.1",
+    "host": "macOS arm64",
+    "gateAuthorityRunning": false
+  },
+  "runs": [
+    {
+      "network": "regtest",
+      "basisPoints": 210,
+      "initialJobs": 2,
+      "reconnects": 1,
+      "crossSessionRefusals": 2,
+      "confirmedBlocks": [
+        {
+          "worker": "A",
+          "height": 133,
+          "feeSats": 1047,
+          "minerSats": 4895001026,
+          "serviceSats": 105000021
+        },
+        {
+          "worker": "B",
+          "height": 134,
+          "feeSats": 1048,
+          "minerSats": 4895001026,
+          "serviceSats": 105000022
+        }
+      ]
+    },
+    {
+      "network": "regtest",
+      "basisPoints": 150,
+      "initialJobs": 2,
+      "reconnects": 1,
+      "crossSessionRefusals": 2,
+      "confirmedBlocks": [
+        {
+          "worker": "A",
+          "height": 133,
+          "feeSats": 1047,
+          "minerSats": 4925001032,
+          "serviceSats": 75000015
+        },
+        {
+          "worker": "B",
+          "height": 134,
+          "feeSats": 1048,
+          "minerSats": 4925001033,
+          "serviceSats": 75000015
+        }
+      ]
+    },
+    {
+      "network": "regtest",
+      "basisPoints": 0,
+      "confirmedBlocks": [
+        {
+          "worker": "A",
+          "height": 133,
+          "feeSats": 1047,
+          "minerSats": 5000001047,
+          "serviceSats": 0
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "libraryNextest": "1985 passed, 1 skipped",
+    "libraryStrictClippy": "passed",
+    "hydrapoolStrictClippy": "passed",
+    "libraryBuildAndCargoTest": "passed",
+    "hydrapoolBuildAndCargoTest": "passed",
+    "brightBuildsChecks": "passed in both forks"
+  },
+  "proposalRejection": {
+    "network": "regtest",
+    "authorizedMiners": 2,
+    "rejectedProposals": 2,
+    "jobsDelivered": 0
+  }
+}
