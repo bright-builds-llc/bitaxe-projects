@@ -2,6 +2,46 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Ultra 205 supervised transport
+
+**2026-12-23 UTC · One physical Ultra 205 passed three isolated sessions.** The [sanitized results](evidence/2026-12-23-ultra-205-acceptance.json) cover firmware `2b43b389` on a BM1366, the Gate browser page with a local serial bridge and native TLS from the miner to the private AWS adapter. Each run received one synthetic difficulty-4096 job. The ordinary pool was stopped and no work credit or rewards were issued.
+
+| Test                     | Observed stop and restoration                                                                                                                                                                                                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Renewal and cancellation | The Ultra acknowledged Start at 13.025 seconds and renewal at 19.648 seconds. The renewal extended the same lease by 19.580 seconds. Cancellation produced a confirmed baseline 19.814 seconds later.                                                                            |
+| Expiry                   | The local test page withheld renewal while continuing USB heartbeats. The longest observed gap was 1.105 seconds. AxeOS first showed stopping at 60.114 seconds. The controller confirmed `lease_expired` and restoration.                                                       |
+| Physical USB loss        | The operator disconnected only USB during active work. The Mac detected loss 26.094 seconds after Start. Wi-Fi polling showed stopping 2.183 seconds after detection and idle power after 21.795 seconds. The board stayed powered and USB remained absent through verification. |
+
+All three runs ended paused with the checked pool fields unchanged, mining on boot disabled, zero hashrate and no observed reboot or fallback. The highest sampled board sensor reading was 50 °C. The operator reported normal display and fan behavior. The current-boot log showed no display or I²C failures before or after any run. Continue checking the [earlier intermittent display issue](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/blob/2b43b3897df0148eb119d4ca836c17a270ed15b2/docs/project/gate-integration-evidence.md) during longer sessions.
+
+Timings are measured at the host. The disconnected board could not report its internal stop reason over USB. Neither native Chrome port selection, fleet pairing nor mainnet acceptance was tested here.
+
+## Gamma 601 independent stops
+
+**2026-12-22 UTC · One physical Gamma 601 passed the lease expiry and USB loss checks.** The [run record](evidence/2026-12-22-gamma-601-independent-stops.json) includes the missed first unplug window. Both passing runs began paused and used the same isolated firmware and zero-credit TLS fixture as the cancellation test below. A local browser test build disabled the renewal scheduler and left the serial heartbeat running. The host sent no cancellation or pause command.
+
+| Scenario                  | Stop evidence                                                                                                                                                                                       | Restoration evidence                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No renewal, USB connected | The signed lease lasted 60 seconds. AxeOS first showed stopping 60.568 seconds after the Start request. The longest observed outgoing heartbeat gap was 1.112 seconds, below the 2.8-second cutoff. | The controller reported `lease_expired` and confirmed baseline restoration. The pause flag returned after release.                                                               |
+| USB unplugged under load  | The operator unplugged USB while power remained connected. The Mac detected loss at 38.729 seconds. AxeOS first showed stopping 2.191 seconds later, about 19 seconds before the lease deadline.    | The first idle reading was 50.228 seconds after detected loss, including cooling. The monitor confirmed zero hashrate and the paused state over Wi-Fi while USB remained absent. |
+
+Both runs preserved the checked pool fields, firmware digest and boot setting. Uptime continued without a reboot. The first USB attempt ended without an observed disconnect and does not count as a pass. The second attempt establishes an early stop following USB loss. The exact internal cause was unavailable over the disconnected serial port. Timings reflect host observations, including polling delays, and do not measure the instant the chip stopped hashing.
+
+## Gamma 601 encrypted Gate session
+
+**2026-12-22 UTC · One supervised physical Gamma 601 passed the isolated transport test.** The [sanitized run record](evidence/2026-12-22-gamma-601-transport.json) pins the image, service revisions and timing. The Gate page used a local USB bridge to the physical board. The miner connected over TLS to the private AWS adapter. The ordinary pool was stopped. The isolated test fixture had no upstream and rejected the one submitted share as designed.
+
+| Observation  | Result                                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start        | The board acknowledged the signed lease after 12.266 seconds and reported one difficulty-4096 job.                                              |
+| Renewal      | At 19.926 seconds the board confirmed renewal of the same lease and extended its expiration by 19.852 seconds.                                  |
+| Cancellation | The controller sent Cancel at 20.045 seconds. AxeOS reported stopping, then paused.                                                             |
+| Restoration  | The controller confirmed cancellation and baseline restoration 47.718 seconds after Cancel. The USB bridge closed and the serial port was free. |
+
+The first paused activity reading preceded the return of the separate pause flag. After the firmware's 15-second quiet period, the pause flag was set, mining on boot remained disabled, hashrate was zero and power was about 5 W. The app checksum and checked pool settings matched the baseline. The supply reading remained near 5.45 V at idle. The highest sampled chip temperature was 42.75 °C. Cached readings during cooling cannot establish the exact instant the ASIC powered down.
+
+This run did not exercise native Chrome serial selection, interruption, sustained performance, signup, remote pairing, the Ultra 205 or mainnet. Synthetic work earned no credit or reward.
+
 ## Private staging candidate
 
 **2026-12-20 UTC · Software scope only.** See [machine-readable results](evidence/2026-12-20-private-staging.json) for revisions, image hashes, fees, and separate local and AWS observations. The original checkouts and earlier results below remain historical references.

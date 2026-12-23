@@ -1,0 +1,112 @@
+{
+  "scope": "One supervised physical Gamma 601 (BM1370), signed TLS transport, renewal, cancellation and restoration only",
+  "utcStart": "2026-12-22T05:22:13.848Z",
+  "utcVerified": "2026-12-22T05:23:39.190+00:00",
+  "firmware": "2b43b3897df0148eb119d4ca836c17a270ed15b2",
+  "image": {
+    "version": "v2.16.0rc0-78-g2b43b389",
+    "size": 3034240,
+    "sha256": "03a7cf92ef1fe2b093b8e103704fd7d19a6b405e8d9064682dc5a631a3377844",
+    "partition": "ota_0"
+  },
+  "awsGate": "058b913d326991b3c65d6eb74603af880ce2b986",
+  "profile": "Regtest transport preview with hardware configuration, corrected button visibility and a test-only notice",
+  "infrastructure": "af2ce5d091130c194a81f19e49432f8f0d9b1033",
+  "testFixtureSha256": "95e49cf959ca7590b93438b136a7bf4b99921e490a36c518cea1f555ec8a2edf",
+  "transport": "Physical USB via local serial bridge to headless Chrome. Native miner TLS to the isolated AWS Gate adapter.",
+  "lease": {
+    "durationMs": 60000,
+    "renewAfterMs": 20000,
+    "activeTestLimitMs": 45000,
+    "startAckMs": 12266,
+    "renewalAckMs": 19926,
+    "extendedByMs": 19852,
+    "cancelSentMs": 20045,
+    "cancelToRestorationMs": 47718,
+    "reason": "cancelled",
+    "portReleased": true
+  },
+  "work": {
+    "syntheticJobs": 1,
+    "difficulty": 4096,
+    "sharesAccepted": 0,
+    "sharesRejected": 1,
+    "credit": 0,
+    "reward": 0,
+    "livePool": false
+  },
+  "telemetry": {
+    "samples": 62,
+    "activeSamples": 7,
+    "activeReportedGhPerSecondRange": [
+      781.1932,
+      953.456
+    ],
+    "highestReportedChipC": 42.75,
+    "highestReportedPowerW": 12.983856,
+    "faultSeen": false,
+    "fallbackSeen": false,
+    "savedPoolFieldsMatched": true,
+    "before": {
+      "utc": "2026-12-22T05:22:12.222+00:00",
+      "event": "baseline",
+      "uptimeSeconds": 541,
+      "miningActivity": "paused",
+      "miningPaused": true,
+      "mineOnBoot": 0,
+      "hashRate": 0.0,
+      "workReceived": 0,
+      "poolDifficulty": 0.0,
+      "voltage": 5453.125,
+      "coreVoltageActual": 17.0,
+      "power": 4.996026,
+      "temp": -1.0,
+      "vrTemp": 26.0,
+      "fanrpm": 3661,
+      "freeHeapInternal": 28687,
+      "isUsingFallbackStratum": 0,
+      "poolMatch": true,
+      "sharesAccepted": 0,
+      "sharesRejected": 0,
+      "fault": false,
+      "overheat_mode": 0
+    },
+    "after": {
+      "utc": "2026-12-22T05:23:38.800+00:00",
+      "event": "after",
+      "uptimeSeconds": 628,
+      "miningActivity": "paused",
+      "miningPaused": true,
+      "mineOnBoot": 0,
+      "hashRate": 0.0,
+      "workReceived": 0,
+      "poolDifficulty": 0.0,
+      "voltage": 5453.125,
+      "coreVoltageActual": 17.0,
+      "power": 4.996026,
+      "temp": -1.0,
+      "vrTemp": 28.0,
+      "fanrpm": 3670,
+      "freeHeapInternal": 27415,
+      "isUsingFallbackStratum": 0,
+      "poolMatch": true,
+      "sharesAccepted": 0,
+      "sharesRejected": 0,
+      "fault": false,
+      "overheat_mode": 0
+    }
+  },
+  "limitations": [
+    "Transport-only synthetic jobs, no redeemable work or real payout.",
+    "Chrome native serial chooser and the Ultra 205 were not tested.",
+    "Short-window readings are not a sustained performance measurement. Some power readings stay cached during cooling. The pause flag returned after serial release."
+  ],
+  "regtestSetup": "Advanced the stale offline regtest chain from 133 to 134 before testing. Height remained 134 through the hardware run.",
+  "cleanup": {
+    "previewRemoved": true,
+    "regtestStopped": true,
+    "ingressRules": 0,
+    "dynamicAddressWithdrawn": true,
+    "gammaStillPausedAtUptimeSeconds": 790
+  }
+}

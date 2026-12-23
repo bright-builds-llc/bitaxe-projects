@@ -1,0 +1,166 @@
+{
+  "firmware": "2b43b3897df0148eb119d4ca836c17a270ed15b2",
+  "image": {
+    "version": "v2.16.0rc0-78-g2b43b389",
+    "size": 3034240,
+    "sha256": "03a7cf92ef1fe2b093b8e103704fd7d19a6b405e8d9064682dc5a631a3377844",
+    "partition": "ota_0"
+  },
+  "awsGate": "058b913d326991b3c65d6eb74603af880ce2b986",
+  "infrastructure": "af2ce5d091130c194a81f19e49432f8f0d9b1033",
+  "testFixtureSha256": "95e49cf959ca7590b93438b136a7bf4b99921e490a36c518cea1f555ec8a2edf",
+  "board": "Ultra 205",
+  "asic": "BM1366",
+  "scope": "Supervised physical USB via local serial bridge, isolated TLS adapter and synthetic job. No mainnet, rewards, credit or pairing.",
+  "profile": {
+    "frequencyMHz": 485,
+    "configuredCoreMv": 1200,
+    "autoFan": true,
+    "leaseMs": 60000,
+    "difficulty": 4096,
+    "ownerObservedDisplayAndFanNormal": true
+  },
+  "runs": [
+    {
+      "test": "renewal and cancellation",
+      "result": "pass",
+      "startRequestUtc": "2026-12-23T06:14:25.305Z",
+      "startAcknowledgedMs": 13025,
+      "confirmedPausedUtc": "2026-12-23T06:15:22.371+00:00",
+      "activeSamples": 6,
+      "activePowerW": [
+        10.62,
+        10.85
+      ],
+      "activeInputMillivolts": [
+        5070.0,
+        5083.75
+      ],
+      "peakReportedGHs": 449.034,
+      "peakReportedBoardSensorC": 39.0,
+      "minimumFanRpm": 2357,
+      "peakFanRpm": 7725,
+      "acceptedShareCounterPeak": 0,
+      "rejectedShareCounterPeak": 0,
+      "displayErrorCounts": [
+        0,
+        0
+      ],
+      "after": {
+        "power": 0.69,
+        "fanrpm": 3170,
+        "miningPaused": true,
+        "mineOnBoot": 0,
+        "coreVoltageActual": 0.0,
+        "hashRate": 0.0,
+        "poolMatch": true,
+        "uptimeSeconds": 86459
+      },
+      "renewalAckMs": 19648,
+      "expiryExtensionMs": 19580,
+      "cancelRequestMs": 19724,
+      "cancelToRestorationMs": 19814,
+      "restorationReason": "cancelled"
+    },
+    {
+      "test": "expiry",
+      "result": "pass",
+      "startRequestUtc": "2026-12-23T06:15:45.234Z",
+      "startAcknowledgedMs": 13142,
+      "confirmedPausedUtc": "2026-12-23T06:17:23.734+00:00",
+      "activeSamples": 86,
+      "activePowerW": [
+        10.77,
+        11.76
+      ],
+      "activeInputMillivolts": [
+        5095.0,
+        5120.0
+      ],
+      "peakReportedGHs": 508.98135,
+      "peakReportedBoardSensorC": 50.0,
+      "minimumFanRpm": 2373,
+      "peakFanRpm": 7725,
+      "acceptedShareCounterPeak": 0,
+      "rejectedShareCounterPeak": 0,
+      "displayErrorCounts": [
+        0,
+        0
+      ],
+      "after": {
+        "power": 0.69,
+        "fanrpm": 3163,
+        "miningPaused": true,
+        "mineOnBoot": 0,
+        "coreVoltageActual": 0.0,
+        "hashRate": 0.0,
+        "poolMatch": true,
+        "uptimeSeconds": 86581
+      },
+      "renewals": 0,
+      "cancelCommands": 0,
+      "firstStoppingMsFromRequest": 60114,
+      "coreIdleMsFromRequest": 80052,
+      "restorationReason": "lease_expired",
+      "heartbeats": 76,
+      "maxObservedHeartbeatGapMs": 1105
+    },
+    {
+      "test": "USB loss",
+      "result": "pass",
+      "startRequestUtc": "2026-12-23T06:17:46.274Z",
+      "startAcknowledgedMs": 13490,
+      "confirmedPausedUtc": "2026-12-23T06:18:37.245+00:00",
+      "activeSamples": 26,
+      "activePowerW": [
+        11.01,
+        11.89
+      ],
+      "activeInputMillivolts": [
+        5233.75,
+        5276.25
+      ],
+      "peakReportedGHs": 455.25378,
+      "peakReportedBoardSensorC": 48.0,
+      "minimumFanRpm": 2451,
+      "peakFanRpm": 7681,
+      "acceptedShareCounterPeak": 0,
+      "rejectedShareCounterPeak": 0,
+      "displayErrorCounts": [
+        0,
+        0
+      ],
+      "after": {
+        "power": 0.68,
+        "fanrpm": 3193,
+        "miningPaused": true,
+        "mineOnBoot": 0,
+        "coreVoltageActual": 0.0,
+        "hashRate": 0.0,
+        "poolMatch": true,
+        "uptimeSeconds": 86655
+      },
+      "renewals": 0,
+      "cancelCommands": 0,
+      "firstStoppingMsFromRequest": 28277,
+      "coreIdleMsFromRequest": 47888,
+      "usbLossDetectedMs": 26094,
+      "lossToFirstStoppingMs": 2183,
+      "lossToIdleMs": 21795,
+      "restorationReason": null
+    }
+  ],
+  "regtestSetup": "Advanced stale local tip from 134 to 135 before testing. Height remained 135. Adapter acknowledgement count stayed at four.",
+  "limitations": [
+    "The board sensor is not a die temperature measurement. Short samples do not establish sustained performance.",
+    "Stop timings are host observations. Telemetry can remain cached during cooldown.",
+    "The disconnected controller could not return a serial stop reason.",
+    "Each case ran once. Clean log samples and visual observations cannot exclude an intermittent display fault."
+  ],
+  "cleanup": {
+    "previewRemoved": true,
+    "regtestHostStopped": true,
+    "inboundRules": 0,
+    "dynamicAddressWithdrawn": true
+  }
+}
