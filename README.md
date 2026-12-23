@@ -16,7 +16,7 @@ This repository coordinates the open-source Bitcoin Work Gate, miner firmware, h
 
 Check out the [workspace repositories](ORCHESTRATION.md#start-from-the-workspace) side by side. Run `just status`, `just doctor` and `just compatibility` here to check revisions, tools and shared fixtures.
 
-The [software evidence](docs/compatibility.md#private-staging-candidate) covers the split pool, work-gated signup, firmware candidate and simulated fleet. The next acceptance session needs supervised hardware.
+Both miners have completed individual Gate transport checks and reported to the [physical fleet dashboard](docs/compatibility.md#physical-fleet-monitoring) without USB. Separate-network access, Mac-offline verification and supervised mainnet work remain open.
 
 | If you want to…                                      | Read                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------ |

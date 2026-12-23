@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Architecture](ARCHITECTURE.md) · [Cross-repository work](ORCHESTRATION.md) · [Compatibility](docs/compatibility.md)
 
-**Current scope** — [Software and private staging evidence](docs/compatibility.md#private-staging-candidate) is separate from physical acceptance. Follow the [supervised acceptance plan](docs/supervised-acceptance.md) for Gamma 601, Ultra 205 and the separate mainnet decision.
+**Current scope** — [Physical fleet evidence](docs/compatibility.md#physical-fleet-monitoring) covers both paused boards on a shared network. Independent remote access remains open. Follow the [supervised acceptance plan](docs/supervised-acceptance.md) for Gamma 601, Ultra 205 and the separate mainnet decision.
 
 The first product demonstration is a user who completes a challenge, verifies one email address, pairs a miner, unplugs USB and views live readings from another network. The public pool is a parallel project. Its split-payout work can proceed independently of a private signup demonstration using the existing disclosed test profile.
 
@@ -46,9 +46,11 @@ If a candidate fails, keep the failing revision and first failure in the record.
 Keep monitoring read-only. The [pilot](https://github.com/bright-builds-llc/bitaxe-worker-management#device-pairing-and-monitoring) defines stale state, retention, export and revocation. Verify both physical miners before closing this milestone.
 
 - [x] Verify the simulated two-miner flow, account CSV, revoked reconnect refusal and continued reporting by the other miner.
-- [ ] Require fresh strong authentication and local confirmation per device. Reject pairing by serial number alone.
-- [ ] Pair two devices, unplug USB, close the original browser and inspect the account on another network. Compare readings with local observations.
-- [ ] Disconnect, reconnect and revoke one device. Mark stale data visibly and leave the other miner unaffected. A second account cannot read or control either device.
+- [x] Confirm each pairing with a passkey and a local signed device proof. The board name only labels a device.
+- [x] Pair two physical miners, close the enrollment window, unplug USB and compare phone readings on Wi-Fi with local observations.
+- [ ] Verify access from a separate network with the Mac offline. Keep the staging firewall restricted.
+- [x] Observe one physical device becoming stale, offline and online again. Check uninterrupted telemetry for the other miner and isolated exports for a second account.
+- [ ] Confirm recovery across a cold start on both boards. Keep destructive revocation on disposable identities until recovery is supported or a physical retirement is explicitly authorized.
 - [ ] Before enabling remote commands, test expired and replayed operations across reconnects, local overrides and the command audit trail.
 
 ## M3 Renew the whole account

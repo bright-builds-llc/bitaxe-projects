@@ -2,6 +2,21 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Physical fleet monitoring
+
+**2026-12-23 UTC · Two physical miners on private AWS staging.** The [run record](evidence/2026-12-23-physical-fleet.json) identifies the builds and observed limits. The owner enrolled a real passkey after the CPU regtest share, test threshold event and SES email verification. Each pairing required fresh owner verification and a signed USB response from the registered board. The miner then authenticated its own outbound WebSocket over TLS.
+
+| Board     | Firmware   | What happened                                                                                                                                                                                                                                                      |
+| --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Gamma 601 | `b3b18c88` | Moving the relay stack to external RAM and keeping signing and storage on the internal Gate owner enabled pairing. The Gamma continued reporting throughout the Ultra outage. Its clock logic still predates the cold-start fix.                                   |
+| Ultra 205 | `29d40bce` | A failed Gate startup on the first relay build triggered automatic rollback. Deferred startup let `1a823d2b` pair. After power loss the saved pairing loaded but TLS waited on the clock. Immediate synchronization restored the original grant without rebinding. |
+
+The owner saw both miners on a phone over home Wi-Fi after USB removal and browser closure. Both boards stayed paused. A typical local comparison showed about 5 W and 3,670 RPM on the Gamma and about 0.8 W and 3,170 RPM on the Ultra. Paused sensor values are unavailable and can appear as zero. The initial account CSV had 13 rows. The same export function later returned 43 rows for the owner and none for a separate synthetic account.
+
+During the Ultra outage the owner observed stale status and received a single offline notification in the app and by email. After the repair, the service recorded one recovery. The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/main/scripts/usb-update) automatically entered the bootloader and verified both writes on the Ultra. Neither required a BOOT press. Both active slots were preserved during their respective updates and the factory partition remained outside the write set.
+
+**Open checks.** The Mac stayed online. The carrier changed the phone's source address between requests, so the owner deferred separate-network acceptance. The physical grants were retained. No live payout, mining under load or Gate regression on the new images was tested in this fleet session.
+
 ## Ultra 205 supervised transport
 
 **2026-12-23 UTC · One physical Ultra 205 passed three isolated sessions.** The [sanitized results](evidence/2026-12-23-ultra-205-acceptance.json) cover firmware `2b43b389` on a BM1366, the Gate browser page with a local serial bridge and native TLS from the miner to the private AWS adapter. Each run received one synthetic difficulty-4096 job. The ordinary pool was stopped and no work credit or rewards were issued.
