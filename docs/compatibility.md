@@ -2,14 +2,29 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Cold boot recovery on both miners
+
+**2026-12-23 UTC · Both miners resumed telemetry on the saved pairing.** The [cold boot record](evidence/2026-12-23-fleet-cold-boots.json) covers one supervised power cycle per board with both USB cables removed. Both ran the same [clock-fix firmware](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/29d40bceb4e80b503b5db582087f03cbf0f05063).
+
+The Gamma started on `b3b18c88` in `ota_1`. The USB updater matched the registered board, verified the inactive application by readback and selected `ota_0`. The Gamma marked the trial valid. The running digest and paused settings matched after the 125-second observation window. The Ultra already had the target image in `ota_1` and required no write.
+
+| Board restarted | Uptime in first AWS sample | Oldest reading from the other board during observation |
+| --------------- | -------------------------- | ------------------------------------------------------ |
+| Gamma 601       | 15 seconds                 | 8.841 seconds                                          |
+| Ultra 205       | 13 seconds                 | 9.317 seconds                                          |
+
+Both devices reported a power-on reset, clock synchronization, a stored pairing and an authenticated relay. Each restarted its sample sequence at one. The other device stayed online in all 20 observations per test. The times above come from board uptime and exclude the time power was disconnected.
+
+Mining remained paused, with boot mining disabled and zero reported hashrate. This session used private HTTPS access on the home network. It did not exercise cellular access, a Mac-offline session, live mining or the Gate under load.
+
 ## Physical fleet monitoring
 
 **2026-12-23 UTC · Two physical miners on private AWS staging.** The [run record](evidence/2026-12-23-physical-fleet.json) identifies the builds and observed limits. The owner enrolled a real passkey after the CPU regtest share, test threshold event and SES email verification. Each pairing required fresh owner verification and a signed USB response from the registered board. The miner then authenticated its own outbound WebSocket over TLS.
 
-| Board     | Firmware   | What happened                                                                                                                                                                                                                                                      |
-| --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gamma 601 | `b3b18c88` | Moving the relay stack to external RAM and keeping signing and storage on the internal Gate owner enabled pairing. The Gamma continued reporting throughout the Ultra outage. Its clock logic still predates the cold-start fix.                                   |
-| Ultra 205 | `29d40bce` | A failed Gate startup on the first relay build triggered automatic rollback. Deferred startup let `1a823d2b` pair. After power loss the saved pairing loaded but TLS waited on the clock. Immediate synchronization restored the original grant without rebinding. |
+| Board     | Firmware   | What happened                                                                                                                                                                                                                                                         |
+| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gamma 601 | `b3b18c88` | Moving the relay stack to external RAM and keeping signing and storage on the internal Gate owner enabled pairing. The Gamma continued reporting throughout the Ultra outage. This initial build predates the [cold boot retest](#cold-boot-recovery-on-both-miners). |
+| Ultra 205 | `29d40bce` | A failed Gate startup on the first relay build triggered automatic rollback. Deferred startup let `1a823d2b` pair. After power loss the saved pairing loaded but TLS waited on the clock. Immediate synchronization restored the original grant without rebinding.    |
 
 The owner saw both miners on a phone over home Wi-Fi after USB removal and browser closure. Both boards stayed paused. A typical local comparison showed about 5 W and 3,670 RPM on the Gamma and about 0.8 W and 3,170 RPM on the Ultra. Paused sensor values are unavailable and can appear as zero. The initial account CSV had 13 rows. The same export function later returned 43 rows for the owner and none for a separate synthetic account.
 

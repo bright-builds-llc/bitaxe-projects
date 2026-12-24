@@ -1,0 +1,87 @@
+{
+  "scope": "Owner-supervised individual cold boots, local AxeOS checks and AWS telemetry over TLS. Both miners paused with USB removed.",
+  "firmware": "29d40bceb4e80b503b5db582087f03cbf0f05063",
+  "appSha256": "c0f6d8f2970dc8524765ae4861f429b2fd0b2d6f5d441c36f31f79ffab0444be",
+  "infrastructure": "335c896376ca9eb5c63a6fbd9807c2d9e2b38eca",
+  "management": "4bcfc35da977d067bf91752bfba336465bb9a190",
+  "gammaUpdate": {
+    "from": "b3b18c886fca86c659cad00be37856184e01c4a1",
+    "fromSlot": "ota_1",
+    "toSlot": "ota_0",
+    "usbAutomaticBootloader": true,
+    "readbackVerified": true,
+    "trialMarkedValid": true,
+    "pausedSettingsVerifiedAfter125s": true
+  },
+  "runs": [
+    {
+      "board": "gamma",
+      "model": "601",
+      "powerOnReset": true,
+      "slot": "ota_0",
+      "firmwareDigestMatched": true,
+      "usbAbsent": true,
+      "clockSynchronized": true,
+      "loadedSavedPairing": true,
+      "authenticated": true,
+      "beforePowerLossUptimeS": 261,
+      "firstObservedPostBootSequence": 1,
+      "firstObservedPostBootUptimeS": 15,
+      "firstObservedPostBootReadingUtc": "2026-12-23T22:38:59+00:00",
+      "peerMaxSampleAgeMs": 8841,
+      "peerUptimeAdvanced": true,
+      "peerObservations": 20,
+      "localAfter": {
+        "miningPaused": true,
+        "mineOnBoot": 0,
+        "fanrpm": 3670,
+        "power": 4.9955845,
+        "voltage": 5453.125,
+        "hashRate": 0.0,
+        "fault": false,
+        "displayError": false
+      },
+      "finalVerifiedUptimeS": 288
+    },
+    {
+      "board": "ultra",
+      "model": "205",
+      "powerOnReset": true,
+      "slot": "ota_1",
+      "firmwareDigestMatched": true,
+      "usbAbsent": true,
+      "clockSynchronized": true,
+      "loadedSavedPairing": true,
+      "authenticated": true,
+      "beforePowerLossUptimeS": 55203,
+      "firstObservedPostBootSequence": 1,
+      "firstObservedPostBootUptimeS": 13,
+      "firstObservedPostBootReadingUtc": "2026-12-23T22:40:15+00:00",
+      "peerMaxSampleAgeMs": 9317,
+      "peerUptimeAdvanced": true,
+      "peerObservations": 20,
+      "localAfter": {
+        "miningPaused": true,
+        "mineOnBoot": 0,
+        "fanrpm": 3231,
+        "power": 0.7,
+        "voltage": 5471.25,
+        "hashRate": 0.0,
+        "fault": false,
+        "displayError": false
+      },
+      "finalVerifiedUptimeS": 210
+    }
+  ],
+  "pairingGrantsOlderThanHours": 12,
+  "regtestHeightBeforeAndAfter": 135,
+  "limits": [
+    "One cold boot per miner. Times use board uptime reported in samples, not a stopwatch from the power switch.",
+    "No mining load, separate-network, cellular or Mac-offline test. No new pairing, physical revocation or external mail."
+  ],
+  "regtestCleanup": {
+    "stopped": true,
+    "inboundRules": 0,
+    "addressRecordWithdrawn": true
+  }
+}

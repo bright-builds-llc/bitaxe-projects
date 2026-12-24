@@ -50,8 +50,10 @@ Keep monitoring read-only. The [pilot](https://github.com/bright-builds-llc/bita
 - [x] Pair two physical miners, close the enrollment window, unplug USB and compare phone readings on Wi-Fi with local observations.
 - [ ] Verify access from a separate network with the Mac offline. Keep the staging firewall restricted.
 - [x] Observe one physical device becoming stale, offline and online again. Check uninterrupted telemetry for the other miner and isolated exports for a second account.
-- [ ] Confirm recovery across a cold start on both boards. Keep destructive revocation on disposable identities until recovery is supported or a physical retirement is explicitly authorized.
+- [x] Confirm [cold boot recovery on both miners](docs/compatibility.md#cold-boot-recovery-on-both-miners) without USB or fresh pairing.
 - [ ] Before enabling remote commands, test expired and replayed operations across reconnects, local overrides and the command audit trail.
+
+Keep destructive revocation on disposable identities until recovery is supported or a physical retirement is explicitly authorized.
 
 ## M3 Renew the whole account
 
