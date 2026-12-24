@@ -57,7 +57,7 @@ Keep destructive revocation on disposable identities until recovery is supported
 
 ## M3 Renew the whole account
 
-Record the term, exact work requirement, grace period and effect of early or late renewal. Use an explicit product policy for the pilot. Defer cost modeling until usage is meaningful.
+Follow the [integrated Gate and fleet renewal plan](docs/gate-fleet-renewal-plan.md). First prove that both miners keep reporting during a dedicated session on the clock-fix firmware. Then verify that either worker can renew the whole account exactly once. Keep service economics, cellular testing and mainnet outside this cycle.
 
 - [ ] Either miner can satisfy a dedicated renewal alone. No block discovery is required. Verify restoration of both running and previously paused states in separate runs.
 - [ ] Duplicate accepted events, repeated redemption and execution retries extend the subscription once. A signup pass cannot authorize renewal.
