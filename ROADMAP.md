@@ -59,6 +59,8 @@ Keep destructive revocation on disposable identities until recovery is supported
 
 Follow the [integrated Gate and fleet renewal plan](docs/gate-fleet-renewal-plan.md). First prove that both miners keep reporting during a dedicated session on the clock-fix firmware. Then verify that either worker can renew the whole account exactly once. Keep service economics, cellular testing and mainnet outside this cycle.
 
+- [x] [Verify the local software path](docs/compatibility.md#gate-and-fleet-renewal-in-software) with two reporters, per-share accounting, simulated completion and lost-response recovery.
+- [ ] Repeat on isolated private AWS regtest with disposable state before supervised work.
 - [ ] Either miner can satisfy a dedicated renewal alone. No block discovery is required. Verify restoration of both running and previously paused states in separate runs.
 - [ ] Duplicate accepted events, repeated redemption and execution retries extend the subscription once. A signup pass cannot authorize renewal.
 - [ ] After lapse, demonstrate local mining, account recovery, device revocation and a fresh renewal without relying on paid remote features.

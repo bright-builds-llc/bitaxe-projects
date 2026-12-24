@@ -81,7 +81,7 @@ The [product policy](README.md#agreed-product-direction) defines the split and e
 | Ordinary pool use       | No account association by default                                 | Public Stratum works independently of management.                                |
 | Later opt-in earning    | An explicit account link and deduplicated work records            | Ordinary mining continues. Exclude challenge work and previously counted events. |
 
-Recurring service work extends the [current BWG defaults](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/v1-policy-defaults.md). Define it in a management decision before rollout. Keep successful actions separate from any future credit balance. A signup pass cannot pay for a renewal.
+Recurring service work extends the [current BWG defaults](https://github.com/bright-builds-llc/bitaxe-turnstile-system/blob/main/docs/design/v1-policy-defaults.md). The [pilot policy](docs/gate-fleet-renewal-plan.md#pilot-decisions) fixes the threshold and term. Management stores a single receipt per intent and adds 30 days to the later of current expiry and accepted redemption time. Keep successful actions separate from any future credit balance. A signup pass cannot pay for a renewal.
 
 ### Pool admission
 
@@ -95,10 +95,10 @@ Start with the existing local rehearsal. For a hosted pilot, keep the Authority 
 
 Expose only the intended web, relay and mining endpoints. Keep node RPC, databases and signing material private. Choose the hosting provider after measuring the pilot. Record exact artifacts and migration versions per environment, rehearse restore and rollback, and expose build provenance in the dashboard.
 
-| Failure                           | Expected behavior                                                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Browser closes or a lease expires | Stop challenge mining and restore the baseline. Require fresh admission before another start.                                     |
-| Gate or adapter outage            | Withhold unverified progress. Retry recorded events without duplicate credit. Ordinary pool mining and block submission continue. |
-| Pool or node cannot admit a job   | Withhold that job. Never silently switch destinations or terms.                                                                   |
-| Relay outage or access revocation | Mark telemetry stale, reject unauthorized commands and leave local controls usable.                                               |
-| Subscription lapses               | Keep local mining, revocation, account access and renewal available. Decide hosted feature limits separately.                     |
+| Failure                           | Expected behavior                                                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browser closes or a lease expires | Stop challenge mining and restore the baseline. Require fresh admission before another start.                                                                                   |
+| Gate or adapter outage            | Withhold unverified progress. Retry recorded events without duplicate credit. Ordinary pool mining and block submission continue.                                               |
+| Pool or node cannot admit a job   | Withhold that job. Never silently switch destinations or terms.                                                                                                                 |
+| Relay outage or access revocation | Mark telemetry stale, reject unauthorized commands and leave local controls usable.                                                                                             |
+| Subscription lapses               | Keep local mining, revocation, account access and renewal available. Pause new samples, device alerts and pairing after grace. Preserve existing pairings and retained exports. |

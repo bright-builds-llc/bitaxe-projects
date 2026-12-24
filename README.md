@@ -42,6 +42,8 @@ Publish source, build instructions, example configuration and reproducible tests
 
 Start with dedicated mining sessions. Completing the required verified work earns service for the whole account even if the miner never finds a block. Later, let users opt in to earning service through ordinary mining on our pool. Keep anonymous pool use available. Count each unit of accepted work toward at most one subscription benefit.
 
+The [pilot defaults](docs/gate-fleet-renewal-plan.md#pilot-decisions) give each enrolled account a 30-day trial. A dedicated renewal earns 30 more days for 2^46 expected hashes, with seven days of grace after expiry. Renewal and enforcement are opt-in deployment settings.
+
 Plan for Bright Builds to cover early hosting costs. Revisit service economics when usage is substantial enough to estimate costs from actual workloads.
 
 ### Solo reward policy
@@ -75,7 +77,6 @@ The [roadmap](ROADMAP.md) places each decision alongside the first milestone tha
 - How to handle users without a payout address and how ordinary miners will accept new terms on a headless device.
 - How to link ordinary pool work to an account and set the work requirement for each earning path.
 - How to recover accounts after passkey loss.
-- The initial service term, renewal work requirement and grace period.
 - Device transfer after revocation and production hosting limits.
 
 ## Design references

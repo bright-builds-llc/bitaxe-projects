@@ -1,0 +1,121 @@
+{
+  "scope": "Local software only. Simulated serial workers, authenticated WSS telemetry, TLS Stratum, Chrome, disposable PostgreSQL and in-memory SQLite. No AWS deployment or physical miner session.",
+  "dateUtc": "2026-12-24",
+  "plan": "0ef8b54b6391575b7eb0a25f94ae5eebaa1b3351",
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "infrastructure": "d03c040d408fee2734a390b0e8382beeeac49e69",
+  "firmwareAdmissionOnly": "29d40bceb4e80b503b5db582087f03cbf0f05063",
+  "sha256": {
+    "target/debug/gate-authority": "562f58996d740a0654107c4bc2690f2b7881c0a67bb0264c3f6fb92d1fbc24ca",
+    "target/debug/reference-service": "f51d21b8dd1c99ce4d7b0273370bd2af2b24acc45b72c07eb679fc6adc34695e",
+    "target/debug/pool-adapter": "6e2d5c4a504ff323efc69b7d6e8ef7d58c84655823ec5d907d53c8af13932689",
+    "dist/reference-page/reference-account-page-entry.js": "bcbb8f4797f1bf9e448c5dbbbba303adf494ca8c17f3ea654a39130243253755",
+    "reference/subscription-renewal.html": "85e8de329ddbbcbcf0b18ecec652c4b44df521cef587cd5e790dbee7067e4131"
+  },
+  "firmwareApplicationSha256": "c0f6d8f2970dc8524765ae4861f429b2fd0b2d6f5d441c36f31f79ffab0444be",
+  "policy": {
+    "id": "subscription_renewal_v1",
+    "expectedHashes": 70368744177664,
+    "trialDays": 30,
+    "termDays": 30,
+    "graceDays": 7,
+    "testServiceBasisPoints": 210
+  },
+  "isolation": "Random test issuer and lease key. Checked the archived capabilities and cached staging public key offline. Neither the live signer nor physical firmware executed in this test.",
+  "rejectAll": {
+    "longestGapMs": 10004,
+    "activeReadingsByReporter": [
+      2,
+      8
+    ],
+    "rejectedReplayResponses": 0,
+    "results": [
+      {
+        "simulated": "601",
+        "renewals": 1,
+        "restoration": "cancelled",
+        "verified": 0,
+        "syntheticThreshold": false,
+        "responseDropped": false,
+        "receipts": 0,
+        "from": "2027-01-23T06:09:03.807Z",
+        "to": "2027-01-23T06:09:03.807Z"
+      },
+      {
+        "simulated": "205",
+        "renewals": 1,
+        "restoration": "cancelled",
+        "verified": 0,
+        "syntheticThreshold": false,
+        "responseDropped": false,
+        "receipts": 0,
+        "from": "2027-01-23T06:09:03.807Z",
+        "to": "2027-01-23T06:09:03.807Z"
+      },
+      {
+        "simulated": "601",
+        "fault": "disconnect",
+        "restoration": "lost_continuity",
+        "receipts": 0
+      },
+      {
+        "simulated": "205",
+        "fault": "expiry",
+        "restoration": "lease_expired",
+        "receipts": 0
+      }
+    ]
+  },
+  "simulatedDelivery": {
+    "longestGapMs": 10003,
+    "activeReadingsByReporter": [
+      2,
+      2
+    ],
+    "rejectedReplayResponses": 3,
+    "results": [
+      {
+        "simulated": "601",
+        "renewals": 1,
+        "restoration": "challenge_satisfied",
+        "verified": 429,
+        "syntheticThreshold": true,
+        "responseDropped": false,
+        "receipts": 1,
+        "from": "2027-01-23T06:09:11.613Z",
+        "to": "2027-02-22T06:09:11.613Z"
+      },
+      {
+        "simulated": "205",
+        "renewals": 1,
+        "restoration": "challenge_satisfied",
+        "verified": 429,
+        "syntheticThreshold": true,
+        "responseDropped": true,
+        "receipts": 2,
+        "from": "2027-02-22T06:09:11.613Z",
+        "to": "2027-03-24T06:09:11.613Z"
+      }
+    ]
+  },
+  "interpretation": "Each delivery run submitted one verified software share at difficulty 0.0000001, worth 429 expected hashes. No expiry changed at that point. A marked test-only threshold event then drove redemption. The second response was lost. Both explicit replays and a browser retry were refused. Zero full terms were earned by work.",
+  "checks": {
+    "gateRustPassed": 511,
+    "standaloneHydraIgnored": 2,
+    "gateBunPassed": 1606,
+    "managementPassed": 84,
+    "infrastructureNodePassed": 52,
+    "sharedFixturesMatched": 19
+  },
+  "outstanding": [
+    "Private AWS software deployment and isolated replay",
+    "Full work threshold and restoration on each board",
+    "Physical concurrent monitoring, safety margins and outage recovery"
+  ],
+  "deferred": [
+    "Cellular and separate network",
+    "Mac offline",
+    "Mainnet"
+  ]
+}

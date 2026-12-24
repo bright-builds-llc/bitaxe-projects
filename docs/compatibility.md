@@ -2,6 +2,18 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Gate and fleet renewal in software
+
+**2026-12-24 UTC · Both simulated workers passed the local regression.** The [software record](evidence/2026-12-24-gate-fleet-renewal.json) pins the four revisions, application digests, policy and test dates. The rehearsal used a temporary signer and checked the archived relay image against cached public inputs. The private AWS deployment and physical tests remain open.
+
+| Run                      | Observation                                                                                                                                                       | Account effect                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Reject-all TLS           | Both workers extended a lease, cancelled and restored. Separate simulated disconnect and lease expiry stopped work.                                               | No credit or receipt.                                            |
+| Independent share checks | Each worker submitted one software share. The verifier, Gate and browser agreed on 429 expected hashes.                                                           | Expiry stayed unchanged.                                         |
+| Simulated completion     | The test fixture supplied the remaining threshold separately for each worker. Chrome retried a lost response. Gate rejected that retry and both explicit replays. | Two receipts added 60 days total to the same disposable account. |
+
+Both authenticated WSS reporters supplied at least two active readings per worker in the delivery run. The largest gap across the final rehearsals was 10.004 seconds. These checks demonstrate delivery and recovery. A full renewal still requires 70,368,744,177,664 expected hashes of verified work in a dedicated session.
+
 ## Cold boot recovery on both miners
 
 **2026-12-23 UTC · Both miners resumed telemetry on the saved pairing.** The [cold boot record](evidence/2026-12-23-fleet-cold-boots.json) covers one supervised power cycle per board with both USB cables removed. Both ran the same [clock-fix firmware](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/29d40bceb4e80b503b5db582087f03cbf0f05063).
