@@ -6,6 +6,7 @@
     "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
     "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
   },
+  "gateCommit": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
   "gate": {
     "handoverRequestedUtc": "2026-12-27T22:11:32.179Z",
     "startUtc": "2026-12-27T22:12:23.212Z",
