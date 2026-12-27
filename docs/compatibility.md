@@ -2,6 +2,18 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Running local mining during lapse
+
+**December 27 UTC · [The Gamma 601 resumed local mining automatically](evidence/2026-12-27-running-lapse.json).** Both saved pool slots temporarily targeted a private TLS server on the operator’s Mac. It supplied non-paying jobs and rejected every submission. The operator resumed the Gamma once at the beginning of the test. The Ultra 205 remained paused.
+
+1. The disposable monitoring service authenticated both boards using their registered public keys. After the second Gamma mining reading, a 15-minute jump on the test clock moved its disposable account from grace to lapse. The Gamma kept submitting work.
+1. The first Gate connection requested a cooldown. The next established an encrypted difficulty-4096 lease, renewed it once and requested cancellation 35.7 seconds after the start request. No pass or credit resulted.
+1. After Gate confirmed restoration, the Mac issued a new difficulty-1024 job on a fresh connection at 15.801 seconds. The Gamma submitted work at 29.159 seconds without another resume command. The operator then paused it and verified zero hashrate before restoring both pool entries.
+
+The service discarded 23 authenticated Gamma readings during lapse. Stored history, latest readings and device notifications stayed unchanged. The Ultra’s separate active test account received 33 readings with a maximum gap of 10.061 seconds. Both miners returned to the pilot with their original pairings. The pilot expiry and two receipts matched the preflight record.
+
+All visible pool settings matched after restoration. The firmware preserved masked passwords through its settings API. Hidden password bytes could not be compared. Only the Gamma exercised a running baseline. The local fixture counted submissions for the assigned jobs without validating proof of work.
+
 ## Physical relay outage
 
 **December 27 UTC · [The Gamma 601 recovered without re-pairing](evidence/2026-12-27-physical-relay-outage.json).** A temporary server filter disconnected only the Gamma’s authenticated monitoring socket during encrypted Gate work. The Ultra 205 stayed online across 44 readings with a maximum gap of 10.055 seconds. Both USB cables stayed connected.
@@ -10,7 +22,7 @@ The Gamma renewed its lease once. It accepted cancellation during the outage, re
 
 The fleet service showed the Gamma as stale, then offline 316.245 seconds after its last sample. The filter released automatically. The next authenticated sample arrived 63.094 seconds after release. The service recorded one offline alert and one recovery and queued both emails locally. Both pairings, two prior receipts and the account expiry were unchanged. The final fleet check showed both devices online before shutdown.
 
-This test started from pause. Restoration to running, isolated local mining during a subscription lapse remains open.
+This test started from pause. The [running baseline test](#running-local-mining-during-lapse) separately covered a subscription lapse.
 
 ## Subscription lifecycle and recovery
 
@@ -19,7 +31,7 @@ This test started from pause. Restoration to running, isolated local mining duri
 - **Lapse.** After 30 days of trial and seven days of grace, the service stopped storing telemetry. A separate Chrome test used an existing virtual passkey to sign back in, export retained history and revoke a disposable device. Recovery after losing the sole passkey remains outside this test.
 - **Delivery.** Management restarted before applying the first callback and after committing the second. Four attempts produced two receipts. The late renewal started at acceptance and the early renewal preserved the remaining term. Both pairings survived. The other owner saw no devices or receipts.
 - **Interruption.** During the second lease, the simulated Ultra lost its monitoring connection for 310 seconds on the service clock. The Gamma kept reporting. The Ultra went offline at five minutes and reauthenticated with its original key. One incident and one recovery were queued locally.
-- **Local control.** The firmware emulator restored paused and running baselines for both models after lease expiry and link loss. The later [physical relay test](#physical-relay-outage) covered the interruption during work. The running baseline remains open.
+- **Local control.** The firmware emulator restored paused and running baselines for both models after lease expiry and link loss. The later [physical relay test](#physical-relay-outage) covered the interruption during work. The [Gamma running baseline](#running-local-mining-during-lapse) also passed on hardware.
 
 ## Physical earned renewals
 

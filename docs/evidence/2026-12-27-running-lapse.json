@@ -1,0 +1,75 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "Supervised Gamma 601 on home Wi-Fi and USB. Ultra 205 remained paused as a control. No firmware changes, mainnet, cellular, external email or payouts.",
+  "firmware": {
+    "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
+  },
+  "gate": {
+    "handoverRequestedUtc": "2026-12-27T22:11:32.179Z",
+    "startUtc": "2026-12-27T22:12:23.212Z",
+    "durationMs": 60000,
+    "difficulty": 4096,
+    "renewals": 1,
+    "cancelRequestedMs": 35700,
+    "restoredUtc": "2026-12-27T22:13:46.832Z",
+    "restoredMs": 83620,
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "otherFees": 0,
+    "sessions": 1,
+    "acceptedEvents": 0,
+    "progress": 0,
+    "passes": 0,
+    "outcome": "Initial browser connection requested local cooldown. The next connection obtained the lease and cancelled it. One unused challenge and one cancelled challenge had zero progress."
+  },
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "infrastructure": "bba96cf6a9d40278c707954d9ba62bd205452589",
+  "transportBundleSha256": "faf0de8be04c2b557eacb22dad0613ba650393107c11a7f29b5605afdda0f2e3",
+  "method": "The disposable management process used the pinned service image, an in-memory store, synthetic owners and the two enrolled public keys. Separate owners kept the Ultra active. A temporary WSS route accepted only known keys and used the deployed device authentication and sample handler. No pilot account data was copied into the test store. Only the disposable service clock advanced.",
+  "fixture": "Both Gamma pool slots pointed at one temporary Mac TLS endpoint with a custom certificate, a disposable worker name and fallback disabled. The endpoint supplied synthetic null-parent jobs, discarded authorization without logging it, rejected submissions and had no mining upstream. The fixture counted submissions matching the active job and worker. It did not validate proof of work.",
+  "lapse": {
+    "enforcement": true,
+    "graceDays": 7,
+    "advanceMs": 900000,
+    "crossedAtUtc": "2026-12-27T22:11:05.354Z",
+    "trigger": "Second mining sample while in grace. The injected clock crossed the grace boundary immediately afterward.",
+    "storedBeforeLapse": 10,
+    "discardedAfterLapse": 23,
+    "authenticationsPerDevice": 1,
+    "observed": "Each lapsed frame advanced the authenticated sequence. The fleet read model reported Paused. Stored samples, latest reading, last seen time, device activity, device alerts and device outbox stayed unchanged. Hashing was observed before Gate, during its lease and after handback.",
+    "controlReadings": 33,
+    "controlMaxGapMs": 10061,
+    "controlStayedOnline": true
+  },
+  "localMining": {
+    "difficulty": 1024,
+    "firstJobUtc": "2026-12-27T22:10:47.643Z",
+    "firstSubmissions": 8,
+    "submissionsAfterLapseBeforeHandover": 6,
+    "firstConnectionClosedUtc": "2026-12-27T22:11:47.802Z",
+    "freshJobUtc": "2026-12-27T22:14:02.633Z",
+    "freshJobAfterGateRestorationMs": 15801,
+    "firstReturnSubmissionUtc": "2026-12-27T22:14:15.991Z",
+    "submissionAfterGateRestorationMs": 29159,
+    "secondSubmissions": 2,
+    "submissionsBeforeFinalPauseRequest": 1,
+    "returnHashrateGhS": 914.3955,
+    "manualResumeAfterGate": false,
+    "finalPauseRequestedUtc": "2026-12-27T22:14:29.093Z"
+  },
+  "gamma": {
+    "peakTempC": 48.375,
+    "peakPowerW": 13.245,
+    "inputMv": [
+      5257.8125,
+      5453.125
+    ],
+    "minInternalHeapBytes": 13027,
+    "ownerObservedCoolingAndDisplaysNormal": true,
+    "acceptedShares": 0
+  },
+  "restoration": "Verified zero hashrate, pause and core power down before restoring the two saved entries. Compared all visible fields, confirmed fallback and mining on boot disabled, verified installed image again. Both original pairings reconnected and reported zero hashrate. Pilot expiry and both original receipts matched. Temporary service removed, normal health checks passed, grants closed, DNS withdrawn and instance stopped.",
+  "limits": "Only the Gamma exercised a running baseline. The lapse was accelerated on a disposable account. No real subscription lapsed or renewed. Masked password preservation used the firmware sentinel. Hidden password bytes could not be read back. No independent voltage measurement."
+}
