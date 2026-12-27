@@ -1,0 +1,171 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "Software only. Local regtest, disposable owners, isolated PostgreSQL and SQLite, virtual serial devices, test TLS and local mail sinks. No physical miners, pilot state, external mail, AWS, cellular, mainnet or rewards.",
+  "sourceNote": "Production sources at each baseCommit. Each testCommit publishes the listed test inputs unchanged. The integrated runner used the infrastructure test inputs and clean pinned Gate and management base checkouts. Component suites ran separately with their test changes.",
+  "sources": {
+    "bitaxe-infrastructure": {
+      "baseCommit": "4d578677f1cc25910f45b1ed11664a9688e9a714",
+      "testInputSha256": {
+        "scripts/rehearsal/m3/run": "1ffebf2c3232b3dda9f777f06dd6ad164c07ad129c14208b925682bffdce79e9",
+        "scripts/rehearsal/m3/services.mjs": "040d9a78bd14f515ae2d29b5a5e199c5101900ca2a3360e5478cde443c74d046",
+        "scripts/rehearsal/m3/browser.mjs": "1e6b13654144654ae1e80b056c33edf94396d5bb833468aa39c9cd426a37ae65",
+        "scripts/rehearsal/m3/fleet.mjs": "e0c08d54af895f5ed986fb021dc427f128a30dac41236a2ca84657433753b2b1",
+        "scripts/rehearsal/m3/recovery.mjs": "461265a45c33327922edbf49a6a9018e3a608715c62fb108580108506d6d7587"
+      },
+      "testCommit": "bba96cf6a9d40278c707954d9ba62bd205452589"
+    },
+    "bitaxe-worker-management": {
+      "baseCommit": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+      "testInputSha256": {
+        "scripts/browser-check.mjs": "aad002704758fca1f0fe63fd350240b735f4fca9da52ff02c1d48b55359337ef",
+        "test/fleet.test.ts": "02d9cf9445898a2889a8db700f6e362e214aa07cf9bbd9e9e47f568d43b72a39",
+        "test/helpers.ts": "3243f5a7232ba05198b53c5db6c31539312f8ab2cefcf536e390da5c4180c571",
+        "test/lifecycle.test.ts": "45b40c15e7fafe8dbfc4cf2039c2ad807824ee1665a1b8a6df1c5bc87d2cc371",
+        "test/renewal-helper.ts": "a066474cae8a9f5b6f16cfd90a685dfa99dc3d96afccd2cacdc8375c19213e82",
+        "test/renewal.test.ts": "eacab0d1c10644f586ff32e0db3732eb472f8398bc1b3414e33b1eaac7fa960a"
+      },
+      "testCommit": "40d44b6c027482c8746b3386a545c29d7df47f8d"
+    },
+    "bitaxe-turnstile-system": {
+      "baseCommit": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+      "testInputSha256": {
+        "tests/relying_service_persistence/renewal.rs": "08c22b2eb8640a21bf7b03a9b3b89683ee1bcbf88a7683c0de7f344166f54d29",
+        "tests/relying_service_persistence/renewal/recovery.rs": "264fb71fc80bdca019e3fae7532516ed97a5b4b3288ef7ceae7de5d5eb1f37e8"
+      },
+      "testCommit": "30607ce95bdd17dae39b17e75a0d3e766459fb62"
+    },
+    "bitaxe-esp-miner-c": {
+      "baseCommit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+      "testInputSha256": {
+        "test-ci/main/CMakeLists.txt": "bc6124b88daaa7ef0d4a693ffbf9052c77526f67a6529f9542db42ae3785dc0f",
+        "test/main/CMakeLists.txt": "40919671a208dd0be830a2b578d915f0f8513a5b6c30f34cd37fbe5c309059db",
+        "test/main/test_bwg_handback.c": "d2639d5c1d6710f020d88f5b9941ad63bfdf9d99e8c3363d99076f1d9f5d06a2"
+      },
+      "testCommit": "246331da881e9b3c175715b88c22765871c58e83"
+    }
+  },
+  "policy": {
+    "id": "subscription_renewal_v1",
+    "expectedHashes": 70368744177664,
+    "trialDays": 30,
+    "graceDays": 7,
+    "termDays": 30,
+    "serviceBasisPoints": 210,
+    "enforcement": "Disposable management service only"
+  },
+  "controls": {
+    "rejectAll": {
+      "command": "scripts/rehearsal/m3/run",
+      "results": [
+        "cancelled",
+        "cancelled",
+        "lost_continuity",
+        "lease_expired"
+      ],
+      "receipts": 0,
+      "expiryChanged": false,
+      "longestTelemetryGapMs": 10012
+    },
+    "normalDelivery": {
+      "command": "scripts/rehearsal/m3/run --simulate-delivery",
+      "receipts": 2,
+      "extensionDays": 60,
+      "longestTelemetryGapMs": 10002
+    }
+  },
+  "recovery": {
+    "command": "scripts/rehearsal/m3/run --recovery",
+    "passedFreshRuns": 2,
+    "setup": "Two owners, two paired reporters on one account. Trial seeded 38 days in the past. Only the injected management clock advanced. Gate and lease deadlines used real time.",
+    "work": "Both delivery modes use one independently verified low-difficulty software share per worker (429 expected hashes) followed by a separate synthetic threshold event. Partial work alone added no time. No full term earned from these shares.",
+    "perRun": {
+      "first": "601 renewed from lapse. No new stored samples while lapsed. Management reopened its database before applying the callback and the proxy returned 503. Retry started one term at acceptance.",
+      "second": "205 renewed early. Management committed the term and restarted with notifications queued. Both the callback reply and the browser redemption reply were lost. The original expiry advanced exactly 30 days.",
+      "callbackAttempts": 4,
+      "distinctCallbackBodiesAndKeys": 2,
+      "managementServiceRestarts": 2,
+      "appliedIntents": 2,
+      "receipts": 2,
+      "receiptEmailsQueued": 2,
+      "explicitReplayHttpStatus": [
+        401,
+        401
+      ],
+      "otherOwnerDevices": 0,
+      "otherOwnerReceipts": 0,
+      "simulatedRelay": {
+        "worker": "205",
+        "serviceClockSecondsDisconnected": 310,
+        "staleChecksSeconds": [
+          50,
+          290
+        ],
+        "offlineCheckSeconds": 300,
+        "peer": "601 continued reporting every 10 service seconds",
+        "offlineAlerts": 1,
+        "recoveryAlerts": 1,
+        "incidentEmailsQueued": 2,
+        "originalPairingsReportingAfterRestart": 2
+      }
+    },
+    "exampleDisposableTimeline": {
+      "expiredTrialUtc": "2026-12-19T06:55:52.347Z",
+      "lateAcceptanceUtc": "2026-12-27T06:56:15.000Z",
+      "firstExpiryUtc": "2027-01-26T06:56:15.000Z",
+      "secondExpiryUtc": "2027-02-25T06:56:15.000Z"
+    }
+  },
+  "componentChecks": {
+    "management": {
+      "commands": [
+        "bun run verify",
+        "node scripts/browser-check.mjs"
+      ],
+      "testsPassed": 90,
+      "assertions": 294,
+      "repeatFleetAndLifecycle": {
+        "runs": 10,
+        "testsPassed": 210
+      },
+      "coverage": [
+        "Matched local mail and in-app notices at days 23, 29, 30 and 37. Exercised timeout, fourteen days of downtime, suppression of obsolete notices and replay after pruning.",
+        "Exercised access and telemetry during grace and lapse, concurrent starts, old and cross-owner callbacks, reconciliation across expiry and a status request racing retries.",
+        "Separate Chrome fixture with mocked Gate and virtual passkey. Verified sign-in, retained export and revocation after lapse. Closed the work tab, restarted the management process with an open intent and delivered a duplicate result."
+      ]
+    },
+    "gate": {
+      "checks": [
+        "cargo fmt --all",
+        "cargo clippy --all-targets --all-features -- -D warnings",
+        "cargo build --all-targets --all-features",
+        "cargo test --all-features",
+        "bun run test:webcrypto",
+        "bun run verify:lookup-vectors",
+        "bun run test:browser"
+      ],
+      "rustPassed": 512,
+      "ignored": "Two standalone Hydra integration tests",
+      "webPassed": 1606,
+      "conformanceProfilePassed": 8,
+      "coverage": "Fixture events B, duplicate B, then A yielded exactly 2^46 expected hashes. Adapter reopened after lost acknowledgement. Retry unavailable at 29 s, acknowledged at 30 s and empty at 31 s. One issuance. Restarted relying service rejected replay with HTTP 401 and returned the original acceptance time and redemption ID. Signup and other challenges refused."
+    },
+    "firmware": {
+      "hostCommand": "bash tools/run_bwg_host_tests.sh",
+      "hostPassed": 711,
+      "sanitizedPassed": 711,
+      "emulator": "ESP32-S3 QEMU 9.2.2, ESP-IDF 6.1, test-ci",
+      "emulatorPassed": 327,
+      "handbackCases": 8,
+      "coverage": "205 and 601 profiles, paused and running, expiry and link loss. Stopped at 14999 ms of quiet. Local authority and original pools restored at 15000 ms. Synthetic jobs, chip, stop confirmation and storage. No network or physical hashing."
+    },
+    "infrastructure": {
+      "nodePassed": 52,
+      "bunLayoutPassed": 12
+    }
+  },
+  "remaining": [
+    "Physical relay outage during Gate work",
+    "Running non-paying baseline and local mining during lapse on isolated hardware",
+    "Loss of the sole passkey is outside the existing-credential recovery test"
+  ]
+}

@@ -4,6 +4,8 @@
 
 **Both cancellation controls passed.** The [Gamma 601](evidence/2026-12-27-gamma-601-gate-fleet.json) and [Ultra 205](evidence/2026-12-27-ultra-205-gate-fleet.json) each extended one lease and returned to pause while the other miner stayed idle. Both boards later passed [expiry and physical USB loss](evidence/2026-12-27-oled-and-independent-stops.json) on the OLED fix. After a [powered-off reseat](evidence/2026-12-27-ultra-205-oled-reseat.json), the Ultra passed a short idle check. Before applying load, check for new display, INA260 and watchdog errors and confirm the screen is updating. Stop if the fault recurs. The [physical earned sessions](evidence/2026-12-27-earned-renewals.json) passed in order. A deliberate relay outage during physical Gate work and a running baseline remain open.
 
+The [software recovery record](compatibility.md#subscription-lifecycle-and-recovery) covers lapse, revocation, delivery faults, simulated relay loss and emulated handback. Keep those clock changes, destructive revocation and synthetic completions confined to disposable fixtures. For a physical lapse check, use an isolated test account and preserve the pilot term and pairings.
+
 Use the existing paired pilot, home Wi-Fi and private regtest only. Keep cellular, separate-network checks, Mac-offline testing, mainnet and external email delivery deferred. Leave enforcement off. Do not repeat signup or pairing. No flash is planned.
 
 ## Closed preflight on December 27 UTC

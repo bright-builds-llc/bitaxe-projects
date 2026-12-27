@@ -2,6 +2,15 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Subscription lifecycle and recovery
+
+**December 27 UTC · The [local recovery rehearsal](evidence/2026-12-27-m3-lifecycle-recovery.json) passed twice with fresh disposable state.** Each run used two owners, two simulated miners on one account and a controlled management clock. Gate kept its normal deadlines. Each simulated miner contributed 429 verified expected hashes. Separate synthetic events completed the thresholds. Only the [physical sessions](#physical-earned-renewals) demonstrated fully earned renewals.
+
+- **Lapse.** After 30 days of trial and seven days of grace, the service stopped storing telemetry. A separate Chrome test used an existing virtual passkey to sign back in, export retained history and revoke a disposable device. Recovery after losing the sole passkey remains outside this test.
+- **Delivery.** Management restarted before applying the first callback and after committing the second. Four attempts produced two receipts. The late renewal started at acceptance and the early renewal preserved the remaining term. Both pairings survived. The other owner saw no devices or receipts.
+- **Interruption.** During the second lease, the simulated Ultra lost its monitoring connection for 310 seconds on the service clock. The Gamma kept reporting. The Ultra went offline at five minutes and reauthenticated with its original key. One incident and one recovery were queued locally.
+- **Local control.** The firmware emulator restored paused and running baselines for both models after lease expiry and link loss. Physical running-baseline restoration and a physical relay interruption during work remain open.
+
 ## Physical earned renewals
 
 **December 27 UTC · [Both miners earned a full term](evidence/2026-12-27-earned-renewals.json) on the same pilot account.** Each dedicated session started at zero. The verifier and adapter independently checked the physical ASIC shares against private, non-paying jobs. Gate credited 70,369,817,935,872 expected hashes per session, exceeding the 2^46 requirement by less than one share. No fixture credit, block discovery or payment was involved.
@@ -56,7 +65,7 @@ On December 27 UTC, one local regtest block advanced the independent chain from 
 
 ## Gate and fleet renewal in software
 
-**2026-12-24 UTC · Both simulated workers passed the local regression.** The [software record](evidence/2026-12-24-gate-fleet-renewal.json) pins the four revisions, application digests, policy and test dates. The rehearsal used a temporary signer and checked the archived relay image against cached public inputs. The [private AWS rehearsal](#private-aws-renewal-rehearsal) followed this local run. Physical tests remain open.
+**2026-12-24 UTC · Both simulated workers passed the local regression.** The [software record](evidence/2026-12-24-gate-fleet-renewal.json) pins the four revisions, application digests, policy and test dates. The rehearsal used a temporary signer and checked the archived relay image against cached public inputs. The [private AWS rehearsal](#private-aws-renewal-rehearsal) followed this local run. See the subsequent [earned renewals](#physical-earned-renewals) and [lifecycle tests](#subscription-lifecycle-and-recovery).
 
 | Run                      | Observation                                                                                                                                                       | Account effect                                                   |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
