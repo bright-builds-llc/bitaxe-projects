@@ -2,7 +2,7 @@
 
 [Approved plan](gate-fleet-renewal-plan.md#4-supervised-board-sessions) · [AWS software evidence](evidence/2026-12-24-aws-gate-fleet.json) · [Isolated verifier](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/d03c040d408fee2734a390b0e8382beeeac49e69/scripts/preflight/pool-earned.md)
 
-**Both cancellation controls passed.** The [Gamma 601](evidence/2026-12-27-gamma-601-gate-fleet.json) and [Ultra 205](evidence/2026-12-27-ultra-205-gate-fleet.json) each extended one lease and returned to pause while the other miner stayed idle. Both boards later passed [expiry and physical USB loss](evidence/2026-12-27-oled-and-independent-stops.json) on the OLED fix. The Ultra still logs intermittent transfer failures. Investigate before sustained work. The deliberate relay outage and full earned sessions remain open.
+**Both cancellation controls passed.** The [Gamma 601](evidence/2026-12-27-gamma-601-gate-fleet.json) and [Ultra 205](evidence/2026-12-27-ultra-205-gate-fleet.json) each extended one lease and returned to pause while the other miner stayed idle. Both boards later passed [expiry and physical USB loss](evidence/2026-12-27-oled-and-independent-stops.json) on the OLED fix. After a [powered-off reseat](evidence/2026-12-27-ultra-205-oled-reseat.json), the Ultra passed a short idle check. Before applying load, check for new display, INA260 and watchdog errors and confirm the screen is updating. Stop if the fault recurs. The deliberate relay outage and full earned sessions remain open.
 
 Use the existing paired pilot, home Wi-Fi and private regtest only. Keep cellular, separate-network checks, Mac-offline testing, mainnet and external email delivery deferred. Leave enforcement off. Do not repeat signup or pairing. No flash is planned.
 

@@ -1,0 +1,54 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "Paused Ultra 205, home LAN, unchanged firmware, no mining or cloud session. The Gamma 601 remained idle as a comparison.",
+  "firmware": {
+    "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
+  },
+  "board": "Ultra 205",
+  "firmwareTimeoutSetting": -1,
+  "previousBoot": {
+    "oledWriteFailures": 602,
+    "commandOrParameterFailures": 598,
+    "colorFailures": 4,
+    "firstOledFailureUptimeMs": 1106981,
+    "lastOledFailureUptimeMs": 1813533,
+    "ina260FailedAfterRetriesUptimeMs": [
+      1807749,
+      1807780,
+      1807810
+    ],
+    "watchdogReports": 0,
+    "gammaOledWriteFailures": 0,
+    "observation": "Owner observed glitches and a dark screen after moving the display. The counter was already flat during the final untouched sample interval."
+  },
+  "untouchedSoftwareRestart": {
+    "lastObservedUptimeSeconds": 119,
+    "displayInitialized": true,
+    "oledWriteFailures": 0,
+    "otherI2cErrors": 0,
+    "ownerConfirmedUpdating": true
+  },
+  "intervention": "With the board unplugged, owner found the removable OLED loose or uneven and reseated it. A cold boot followed.",
+  "afterReseat": {
+    "lastObservedUptimeSeconds": 375,
+    "displayInitialized": true,
+    "ownerConfirmedIdentifyAndNormalUpdates": true,
+    "oledWriteFailures": 0,
+    "otherI2cErrors": 0,
+    "watchdogReports": 0,
+    "pausedSamples": 61,
+    "sampleWindowSeconds": 303,
+    "fanRpmRange": [
+      3163,
+      3178
+    ],
+    "powerWRange": [
+      0.65,
+      1.01
+    ]
+  },
+  "assessment": "Probable intermittent OLED connection on this unit. A restart alone restored the picture before reseating. No deliberate fault injection, electrical measurements, cross-board part swap, sustained run or loaded test. The original error first appeared later in uptime than this observation window.",
+  "followUp": "Check for new OLED, power monitor and watchdog errors before the next session. If recurring, isolate module, socket and board separately with a known-good compatible part before further load."
+}

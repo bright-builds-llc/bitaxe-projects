@@ -2,6 +2,14 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Ultra 205 display connection
+
+**December 27 UTC · The Ultra recovered on the same firmware.** The [paused diagnostic record](evidence/2026-12-27-ultra-205-oled-reseat.json) shows that the previous boot reached 602 failed OLED transfers. Three INA260 power-monitor reads also exhausted retries during the final burst. The Gamma comparison had no OLED errors. The owner observed glitches and a dark screen after moving the module.
+
+A restart with the connector untouched restored the picture. The owner then found the removable display loose or uneven and reseated it with all power disconnected. After the cold boot, the temporary identification indicator and normal updates were visible. No OLED, sensor or watchdog error appeared through 375 seconds of uptime, including 61 idle samples over 303 seconds. The pause symbol was consistent with the reported mining state.
+
+Treat the connector on this unit as the leading suspect. The restart alone helped and the first failure on the previous boot was later than the observation window. Recheck before the next sustained session. A recurrence warrants isolating the module, socket and shared bus.
+
 ## OLED recovery and independent stops
 
 **December 27 UTC · All four stop checks passed on firmware `a3dcac6c`.** See the [hardware record](evidence/2026-12-27-oled-and-independent-stops.json) for exact pins, timings, the excluded attempt and test limits. Each miner ran one at a time with the other paired and idle. Both streams remained continuous in each accepted run. The longest observed gap was 10.336 seconds.
