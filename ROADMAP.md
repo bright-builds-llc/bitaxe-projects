@@ -65,7 +65,7 @@ Follow the [integrated Gate and fleet renewal plan](docs/gate-fleet-renewal-plan
 - [x] [Verify renewal retries in software](docs/compatibility.md#subscription-lifecycle-and-recovery). Duplicate work, replay and delivery retries produce one term per accepted action. A signup pass cannot authorize renewal.
 - [x] With disposable accounts, verify sign-in using an existing passkey, retained export, revocation and a fresh renewal after lapse. Verify both reporters resume without pairing again.
 - [ ] Restore a running non-paying baseline on real hardware with every destination isolated. Verify local mining remains available during a lapse without expiring the pilot account.
-- [ ] Exercise a physical relay outage during Gate work. Confirm the peer stays online and only one incident and recovery are recorded.
+- [x] [Interrupt the Gamma relay during Gate work](docs/compatibility.md#physical-relay-outage). Confirm the Ultra stays online and only one incident and recovery are recorded.
 
 ## P1 Prove independent solo mining
 

@@ -1,0 +1,75 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "Supervised physical Gamma 601 Gate work with the Ultra 205 paused as a control. Home Wi-Fi, both USB cables attached, private AWS regtest only. No mainnet, cellular, real email, payout, pairing change or firmware update.",
+  "firmware": {
+    "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
+  },
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "infrastructure": "bba96cf6a9d40278c707954d9ba62bd205452589",
+  "transportBundleSha256": "faf0de8be04c2b557eacb22dad0613ba650393107c11a7f29b5605afdda0f2e3",
+  "method": "Pinned Chrome client with a registered USB bridge, local AxeOS polling, authenticated relay and read-only database checks. Temporary loopback proxy on the monitoring route only. It forwarded an active sample from the authenticated Gamma, scheduled its WebSocket close 250 ms later and refused that key until the offline alert. Both boards shared one egress address. The signed lease and TLS Stratum path stayed separate. No simulated clocks.",
+  "preflight": "Both board checksums and partitions verified. Both paused with mining on boot disabled. Saved non-loopback pools remained configured. Lease selection excludes saved pools and fallback. Both displays and fans remained normal according to the operator. Initial proxy logging configuration rejected before ingress and corrected after cleanup.",
+  "lease": {
+    "startUtc": "2026-12-27T19:19:28.893Z",
+    "durationMs": 60000,
+    "acceptedMs": 11973,
+    "confirmedWorkMs": 12363,
+    "renewals": 1,
+    "renewalAcceptedMs": 19741,
+    "extensionMs": 19675,
+    "cancelRequestedMs": 35714,
+    "stoppingMs": 35785,
+    "restorationConfirmedMs": 83833,
+    "coreIdleMs": 84410,
+    "pauseFlagMs": 99531,
+    "finalHashrate": 0,
+    "settingsPreserved": true
+  },
+  "work": {
+    "profile": "Reject all",
+    "difficulty": 4096,
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "otherFees": 0,
+    "rejectedOnBoard": 2,
+    "sessions": 1,
+    "acceptedEvents": 0,
+    "verifiedProgress": 0,
+    "passes": 0,
+    "terminal": "cancelled"
+  },
+  "gamma": {
+    "peakC": 46.125,
+    "peakW": 13.146,
+    "minInternalHeapBytes": 15251,
+    "inputMv": [
+      5257.8125,
+      5453.125
+    ],
+    "independentMeter": false
+  },
+  "relay": {
+    "filterTriggeredUtc": "2026-12-27T19:19:49.872Z",
+    "lastSampleUtc": "2026-12-27T19:19:49.873Z",
+    "staleConfirmedUtc": "2026-12-27T19:21:48.340Z",
+    "offlineConfirmedUtc": "2026-12-27T19:25:30.727Z",
+    "offlineUtc": "2026-12-27T19:25:06.118Z",
+    "offlineDelayMs": 316245,
+    "releasedUtc": "2026-12-27T19:25:06.902Z",
+    "blockedRetries": 4,
+    "reconnectedSampleUtc": "2026-12-27T19:26:09.996Z",
+    "gapMs": 380123,
+    "recoveryUtc": "2026-12-27T19:26:09.995Z",
+    "recoveryAfterReleaseMs": 63093,
+    "freshReadingsAfter": 4,
+    "ultraSamples": 44,
+    "ultraMaxGapMs": 10055,
+    "ultraStayedOnline": true
+  },
+  "fleet": "Deployed fleet view and incident records verified. Exactly one new Gamma offline notification and one recovery, both queued locally. Both original pairings intact. The two prior renewal receipts and expiry remained unchanged. No pending renewal.",
+  "closure": "Withdrew inbound grants, verified original routing and private endpoints, removed the filter and stopped the watcher. Closed the preview, verified normal service health, withdrew DNS and confirmed EC2 stopped.",
+  "limitations": "One physical run, Gamma as target only. Dashboard state checked through the deployed fleet read model. No visual browser assertion or external mail delivery. No running baseline or subscription lapse on physical hardware."
+}
