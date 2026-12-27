@@ -2,6 +2,16 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Concurrent physical Gate and fleet monitoring
+
+**December 27 UTC · Gamma 601 passed the cancellation run with Ultra 205 as the idle control.** The [physical record](evidence/2026-12-27-gamma-601-gate-fleet.json) covers one signed lease extension on the shared relay image, with both miners reporting over authenticated WSS. Each miner supplied 15 consecutive readings, two during confirmed Gamma work. The longest gap was 10.080 seconds. The Gamma reported 803 and 923 GH/s in those two samples. The Ultra reported zero.
+
+Cancellation was requested 35.680 seconds after Start. The Gamma confirmed restoration another 48.113 seconds later. A separate LAN read confirmed pause after the quiet period. The saved pools, firmware and subscription were unchanged. The reject-all profile issued no credit or pass. This run did not test the full renewal threshold, task stack margins or an interruption.
+
+**December 27 UTC · Ultra 205 passed the reciprocal cancellation run after display recovery.** The [Ultra record](evidence/2026-12-27-ultra-205-gate-fleet.json) covers the same reject-all profile with the Gamma idle. Both streams delivered 15 consecutive readings, including two each during confirmed work. The longest gap was 10.159 seconds. The Ultra reported 397 and 464 GH/s to the fleet while the Gamma stayed at zero. The lease extension added 19.415 seconds. Restoration took 20.166 seconds from cancellation. The pause flag returned after the quiet period. No pass, credit or subscription change resulted.
+
+The Ultra display was already blank before USB connection. Repeated watchdog traces identified the LVGL task waiting for a display flush. A USB reset attempt left uptime unchanged. An AxeOS restart restored the display and the original paused image. The owner observed normal operation throughout the subsequent run, and the fresh boot log contained no display or I²C errors. The trigger remains unresolved. See the [supervised checklist](m3-supervised-acceptance.md) before continuing.
+
 ## Private AWS renewal rehearsal
 
 **2026-12-24 UTC · The [Ohio software rehearsal](evidence/2026-12-24-aws-gate-fleet.json) passed on disposable accounts.** Both simulated workers reported over WSS while taking turns on Gate. Each independently verified software share contributed 429 expected hashes. The service dates stayed fixed until a separate synthetic completion. Two receipts added 60 days despite a dropped response and replay attempts. A full 2^46 renewal on either board remains unproven.

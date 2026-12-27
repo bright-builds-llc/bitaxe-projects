@@ -1,0 +1,92 @@
+{
+  "scope": "Supervised physical Gamma 601 cancellation on private AWS regtest. Ultra 205 stayed paired and idle as the control. Home Wi-Fi only.",
+  "dateUtc": "2026-12-27",
+  "revisions": {
+    "bitaxe-turnstile-system": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+    "bitaxe-worker-management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+    "bitaxe-infrastructure": "d03c040d408fee2734a390b0e8382beeeac49e69"
+  },
+  "firmware": "29d40bceb4e80b503b5db582087f03cbf0f05063",
+  "applicationSha256": "c0f6d8f2970dc8524765ae4861f429b2fd0b2d6f5d441c36f31f79ffab0444be",
+  "fixtureSha256": "faf0de8be04c2b557eacb22dad0613ba650393107c11a7f29b5605afdda0f2e3",
+  "inspection": {
+    "registryMatch": true,
+    "applicationChecksumMatchedBoth": true,
+    "onlyGammaOnUsb": true,
+    "gammaInputMv": 5453.125,
+    "ownerReportedSupply": "5 V / 6 A",
+    "independentMeterReading": false,
+    "mineOnBoot": false,
+    "ownerObservedDisplayAndFansNormal": true
+  },
+  "preflight": "A LAN status timeout and a browser DNS failure each ended before lease start. Rechecked both identities and pinned the browser resolver to the verified AWS address for this run with TLS verification on. Both WSS reporters had to recover from parked staging before starting.",
+  "method": "Chrome with a guarded physical serial bridge, direct ASIC TLS to the reject-all fixture through the adapter, local AxeOS polling and read-only sampling of authenticated management telemetry. Isolated synthetic job at difficulty 4096. No configuration change.",
+  "lease": {
+    "requestedUtc": "2026-12-27T04:03:28.023Z",
+    "durationMs": 60000,
+    "startAckMs": 12625,
+    "renewalAckMs": 19675,
+    "extendedByMs": 19606,
+    "cancelRequestedMs": 35680,
+    "cancelToRestorationMs": 48113,
+    "restoredUtc": "2026-12-27T04:04:51.815Z",
+    "pauseFlagVerifiedUtc": "2026-12-27T04:05:06.812+00:00",
+    "settingsWitnessMatched": true,
+    "portReleased": true
+  },
+  "local": {
+    "readings": 79,
+    "activeReadings": 20,
+    "maxChipC": 44.0,
+    "maxRegulatorC": 40.0,
+    "maxPowerW": 13.032837,
+    "inputMvDuringWork": [
+      5265.625,
+      5273.4375
+    ],
+    "minimumObservedInternalFreeBytes": 15571,
+    "maxReportedGhPerSecond": 923.46783,
+    "faultObserved": false,
+    "fallbackObserved": false,
+    "restartObserved": false,
+    "poolSettingsUnchanged": true,
+    "finalHashrate": 0.0,
+    "finalPaused": true
+  },
+  "authenticatedFleet": {
+    "601": {
+      "samples": 15,
+      "maxGapMs": 10080,
+      "continuousSequence": true,
+      "readingsDuringConfirmedWork": 2,
+      "duringWorkMhPerSecond": [
+        803137,
+        923467
+      ],
+      "endedIdle": true
+    },
+    "205": {
+      "samples": 15,
+      "maxGapMs": 10050,
+      "continuousSequence": true,
+      "readingsDuringConfirmedWork": 2,
+      "duringWorkMhPerSecond": [
+        0,
+        0
+      ],
+      "endedIdle": true
+    }
+  },
+  "accounting": {
+    "acceptedShares": 0,
+    "observedRejectedShares": 1,
+    "challengeState": "cancelled",
+    "verifiedHashes": 0,
+    "issuanceIntents": 0,
+    "renewalIntents": 0,
+    "receipts": 0,
+    "expiryChanged": false,
+    "regtestHeightBeforeAndAfter": 136
+  },
+  "limits": "One signed lease extension and explicit cancellation only. No individual task stack margins were measured. No deliberate USB loss, expiry, relay interruption, earned renewal or Ultra load in this run."
+}
