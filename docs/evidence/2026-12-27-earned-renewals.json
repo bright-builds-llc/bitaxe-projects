@@ -1,0 +1,161 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "One paired regtest pilot account, two owner-supervised physical workers, dedicated sessions in order. Each earned one term from actual ASIC shares on an isolated job. No synthetic threshold events, manual credits, wallet, payouts or block submission.",
+  "firmware": {
+    "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
+  },
+  "infrastructure": "4d578677f1cc25910f45b1ed11664a9688e9a714",
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "verifierBundleSha256": "ae229e6612a84ae0343ac84a977f1c6abacf9ea29a46275371aa54c33e32e05f",
+  "policy": {
+    "id": "subscription_renewal_v1",
+    "thresholdExpectedHashes": 70368744177664,
+    "durationDays": 30,
+    "serviceBasisPoints": 210,
+    "otherFees": 0,
+    "coverage": "All paired miners on the account. Preserve unused time on early redemption."
+  },
+  "method": "Browser used the deployed bundle, real passkey prompts, a registered physical serial bridge and the normal consent and redemption flow. Both displays and fans were checked before work. Each verifier started at zero with one permitted model. The ordinary pool was stopped. Independently recomputed the expected work from each assigned target. Matched verifier counts to the adapter and Authority, then compared the adapter and Authority event and fingerprint sets. Checked one consumed pass, successful execution, receipt and notice per successful intent. Replayed each original redemption once and rechecked the same expiry.",
+  "unsuccessfulAttempts": [
+    {
+      "worker": "601",
+      "result": "Browser timed out before Start. No work session, credit or receipt. The next login reconciled the expired intent."
+    },
+    {
+      "worker": "601",
+      "result": "The original verifier closed immediately on the last accepted share. The Authority ended the lease before the final outbox event was delivered. The worker returned to pause. No receipt or carryover. The original intent expired before the retry.",
+      "verifierShares": 32,
+      "authorityShares": 31,
+      "refusedEvents": 1,
+      "reason": "work_lease_ended",
+      "verifiedExpectedHashes": 68170761125376
+    }
+  ],
+  "correction": "The isolated verifier seals its budget immediately but leaves the final connection open for delivery until peer closure, ten seconds or the original deadline. No additional submissions can contribute. A local one-share transport test failed before the change and passed afterward, with no service awarded in the local test.",
+  "acceptedRuns": [
+    {
+      "board": "601",
+      "leaseStartUtc": "2026-12-27T06:04:28.897Z",
+      "startAckMs": 11822,
+      "renewals": 3,
+      "work": {
+        "sessions": 1,
+        "difficulty": 512,
+        "accepted": 32,
+        "rejected": 0,
+        "expectedHashes": 70369817935872,
+        "authorityEvents": 32,
+        "adapterAcknowledged": 32,
+        "perShare": 2199056810496,
+        "passRemainingSeconds": 73
+      },
+      "restoration": "challenge_satisfied",
+      "restorationMsFromRequest": 117448,
+      "pauseVerifiedUtc": "2026-12-27T06:06:45.020+00:00",
+      "fleet": {
+        "601": {
+          "samples": 18,
+          "miningSamples": 6,
+          "maximumGapMs": 10055,
+          "peakMhPerSecond": 970353
+        },
+        "205": {
+          "samples": 18,
+          "miningSamples": 0,
+          "maximumGapMs": 10059,
+          "peakMhPerSecond": 0
+        }
+      },
+      "activeSamples": 53,
+      "peakReportedGhPerSecond": 972.83,
+      "peakReportedSensorC": 47.125,
+      "peakWatts": 13.204269,
+      "minimumInternalFreeBytes": 15411,
+      "receipt": {
+        "previousExpiresUtc": "2027-01-26T03:46:20.330+00:00",
+        "acceptedUtc": "2026-12-27T06:06:26.000+00:00",
+        "expiresUtc": "2027-02-25T03:46:20.330+00:00",
+        "totalReceipts": 1,
+        "replayHttp": 401
+      },
+      "applicationSlot": "ota_1"
+    },
+    {
+      "board": "205",
+      "leaseStartUtc": "2026-12-27T06:22:02.191Z",
+      "startAckMs": 13007,
+      "renewals": 9,
+      "work": {
+        "sessions": 1,
+        "difficulty": 256,
+        "accepted": 64,
+        "rejected": 0,
+        "expectedHashes": 70369817935872,
+        "authorityEvents": 64,
+        "adapterAcknowledged": 64,
+        "perShare": 1099528405248,
+        "passRemainingSeconds": 92
+      },
+      "restoration": "challenge_satisfied",
+      "restorationMsFromRequest": 227431,
+      "pauseVerifiedUtc": "2026-12-27T06:26:07.859+00:00",
+      "fleet": {
+        "601": {
+          "samples": 29,
+          "miningSamples": 0,
+          "maximumGapMs": 10328,
+          "peakMhPerSecond": 0
+        },
+        "205": {
+          "samples": 29,
+          "miningSamples": 19,
+          "maximumGapMs": 11658,
+          "peakMhPerSecond": 478845
+        }
+      },
+      "activeSamples": 168,
+      "peakReportedGhPerSecond": 536.7947,
+      "peakReportedSensorC": 58.0,
+      "peakWatts": 12.21,
+      "minimumInternalFreeBytes": 15531,
+      "receipt": {
+        "previousExpiresUtc": "2027-02-25T03:46:20.330+00:00",
+        "acceptedUtc": "2026-12-27T06:25:49.000+00:00",
+        "expiresUtc": "2027-03-27T03:46:20.330+00:00",
+        "totalReceipts": 2,
+        "replayHttp": 401
+      },
+      "applicationSlot": "ota_0"
+    }
+  ],
+  "result": {
+    "totalNewDays": 60,
+    "newReceipts": 2,
+    "distinctRedemptions": 2,
+    "bothMinersPaused": true,
+    "pairedDevices": 2,
+    "trialPreserved": true,
+    "regtestHeightBeforeAndAfter": 136,
+    "enforcementEnabled": false,
+    "liveMail": false,
+    "pendingIntentsAfterCleanup": 0
+  },
+  "ultraDisplay": {
+    "preRunUptimeSeconds": 4025,
+    "postRunUptimeSeconds": 4412,
+    "oledTransferFailures": 0,
+    "otherI2cErrors": 0,
+    "watchdogReports": 0,
+    "ownerConfirmedNormalUnderLoadAndCooldown": true,
+    "lastCheckedUptimeSeconds": 5076
+  },
+  "limits": [
+    "The post-reseat check covers one Ultra and one earned session. Long-term display reliability is unknown.",
+    "The 10-second connection limit does not guarantee delivery through an extended outage. Always reconcile an uncertain receipt.",
+    "Paused baseline only. No running baseline, forced telemetry outage, cellular connection or mainnet test."
+  ],
+  "cleanup": "Both verified paused. Ordinary regtest services and TLS checks passed. Ingress closed, DNS withdrawn and compute confirmed stopped at 06:39 UTC."
+}

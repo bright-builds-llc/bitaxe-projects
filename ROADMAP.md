@@ -61,7 +61,8 @@ Follow the [integrated Gate and fleet renewal plan](docs/gate-fleet-renewal-plan
 
 - [x] [Verify the local software path](docs/compatibility.md#gate-and-fleet-renewal-in-software) with two reporters, per-share accounting, simulated completion and lost-response recovery.
 - [x] [Repeat on isolated private AWS regtest](docs/compatibility.md#private-aws-renewal-rehearsal) with disposable state before supervised work.
-- [ ] Either miner can satisfy a dedicated renewal alone. No block discovery is required. Verify restoration of both running and previously paused states in separate runs.
+- [x] [Either physical miner can renew the account alone](docs/compatibility.md#physical-earned-renewals) without a block. Verify return to pause, one receipt per session and refused replay.
+- [ ] Verify restoration from a running non-paying baseline with every destination isolated. Exercise a physical relay outage during Gate work.
 - [ ] Duplicate accepted events, repeated redemption and execution retries extend the subscription once. A signup pass cannot authorize renewal.
 - [ ] After lapse, demonstrate local mining, account recovery, device revocation and a fresh renewal without relying on paid remote features.
 

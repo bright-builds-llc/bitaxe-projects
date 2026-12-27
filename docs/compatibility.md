@@ -2,6 +2,19 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Physical earned renewals
+
+**December 27 UTC · [Both miners earned a full term](evidence/2026-12-27-earned-renewals.json) on the same pilot account.** Each dedicated session started at zero. The verifier and adapter independently checked the physical ASIC shares against private, non-paying jobs. Gate credited 70,369,817,935,872 expected hashes per session, exceeding the 2^46 requirement by less than one share. No fixture credit, block discovery or payment was involved.
+
+| Worker    | Difficulty | Verified shares | Lease extensions | Longest fleet gap | Account expiry in UTC          |
+| --------- | ---------- | --------------- | ---------------- | ----------------- | ------------------------------ |
+| Gamma 601 | 512        | 32              | 3                | 10.059 s          | January 26 → February 25, 2027 |
+| Ultra 205 | 256        | 64              | 9                | 11.658 s          | February 25 → March 27, 2027   |
+
+Each pass was consumed once after restoration. Both replay attempts returned HTTP 401. Both devices retained their pairings and prior settings and returned to pause. The Ultra was checked before load and after cooldown. Its display remained responsive without new OLED, sensor or watchdog errors.
+
+Two earlier Gamma attempts granted no time. One expired before any lease started. On the next attempt the verifier closed its socket immediately after accepting share 32. The adapter signaled disconnect before its last queued delivery completed. Gate refused that event and credited 31 shares, so the session could not qualify. The corrected verifier seals the work budget immediately and allows up to ten seconds for delivery before closing the last connection. Check the actual receipt before retrying any interrupted attempt.
+
 ## Ultra 205 display connection
 
 **December 27 UTC · The Ultra recovered on the same firmware.** The [paused diagnostic record](evidence/2026-12-27-ultra-205-oled-reseat.json) shows that the previous boot reached 602 failed OLED transfers. Three INA260 power-monitor reads also exhausted retries during the final burst. The Gamma comparison had no OLED errors. The owner observed glitches and a dark screen after moving the module.
@@ -21,7 +34,7 @@ Treat the connector on this unit as the leading suspect. The restart alone helpe
 
 Both boards reported `lease_expired` after restoration with USB still connected. For cable loss, the host confirmed disconnection and observed the stop independently over Wi-Fi. The first Gamma pull was inconclusive because a browser request was blocked without classification. The repeat identified and blocked the post-disconnect server pause. The times above measure the start of stopping. Cooldown and a separate check of the pause flag followed. No accepted work, passes or subscription changes resulted.
 
-The OLED fix prevents LVGL waiting indefinitely when a synchronous write misses its completion callback. Real I²C errors continued after the Ultra's USB run, reaching 418 failed transfers in the last log sample. The owner confirmed the display kept updating. Neither board reported another task watchdog. Investigate the persistent bus errors separately before longer load tests.
+The OLED fix prevents LVGL waiting indefinitely when a synchronous write misses its completion callback. Real I²C errors continued after the Ultra's USB run, reaching 418 failed transfers in the last log sample. The owner confirmed the display kept updating. Neither board reported another task watchdog. The [follow-up inspection](#ultra-205-display-connection) records the powered-off reseat.
 
 ## Concurrent physical Gate and fleet monitoring
 
@@ -35,7 +48,7 @@ The Ultra display was already blank before USB connection. Repeated watchdog tra
 
 ## Private AWS renewal rehearsal
 
-**2026-12-24 UTC · The [Ohio software rehearsal](evidence/2026-12-24-aws-gate-fleet.json) passed on disposable accounts.** Both simulated workers reported over WSS while taking turns on Gate. Each independently verified software share contributed 429 expected hashes. The service dates stayed fixed until a separate synthetic completion. Two receipts added 60 days despite a dropped response and replay attempts. A full 2^46 renewal on either board remains unproven.
+**2026-12-24 UTC · The [Ohio software rehearsal](evidence/2026-12-24-aws-gate-fleet.json) passed on disposable accounts.** Both simulated workers reported over WSS while taking turns on Gate. Each independently verified software share contributed 429 expected hashes. The service dates stayed fixed until a separate synthetic completion. Two receipts added 60 days despite a dropped response and replay attempts. The [physical runs](#physical-earned-renewals) later exercised the full 2^46 requirement.
 
 The longest healthy reporting gap was 10.005 seconds. During a deliberate relay interruption, only the affected reporter went stale. Its lease extended twice and it reconnected once after a 45.227-second gap. Cancellation, USB loss and lease expiry granted no service.
 
