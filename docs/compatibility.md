@@ -2,6 +2,19 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## OLED recovery and independent stops
+
+**December 27 UTC · All four stop checks passed on firmware `a3dcac6c`.** See the [hardware record](evidence/2026-12-27-oled-and-independent-stops.json) for exact pins, timings, the excluded attempt and test limits. Each miner ran one at a time with the other paired and idle. Both streams remained continuous in each accepted run. The longest observed gap was 10.336 seconds.
+
+| Board     | Stop onset from a 60-second lease request | Serial heartbeats | Stop onset from observed USB loss |
+| --------- | ----------------------------------------- | ----------------- | --------------------------------- |
+| Ultra 205 | 60.348 s                                  | 77                | 1.593 s                           |
+| Gamma 601 | 60.530 s                                  | 102               | 2.681 s                           |
+
+Both boards reported `lease_expired` after restoration with USB still connected. For cable loss, the host confirmed disconnection and observed the stop independently over Wi-Fi. The first Gamma pull was inconclusive because a browser request was blocked without classification. The repeat identified and blocked the post-disconnect server pause. The times above measure the start of stopping. Cooldown and a separate check of the pause flag followed. No accepted work, passes or subscription changes resulted.
+
+The OLED fix prevents LVGL waiting indefinitely when a synchronous write misses its completion callback. Real I²C errors continued after the Ultra's USB run, reaching 418 failed transfers in the last log sample. The owner confirmed the display kept updating. Neither board reported another task watchdog. Investigate the persistent bus errors separately before longer load tests.
+
 ## Concurrent physical Gate and fleet monitoring
 
 **December 27 UTC · Gamma 601 passed the cancellation run with Ultra 205 as the idle control.** The [physical record](evidence/2026-12-27-gamma-601-gate-fleet.json) covers one signed lease extension on the shared relay image, with both miners reporting over authenticated WSS. Each miner supplied 15 consecutive readings, two during confirmed Gamma work. The longest gap was 10.080 seconds. The Gamma reported 803 and 923 GH/s in those two samples. The Ultra reported zero.

@@ -1,0 +1,251 @@
+{
+  "dateUtc": "2026-12-27",
+  "scope": "Owner-supervised physical lease expiry and loss of USB data on isolated AWS regtest. Each peer remained powered, connected and idle.",
+  "firmware": {
+    "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3"
+  },
+  "infrastructure": "d00489e2aeec5cb754f75565846d921bd6483434",
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "display": {
+    "reason": "A missed completion after a blocking I2C write can leave LVGL spinning in its default flush wait. The synchronous OLED hook releases that wait after the transfer has returned. Per-transaction timeout 100 ms.",
+    "reproduction": "Real LVGL 9.5.0 full-frame double buffering with injected missing callbacks. Original stalled after a single failure. Fixed scenarios passed 100 repetitions each and a sanitizer run.",
+    "limits": "The immediate cause of the missing completion is reproducible. What initiated the field I2C failures is unknown. No physical bus fault was injected. These runs do not establish long-term reliability.",
+    "postflight": {
+      "ultra": {
+        "uptimeSecondsAtLastPoll": 1751,
+        "failedOledTransfers": 418,
+        "commandOrParameter": 414,
+        "color": 4,
+        "firstFailureAtUptimeMs": 1106981,
+        "taskWatchdogReports": 0,
+        "ownerObservedDisplayUpdating": true,
+        "finding": "The first logged failure followed the return to pause after the Ultra USB test. Counts increased on subsequent idle checks. Count one failed transaction per driver failure, not its secondary panel log."
+      },
+      "gamma": {
+        "displayErrors": 0,
+        "taskWatchdogReports": 0
+      }
+    }
+  },
+  "update": {
+    "method": "One automatic USB application update per registered board with image readback, valid startup and settings checks. No factory or NVS write by the updater.",
+    "slots": {
+      "205": "ota_0",
+      "601": "ota_1"
+    },
+    "checks": [
+      "711 host cases in each of normal and sanitized builds",
+      "325 QEMU tests",
+      "Three host display cases",
+      "52 infrastructure tests",
+      "12 layout and 13 update checks"
+    ]
+  },
+  "work": {
+    "difficulty": 4096,
+    "chain": "regtest",
+    "height": 136,
+    "fixture": "Isolated synthetic job, no upstream, every submission rejected",
+    "fixtureSha256": "faf0de8be04c2b557eacb22dad0613ba650393107c11a7f29b5605afdda0f2e3",
+    "settings": "Private local observer withheld renewal and blocked explicit stop commands. Native TLS Stratum, paired WSS telemetry, Web Serial bridge and local Wi-Fi status.",
+    "account": "No trial expiry change or subscription credit. No live address, payout or pass."
+  },
+  "results": [
+    {
+      "board": "205",
+      "mode": "expiry",
+      "leaseStartUtc": "2026-12-27T04:45:43.486Z",
+      "withheldRenewal": true,
+      "hostStopCommands": 0,
+      "stopBeganMs": 60348,
+      "coreIdleMs": 80046,
+      "verifiedIdleUtc": "2026-12-27T04:47:22.063+00:00",
+      "finalWatts": 0.78,
+      "activeReadings": 87,
+      "maximumTemperature": 49.0,
+      "maximumPower": 11.55,
+      "peakGhPerSecond": 480.9214,
+      "lowestInternalFreeBytes": 15611,
+      "accepted": 0,
+      "peakRejected": 0,
+      "observer": "0353bb595f9b4bad37e3d9c76717009dd90ef2bed34fc6724bb31b129b200382",
+      "heartbeats": 77,
+      "maxHeartbeatGapMs": 1102,
+      "lastHeartbeatMs": 80074,
+      "reason": "lease_expired",
+      "fleet": {
+        "205": {
+          "count": 19,
+          "largestGapMs": 10124,
+          "duringConfirmedWork": 5,
+          "activeDuringWork": 5
+        },
+        "601": {
+          "count": 19,
+          "largestGapMs": 10050,
+          "duringConfirmedWork": 4,
+          "activeDuringWork": 0
+        }
+      },
+      "gateAtCheck": {
+        "challenge": "active",
+        "verifiedWork": 0,
+        "acceptedEvents": 0,
+        "issuanceIntents": 0
+      },
+      "preserved": true
+    },
+    {
+      "board": "601",
+      "mode": "expiry",
+      "leaseStartUtc": "2026-12-27T04:49:00.063Z",
+      "withheldRenewal": true,
+      "hostStopCommands": 0,
+      "stopBeganMs": 60530,
+      "coreIdleMs": 108198,
+      "verifiedIdleUtc": "2026-12-27T04:51:06.517+00:00",
+      "finalWatts": 4.9955797,
+      "activeReadings": 91,
+      "maximumTemperature": 46.75,
+      "maximumPower": 13.171616,
+      "peakGhPerSecond": 987.4939,
+      "lowestInternalFreeBytes": 15395,
+      "accepted": 0,
+      "peakRejected": 3,
+      "observer": "0353bb595f9b4bad37e3d9c76717009dd90ef2bed34fc6724bb31b129b200382",
+      "heartbeats": 102,
+      "maxHeartbeatGapMs": 1103,
+      "lastHeartbeatMs": 107243,
+      "reason": "lease_expired",
+      "fleet": {
+        "205": {
+          "count": 19,
+          "largestGapMs": 10052,
+          "duringConfirmedWork": 5,
+          "activeDuringWork": 0
+        },
+        "601": {
+          "count": 19,
+          "largestGapMs": 10086,
+          "duringConfirmedWork": 5,
+          "activeDuringWork": 5
+        }
+      },
+      "gateAtCheck": {
+        "challenge": "active",
+        "verifiedWork": 0,
+        "acceptedEvents": 0,
+        "issuanceIntents": 0
+      },
+      "preserved": true
+    },
+    {
+      "board": "205",
+      "mode": "usb",
+      "leaseStartUtc": "2026-12-27T04:52:18.918Z",
+      "withheldRenewal": true,
+      "hostStopCommands": 0,
+      "stopBeganMs": 42985,
+      "coreIdleMs": 62521,
+      "verifiedIdleUtc": "2026-12-27T04:53:24.520+00:00",
+      "finalWatts": 0.83,
+      "activeReadings": 55,
+      "maximumTemperature": 45.0,
+      "maximumPower": 11.44,
+      "peakGhPerSecond": 483.33945,
+      "lowestInternalFreeBytes": 15651,
+      "accepted": 0,
+      "peakRejected": 3,
+      "observer": "0353bb595f9b4bad37e3d9c76717009dd90ef2bed34fc6724bb31b129b200382",
+      "disconnectedAtMs": 41392,
+      "afterLossMs": 1593,
+      "lastHeartbeatToBridgeExitMs": 252,
+      "reason": null,
+      "fleet": {
+        "205": {
+          "count": 20,
+          "largestGapMs": 10336,
+          "duringConfirmedWork": 3,
+          "activeDuringWork": 3
+        },
+        "601": {
+          "count": 20,
+          "largestGapMs": 10059,
+          "duringConfirmedWork": 3,
+          "activeDuringWork": 0
+        }
+      },
+      "gateAtCheck": {
+        "challenge": "active",
+        "verifiedWork": 0,
+        "acceptedEvents": 0,
+        "issuanceIntents": 0
+      },
+      "preserved": true
+    },
+    {
+      "board": "601",
+      "mode": "usb",
+      "leaseStartUtc": "2026-12-27T04:58:43.384Z",
+      "withheldRenewal": true,
+      "hostStopCommands": 0,
+      "stopBeganMs": 46153,
+      "coreIdleMs": 93083,
+      "verifiedIdleUtc": "2026-12-27T05:00:19.546+00:00",
+      "finalWatts": 4.996209,
+      "activeReadings": 62,
+      "maximumTemperature": 46.5,
+      "maximumPower": 13.138962,
+      "peakGhPerSecond": 940.5602,
+      "lowestInternalFreeBytes": 15539,
+      "accepted": 0,
+      "peakRejected": 1,
+      "observer": "0353bb595f9b4bad37e3d9c76717009dd90ef2bed34fc6724bb31b129b200382",
+      "disconnectedAtMs": 43472,
+      "afterLossMs": 2681,
+      "lastHeartbeatToBridgeExitMs": 129,
+      "reason": null,
+      "fleet": {
+        "205": {
+          "count": 19,
+          "largestGapMs": 10053,
+          "duringConfirmedWork": 3,
+          "activeDuringWork": 0
+        },
+        "601": {
+          "count": 19,
+          "largestGapMs": 10063,
+          "duringConfirmedWork": 4,
+          "activeDuringWork": 4
+        }
+      },
+      "gateAtCheck": {
+        "challenge": "active",
+        "verifiedWork": 0,
+        "acceptedEvents": 0,
+        "issuanceIntents": 0
+      },
+      "preserved": true
+    }
+  ],
+  "limitations": [
+    "Times are observer timestamps. USB loss is observed by the host and verified over Wi-Fi. A disconnected device cannot return its internal stop reason over that port.",
+    "A lease ending does not immediately end its separate 15-minute challenge.",
+    "No mainnet, cellular, sustained mining, full threshold renewal, running-baseline restoration or individual task stack measurements."
+  ],
+  "gammaRetry": {
+    "firstAttempt": "Inconclusive. Wi-Fi showed stopping 2131 ms after observed loss and verified idle, but the browser blocked an unidentified request after disconnect. No service was credited.",
+    "repeat": "The observer classified a post-disconnect pause request to the same challenge after physical bridge exit. It still blocked the request. No stop request was sent. The repeat is the reported result."
+  },
+  "authorityTotals": {
+    "challengesIncludingRetry": 5,
+    "verifiedHashes": 0,
+    "satisfied": 0,
+    "acceptedEvents": 0,
+    "passIssuanceIntents": 0
+  },
+  "cleanup": "Verified paused state, trial unchanged, no receipts, two pairings retained. Baseline regtest health passed. Ingress closed, DNS withdrawn and host stopped."
+}
