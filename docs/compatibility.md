@@ -2,9 +2,17 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Private AWS renewal rehearsal
+
+**2026-12-24 UTC · The [Ohio software rehearsal](evidence/2026-12-24-aws-gate-fleet.json) passed on disposable accounts.** Both simulated workers reported over WSS while taking turns on Gate. Each independently verified software share contributed 429 expected hashes. The service dates stayed fixed until a separate synthetic completion. Two receipts added 60 days despite a dropped response and replay attempts. A full 2^46 renewal on either board remains unproven.
+
+The longest healthy reporting gap was 10.005 seconds. During a deliberate relay interruption, only the affected reporter went stale. Its lease extended twice and it reconnected once after a 45.227-second gap. Cancellation, USB loss and lease expiry granted no service.
+
+On December 27 UTC, one local regtest block advanced the independent chain from 135 to 136. Core left initial sync and the existing pilot passed its host health check. Check tip freshness again after parking the host. This maintenance was separate from the software rehearsal.
+
 ## Gate and fleet renewal in software
 
-**2026-12-24 UTC · Both simulated workers passed the local regression.** The [software record](evidence/2026-12-24-gate-fleet-renewal.json) pins the four revisions, application digests, policy and test dates. The rehearsal used a temporary signer and checked the archived relay image against cached public inputs. The private AWS deployment and physical tests remain open.
+**2026-12-24 UTC · Both simulated workers passed the local regression.** The [software record](evidence/2026-12-24-gate-fleet-renewal.json) pins the four revisions, application digests, policy and test dates. The rehearsal used a temporary signer and checked the archived relay image against cached public inputs. The [private AWS rehearsal](#private-aws-renewal-rehearsal) followed this local run. Physical tests remain open.
 
 | Run                      | Observation                                                                                                                                                       | Account effect                                                   |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |

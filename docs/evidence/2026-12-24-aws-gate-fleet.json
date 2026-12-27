@@ -1,0 +1,187 @@
+{
+  "dateUtc": "2026-12-24",
+  "scope": "Private AWS Ohio software acceptance using disposable PostgreSQL, in-memory fleet accounts, WSS telemetry, synthetic serial workers and a TLS Stratum adapter. No deployment over the paired pilot.",
+  "verification": {
+    "bitaxe-turnstile-system": {
+      "commit": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+      "runner": "ubuntu-latest",
+      "conclusion": "success",
+      "verification": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/51640473401",
+      "brightBuilds": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/51640473349"
+    },
+    "bitaxe-worker-management": {
+      "commit": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+      "runner": "ubuntu-latest",
+      "conclusion": "success",
+      "verification": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/51640478448",
+      "brightBuilds": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/51640478531"
+    },
+    "bitaxe-infrastructure": {
+      "commit": "d03c040d408fee2734a390b0e8382beeeac49e69",
+      "runner": "ubuntu-latest",
+      "conclusion": "success",
+      "verification": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/51640483758",
+      "brightBuilds": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/51640483847"
+    },
+    "bitaxe-projects": {
+      "commit": "2267a7efc4858bc01a8589fdd15e0ce18efadf7c",
+      "runner": "ubuntu-latest",
+      "conclusion": "success",
+      "verification": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/51640489114",
+      "brightBuilds": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/51640489161"
+    }
+  },
+  "firmwareAdmissionOnly": "29d40bceb4e80b503b5db582087f03cbf0f05063",
+  "firmwareApplicationSha256": "c0f6d8f2970dc8524765ae4861f429b2fd0b2d6f5d441c36f31f79ffab0444be",
+  "policy": {
+    "id": "subscription_renewal_v1",
+    "expectedHashes": 70368744177664,
+    "trialDays": 30,
+    "termDays": 30,
+    "graceDays": 7,
+    "testServiceBasisPoints": 210
+  },
+  "releaseImageSha256": {
+    "gate": "75004cfe92b5f0f78d3c4a0a8b73136c91cf14316879d25f725887bd0c32f08d",
+    "management": "ee792fd7da958b97cacfee60a82a47438ed76f538e03cb00fb57d85bf8786d5b"
+  },
+  "linuxArtifactsSha256": {
+    "gate-authority": "06dce5285ba15a62ad49ae24a0fa91b705f86022a52cd451ad728b77d8f96915",
+    "reference-service": "06e86eff4d66d569478225e6efb9378797553a5b95b71a4004996c3bf444a4dc",
+    "pool-adapter": "4a489f41db372c462e95675a9cf86a9bd045c9238b5570776c7759fe03e9e29e",
+    "isolatedVerifierBundle": "b9159f5de15bf3b3bb3d7b9947a3f3a51aabd27c74f332139c1993e3bb6b5178",
+    "renewalHtml": "85e8de329ddbbcbcf0b18ecec652c4b44df521cef587cd5e790dbee7067e4131",
+    "gateBrowserBundle": "bcbb8f4797f1bf9e448c5dbbbba303adf494ca8c17f3ea654a39130243253755",
+    "dashboardBundle": "d5785087630541b5e8330756776166a38314928bbd08156cb89308bbb9b166c4"
+  },
+  "testConditions": [
+    "Security group closed, no public DNS record. SSM only. Verified clock, four-hour stop timer, both private callbacks blocked and hostname verification on the existing HTTPS and both Stratum listeners, including wrong-host refusals.",
+    "Matched both archived capabilities and the current public staging lease signer before transferring only public configuration. Used a disposable issuer, lease signer and certificate inside the isolated test network.",
+    "Ran the published Linux service binaries, release dashboard and matching Gate bundle on loopback with egress disabled. Adapted the test harness to use the locally admitted public profile, a second dashboard tab, route checks and a controlled relay interruption. No product patch.",
+    "Management browser checks covered local email, test passkey, two signed pairings, scoped export, lapse, renewal, progress, receipt replay and revocation. No SES delivery.",
+    "The isolated verifier rejected a wrong worker at difficulties 512 and 256, one rejection and zero accepted work per profile. The release threshold helper refused a non-test database."
+  ],
+  "regressions": {
+    "zero": {
+      "observations": [
+        {
+          "simulated": "601",
+          "renewals": 1,
+          "restoration": "cancelled",
+          "verified": 0,
+          "syntheticThreshold": false,
+          "responseDropped": false,
+          "receipts": 0,
+          "from": "2027-01-23T18:21:46.982Z",
+          "to": "2027-01-23T18:21:46.982Z"
+        },
+        {
+          "simulated": "205",
+          "renewals": 1,
+          "restoration": "cancelled",
+          "verified": 0,
+          "syntheticThreshold": false,
+          "responseDropped": false,
+          "receipts": 0,
+          "from": "2027-01-23T18:21:46.982Z",
+          "to": "2027-01-23T18:21:46.982Z"
+        },
+        {
+          "simulated": "601",
+          "fault": "disconnect",
+          "restoration": "lost_continuity",
+          "receipts": 0
+        },
+        {
+          "simulated": "205",
+          "fault": "expiry",
+          "restoration": "lease_expired",
+          "receipts": 0
+        }
+      ],
+      "redemptionRejections": 0,
+      "longestGapMs": 10005
+    },
+    "delivery": {
+      "observations": [
+        {
+          "simulated": "601",
+          "renewals": 1,
+          "restoration": "challenge_satisfied",
+          "verified": 429,
+          "syntheticThreshold": true,
+          "responseDropped": false,
+          "receipts": 1,
+          "from": "2027-01-23T18:21:33.459Z",
+          "to": "2027-02-22T18:21:33.459Z"
+        },
+        {
+          "simulated": "205",
+          "renewals": 1,
+          "restoration": "challenge_satisfied",
+          "verified": 429,
+          "syntheticThreshold": true,
+          "responseDropped": true,
+          "receipts": 2,
+          "from": "2027-02-22T18:21:33.459Z",
+          "to": "2027-03-24T18:21:33.459Z"
+        }
+      ],
+      "redemptionRejections": 3,
+      "longestGapMs": 10001
+    },
+    "interrupted": {
+      "observations": [
+        {
+          "simulated": "601",
+          "renewals": 2,
+          "restoration": "cancelled",
+          "verified": 0,
+          "syntheticThreshold": false,
+          "responseDropped": false,
+          "receipts": 0,
+          "from": "2027-01-23T18:26:27.894Z",
+          "to": "2027-01-23T18:26:27.894Z"
+        }
+      ],
+      "redemptionRejections": 0,
+      "longestGapMs": 45227
+    }
+  },
+  "recovery": {
+    "staleReadingAgeMs": 45089,
+    "otherReporter": "Online",
+    "sameDeviceReconnects": 1,
+    "after": "Both online",
+    "method": "Explicitly checked the authenticated fleet response and the stored timestamp before resuming the same simulated identity."
+  },
+  "interpretation": "The dashboard displayed both workers and 429 verified expected hashes before each synthetic completion. Confirmed two consecutive 30-day receipts despite a lost response, browser retry and deliberate replays. No worker earned the full threshold. No live payout or block submission.",
+  "hostHealth": "The independent regtest node reported initialblockdownload=true at height 135 before and after the December 24 software rehearsal. The test had no upstream node connection.",
+  "cleanup": "Disposable containers, scratch workspace and temporary browser image removed. Verified release images retained separately. Existing services and their deployment pins were left in place. Confirmed the Ohio regtest instance stopped at 18:28 UTC with no ingress rules or published regtest DNS record.",
+  "deferred": [
+    "Rollout to the paired pilot",
+    "Physical miners and full-threshold acceptance",
+    "Cellular and off-network access",
+    "Mainnet"
+  ],
+  "regtestFollowUp": {
+    "verifiedAtUtc": "2026-12-27T03:42:13Z",
+    "operation": "Generated one local Bitcoin Core regtest block using the existing staging wallet with zero peer connections. No test share or account action was involved.",
+    "before": {
+      "height": 135,
+      "headers": 135,
+      "initialblockdownload": true
+    },
+    "after": {
+      "height": 136,
+      "headers": 136,
+      "initialblockdownload": false
+    },
+    "checked": "The standard regtest health script passed on the previous pilot release. All seven containers were running. HTTPS and both Stratum certificates verified. No inbound rule or public regtest DNS record was added.",
+    "pilotRevisions": {
+      "gate": "058b913d326991b3c65d6eb74603af880ce2b986",
+      "management": "4bcfc35da977d067bf91752bfba336465bb9a190"
+    },
+    "repeat": "Recheck sync and height at the start of each session. A parked private chain can become stale again."
+  }
+}
