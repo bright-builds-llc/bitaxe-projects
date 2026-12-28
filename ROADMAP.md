@@ -82,10 +82,12 @@ The [initial independent proof](docs/research/hydrapool-v27-solo-result.md) and 
 
 Follow the [M4 hosted pilot plan](docs/m4-hosted-pilot-plan.md). Prepare privately on AWS Ohio regtest. Keep external admission pending until the independent-access check and release review pass. Cellular testing and mainnet remain deferred.
 
-- [ ] Pick a host, supported board and pinned release set. Separate test and production credentials. Document service ownership, support contacts and recovery steps.
+- [x] [Reproduce the private baseline](docs/m4-qualification.md) from six source pins. Compare the firmware archive, served bundles and running Linux images with the manifest. Verify regtest budget alerts and shutdown.
+- [x] Test independent ordinary mining across a Gate restart and restore the four stores together on disposable local state. Verify compatible management rollback.
+- [ ] Name the support contact and stop authority. Approve the candidate build, recovery limits and operating window before inviting anyone.
 - [ ] Resolve the [firmware distribution questions](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/blob/master/reference/README.md), including inherited fonts, corresponding source and notices. Review pool patch distribution, consent, privacy, retention and operator terms.
 - [ ] Complete full-threshold signup, pairing, two-device observation and dedicated renewal on disposable state. Confirm the disclosed split matches actual jobs and the ordinary pool remains independent.
-- [ ] Exercise a relay outage, Gate outage, database restore and rollback. Verify no repeated email, entitlement or stale command. Record the last compatible versions and recovery limits.
+- [ ] Repeat the relay outage, Gate outage, database restore and version rollback on the isolated hosted candidate. Verify no repeated email, entitlement or stale command. Record the last compatible versions and recovery limits.
 - [ ] Close the M2 independent-access gap and complete an approved external pilot journey with a supported recovery path. Record a release decision.
 
 ## M5 Add opt-in pool earning

@@ -6,6 +6,8 @@
 
 M4 has two decisions. The first is whether the system is ready for a private owner rehearsal. The second is whether a person outside the development setup can complete it with support. M2 still has an open independent-access check. Keep the second decision pending until that check passes and the owner approves the invitation. Cellular testing and mainnet remain deferred. No infrastructure change or external contact is authorized by this plan.
 
+The [private qualification record](m4-qualification.md) distinguishes the reproduced baseline, the tested source changes and the remaining hosted work.
+
 ## Scope and proposed defaults
 
 | Decision       | Proposed first pilot                                                                                                                                                                                                                                                    |
@@ -19,7 +21,7 @@ M4 has two decisions. The first is whether the system is ready for a private own
 
 ## 1. Freeze a reproducible candidate
 
-**First deliverable · A release manifest and a clean-checkout verification report.** Propose `docs/evidence/m4-candidate.json` in this repository and a verifier in `bitaxe-infrastructure`. The first check should accept a matching set and reject a changed image, browser bundle or pool dependency before deployment. Coordination owns the manifest. Each producer owns its binaries, schemas, tests and release instructions. Keep implementation tickets in those repositories. Use the existing forks and integration branches. No upstream pull requests or new repositories are needed.
+**First deliverable · A release manifest and a clean-checkout verification report.** The [manifest](evidence/m4-candidate.json) lives here and the verifier lives in `bitaxe-infrastructure/scripts/release`. The first check should accept a matching set and reject a changed image, browser bundle or pool dependency before deployment. Coordination owns the manifest. Each producer owns its binaries, schemas, tests and release instructions. Keep implementation tickets in those repositories. Use the existing forks and integration branches. No upstream pull requests or new repositories are needed.
 
 These are starting references. Select the actual pilot artifacts only after the checks below. Record a different revision explicitly whenever an artifact is rebuilt.
 
@@ -88,12 +90,12 @@ Run every destructive drill on isolated copies with outbound mail captured local
 
 ## 5. Decide whether to admit an external pilot
 
-| Decision                            | Evidence required                                                                                                                                             | Current disposition             |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Start private preparation           | M3 review, existing release references and named first work item                                                                                              | Ready for the first deliverable |
-| Schedule a supervised candidate run | Verified isolated routes, passing software journey and recovery drills, approved hardware and reversible setup                                                | Pending                         |
-| Invite one external owner           | All earlier checks, cleared release materials, recovery and support policy, explicit approval for contact and mail, and the open M2 independent-access test   | Deferred                        |
-| Close M4                            | External owner completes the hosted flow with the admitted build, an operator repeats recovery and rollback, and the evidence and residual risks are reviewed | Open                            |
+| Decision                            | Evidence required                                                                                                                                             | Current disposition                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Start private preparation           | M3 review, existing release references and named first work item                                                                                              | Baseline verified. Continue private preparation |
+| Schedule a supervised candidate run | Verified isolated routes, passing software journey and recovery drills, approved hardware and reversible setup                                                | Pending                                         |
+| Invite one external owner           | All earlier checks, cleared release materials, recovery and support policy, explicit approval for contact and mail, and the open M2 independent-access test   | Deferred                                        |
+| Close M4                            | External owner completes the hosted flow with the admitted build, an operator repeats recovery and rollback, and the evidence and residual risks are reviewed | Open                                            |
 
 For the deferred M2 check, use a separately approved restricted network with the Mac offline. Keep cellular out of scope. Do not widen staging ingress to count this check as passed. M4 requires no mainnet work. M5 account linking and ordinary-mining benefits require their own design.
 

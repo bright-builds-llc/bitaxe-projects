@@ -1,0 +1,416 @@
+{
+  "dateUtc": "2026-12-28",
+  "scope": "Private regtest software qualification only. No miners, real application email, new grants on the paired account, public ingress, mainnet or cellular testing. AWS budget alerts were separately authorized.",
+  "manifest": "m4-candidate.json",
+  "manifestSha256": "74df844a1e31dc22c5a7a6a807a5cd548e608cf294411d4f58ba5902eee6ee8a",
+  "status": "Private baseline comparison passed. Hosted candidate journey and external admission remain pending.",
+  "sourceNote": "The manifest pins the reproduced deployment. Each fileSha256 records the inputs to the local qualification. Publication records identify the later source commits, including any file changed after qualification. No deployment or hardware admission follows from a push.",
+  "localChanges": {
+    "bitaxe-infrastructure": {
+      "baseCommit": "bba96cf6a9d40278c707954d9ba62bd205452589",
+      "fileSha256": {
+        ".github/workflows/rehearsal.yml": "ffe03de53eacda3bc0e37f39dbd618d27b7ffcdf9496ba114dadddd57388543d",
+        "README.md": "562f721efff813278f1f8ab90c1974fcd55c38af15cb3de89b114878577f581d",
+        "scripts/rehearsal/m3/README.md": "7c0ccaccf75006fd087d985ada5903cebbb659ddd074e6783d12a38c9732635a",
+        "scripts/rehearsal/m3/independence.mjs": "53ce691feab88835d5f61cbe5d5d63ee7cab0841bae4ec6c732e43d91402d099",
+        "scripts/rehearsal/m3/restore.mjs": "1ce1900ccedd5f1cdb91aca2c5821f4e420afa58af8d6b26a105f1f327b4cb5c",
+        "scripts/rehearsal/m3/run": "1d052f918c88587ea12ae3ed3b2a57e8317da7e964721be84a0e26fddb7ca87a",
+        "scripts/rehearsal/m3/services.mjs": "67fdc4309fd942cfb9ceeded1a49ee954699056c6e6d1203ac3a20780241d71f",
+        "scripts/release/README.md": "eb1dab8d2635b6a779e8f63792db36c24989001139f3309cf8694f1591fc9b73",
+        "scripts/release/collect-regtest": "ce0a12fde2c68a870b9caef152e8c9a2ac9a01eb671c411074cd77f01e1314df",
+        "scripts/release/prepare": "a7a10c90dd1191895c2bceac4164f77192c164809e17d97969cfc99d933472c9",
+        "scripts/release/test_operator.py": "77513e564d5803acff663f1099276e3510bba90fd3e4548c0650dd2e41126d26",
+        "scripts/release/test_verify.py": "2e0451de00d8ffb0603272755e67c9d319319f25879c02556076cb653f4e9f4b",
+        "scripts/release/verify.py": "314fc5000eb5e9e68de4a27e4bc6a8b857804a1f668ec3937f633da5905dec5c",
+        "scripts/staging/budget": "ac2e798eb0e8ff35cb45f0e406e27e84cd1c694a8a9519235b9a0ae7634fb84f"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-infrastructure",
+        "branch": "main",
+        "commit": "3c2c29573fe094cc186d9a3f5d43d815a7c19e60",
+        "verifiedFiles": 14,
+        "changesSinceQualification": {},
+        "checks": {
+          "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52389984247",
+          "Staging checks": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52389984218"
+        }
+      }
+    },
+    "bitaxe-worker-management": {
+      "baseCommit": "40d44b6c027482c8746b3386a545c29d7df47f8d",
+      "fileSha256": {
+        "README.md": "fa2e5b1b7e54a8cc8f42f3ca64320a66233adef0f636eaa83bb41206fd0e5ead",
+        "RECOVERY.md": "eaf4c6df4f249d28879725985fbe205f337d7b6d6f228991a27c075b22b43abb",
+        "scripts/browser-check.mjs": "bed54f7c82673e49cd0136928667e08153fad20367194dc309cbe3228cf338b6",
+        "src/recovery-checks.ts": "4ce56d8a973892a9dc8623f88f46b9cfb85af2875478ab8b7f727ad630df34ea",
+        "src/recovery.ts": "2cc01d7004f6d52308d1f69a9dc1b26f9b7377e55506e1f2e208e9d7564824d4",
+        "test/recovery.test.ts": "a53a62a03cc09e9d79e1872834e6e7918feb177ad7b9f0578ab911ec8f2c4634"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-worker-management",
+        "branch": "main",
+        "commit": "efacceade63685cbd828a6b4f9c943fadbf6098d",
+        "verifiedFiles": 6,
+        "changesSinceQualification": {},
+        "checks": {
+          "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52389884745",
+          "Verify": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52389883731"
+        }
+      }
+    },
+    "bitaxe-turnstile-system": {
+      "baseCommit": "30607ce95bdd17dae39b17e75a0d3e766459fb62",
+      "fileSha256": {
+        "Cargo.toml": "d69e4879d010d50e5b8b1c3f54d77715f020ca5c10f56168622ff6e515e54c86",
+        "examples/production-path-rehearsal/main.rs": "6a09bdfbb4136b1b13c9da655a7135dd03a9304bdc5080a5586c81473e6feecf",
+        "examples/support/fixture.rs": "2a8e735b9bccaecef33da04d62a2f7d9e728e1d81d9f952cae4faae297ffa2fe",
+        "examples/trusted-consent-browser-fixture.rs": "037bdd22c1f6f61f3205f6721a02d1ae17a46958ecade5af2abec12762e5dca1",
+        "tests/relying_service_persistence/renewal.rs": "b292415ad895d988876a6ccde95663b0dda56741c72c68680681c6516df28e5b",
+        "tests/relying_service_persistence/renewal/recovery.rs": "35cc907a70fe6871572595917df323cdf60201af038fecbc15a7c36f1c194751",
+        "tests/relying_service_persistence/renewal/recovery/checkpoint.rs": "2a165a64835ceae14a8963982b7bad47cf61194ce7725702d4f6f3cad3232d21",
+        "tests/relying_service_persistence/renewal/recovery/restore.rs": "b3f377acba395f10e6b548852524cee8300722e5689576668d42f6921f5171d2",
+        "tests/support/postgres.rs": "73a4118bdf1e0498208b68f3ec3c36af371e103d8c210ef3625c2bd64fc437cf"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-turnstile-system",
+        "branch": "codex/m2-gate-integration",
+        "commit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+        "verifiedFiles": 9,
+        "changesSinceQualification": {},
+        "checks": {
+          "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/52390993431",
+          "Verify": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/52390993483"
+        }
+      }
+    },
+    "bitaxe-esp-miner-c": {
+      "baseCommit": "246331da881e9b3c175715b88c22765871c58e83",
+      "fileSha256": {
+        "reference/README.md": "b28f8d2082f3bdf5c8e14e6a4117eb47224356fcf8c293546117a851ee9ad1e9",
+        "tools/stage_system_fonts.test.ts": "10195724cdbc7d4d2eda038f9eacd991493bfb9b8592f817dbb0482b544cbedb",
+        "tools/stage_system_fonts.ts": "c25f1c490f6a17817a5fe63157a9bebee77e9d4962acaca97cfacf65560bedb8",
+        "tools/test_third_party_notices.py": "79659478171f457a45ba87a1ff3cb700c7900cdf2ff91cf2c2fbce667b0793f8",
+        "tools/third_party_notices.py": "c24e9d8964779c9d1246b1d9aaffec6609ab28a6b2ed91dde7fc51724ede5ff3"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-esp-miner-c",
+        "branch": "codex/m2-native-tls-monitoring",
+        "commit": "75de27362eb39b54d385890f1ebb76d50c9390e9",
+        "verifiedFiles": 5,
+        "changesSinceQualification": {
+          "tools/test_third_party_notices.py": {
+            "sha256": "b1d32f99388f96a6b0d5bb2ac158a658884d708eef6954b32807de4f155ac89c",
+            "reason": "Moved unittest.main() after the archive tests so direct execution runs all 20 cases. Discovery also passed 20."
+          }
+        },
+        "checks": {
+          "BWG Host Tests": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248531",
+          "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248607",
+          "Build Firmware": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248524",
+          "Unit Test": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248547"
+        }
+      }
+    },
+    "hydrapool-p1-port": {
+      "baseCommit": "b2cbeea4f572415abcacbbeb8ad87ad2b867a02f",
+      "fileSha256": {
+        "scripts/p1/README.md": "6398b9d5795a4e422dbdc5a95255ecab88b5df3cc46d0c6f94f8a68d447c6f19",
+        "scripts/p1/verify.mjs": "26ba054e21c09bd25ed994f1e6f3c655d2a53ea04f46bba39a90f490a53e2e9f",
+        "src/main.rs": "95ac0d96e99c066784f2f32e6e13339d817d443b44857d688db4744d2fb72511"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/hydrapool",
+        "branch": "codex/p1-solo-pool",
+        "commit": "95e9c11ab3f0718ac898d55a8e22421ef4512e56",
+        "verifiedFiles": 3,
+        "changesSinceQualification": {},
+        "checks": {
+          "Bright Builds Checks": "https://github.com/bright-builds-llc/hydrapool/actions/runs/52390506485",
+          "Hydrapool solo regression": "https://github.com/bright-builds-llc/hydrapool/actions/runs/52390508653"
+        }
+      }
+    }
+  },
+  "comparison": {
+    "cleanDetachedRepos": 6,
+    "firmwareFiles": 14,
+    "installedRuntime": "matched",
+    "negativeCases": [
+      "application byte",
+      "browser byte",
+      "locked pool dependency",
+      "Gate image",
+      "management image",
+      "pool image"
+    ],
+    "negativeCasesRefused": 6,
+    "originalMatchedAgain": true,
+    "sharedFixtures": 19
+  },
+  "aws": {
+    "region": "us-east-2",
+    "network": "regtest",
+    "height": 136,
+    "tlsChecks": 3,
+    "publicIngressOpened": false,
+    "publishedDns": false,
+    "stopped": true,
+    "costTagActive": true,
+    "budgetUsdMonthly": 150,
+    "actualSpendEmailThresholdsPercent": [
+      50,
+      80,
+      100
+    ],
+    "subscriberReadbackMatched": true,
+    "deliveryExercised": false,
+    "limit": "Tag newly active. Historical spend coverage not established. No production or budget enforcement action."
+  },
+  "componentChecks": {
+    "gate": {
+      "rustPassed": 514,
+      "rustIgnored": 2,
+      "bunPassed": 1606,
+      "conformance": [
+        "client",
+        "gate-authority",
+        "pool-adapter",
+        "relying-service"
+      ],
+      "fixtureCleanup": {
+        "readyStateChecks": 5,
+        "shutdownMsRange": [
+          332,
+          423
+        ],
+        "shutdownModes": [
+          "SIGTERM",
+          "SIGINT"
+        ],
+        "setupInterruptionPassed": true,
+        "invalidConfigurationCleanupPassed": true,
+        "browserRerunPassed": true,
+        "scope": "Four completed temporary test databases were identified and removed before the fix. Targeted example builds, Clippy and fixture tests followed the full suite. Forced SIGKILL is outside the handler."
+      },
+      "note": "Standalone Hydra tests ignored by Gate. Two transient PostgreSQL setup failures on profile runs passed on retry."
+    },
+    "management": {
+      "baselineTests": 84,
+      "currentTests": 100,
+      "currentAssertions": 337,
+      "chrome": [
+        "normal",
+        "compatible receiver rollback"
+      ]
+    },
+    "infrastructure": {
+      "nodePassed": 52,
+      "layoutPassed": 12,
+      "releaseAndOperatorPassed": 18,
+      "shellcheck": "passed"
+    },
+    "p2poolv2": {
+      "workspacePassed": 1992,
+      "workspaceSkipped": 1,
+      "reason": "Manual local bitcoind connection test",
+      "simulationPassed": 1581
+    },
+    "hydrapool": {
+      "ciToolchain": "1.91.1",
+      "stagingToolchain": "1.99.0",
+      "checks": "Format, lint, build and test targets. A 1.99 Clippy failure in error handling was fixed and both toolchains passed. Regtest scenarios exercised the actual executable."
+    }
+  },
+  "firmware": {
+    "source": "246331da881e9b3c175715b88c22765871c58e83",
+    "privateRebuild": {
+      "SHA256SUMS": "6f1f5a4f2ef236aa333acce19478ac16e0f6b14615579ddec321baf79deafcee",
+      "esp-miner.bin": "f6ecbe2babb2d8edfea0c6679a95b30dc0eaf4d505852b35530959897428e1c1",
+      "esp-miner.elf": "b7b975b5d8f1381b011b8539b22db0cf00ac4e9365807459702a3a27ceb94479",
+      "THIRD_PARTY_NOTICES.txt": "e1519dfb2776e6384af2f5a5c9bcf19e04114bdc58349783e36efcb41bdf5741"
+    },
+    "unprovisionedFontExport": {
+      "SHA256SUMS": "5696a8f7b912cb03c371df79c7fe51cbed42d56b2a5b989c7e2e690f11b430be",
+      "esp-miner.bin": "72219fc040c75f3b1469a4b64aed26ed02f1b5042c4a7db00b76a8dfe26663e9",
+      "esp-miner.elf": "873e35e9055c52a7f46c51aa28859ce831c24724470c838b91a0c4c432be4c69",
+      "THIRD_PARTY_NOTICES.txt": "0d5bc22c0bc9958cff3307339ce80e2aeeb317cadacd3b218e9664904bdb8dd5"
+    },
+    "checks": {
+      "plainHost": 711,
+      "sanitizedHost": 711,
+      "qemu": 327,
+      "notices": 20,
+      "fontExport": 5,
+      "pinnedCAs": 118,
+      "refusedChains": 12
+    },
+    "limit": "No physical acceptance of either new image. Only the unprovisioned export excludes Nippo and Angel Wish. No external distribution approval."
+  },
+  "joined": {
+    "serialSignup": {
+      "verifiedJobs": 5,
+      "realSharesBeforeSynthetic": 42,
+      "renewals": 1,
+      "realSharesAfterTipChange": 5,
+      "syntheticCompletion": true
+    },
+    "standardStratum": {
+      "verifiedJobs": 9,
+      "realSharesBeforeSynthetic": 41,
+      "renewals": 1,
+      "realSharesAfterTipChange": 5,
+      "syntheticCompletion": true
+    },
+    "mail": "One disposable verification reached passkey enrollment using the local mailbox.",
+    "negativeControls": [
+      "withheld",
+      "expired_context",
+      "handed_over",
+      "journey"
+    ],
+    "controlReceipts": 0,
+    "modes": [
+      "control",
+      "simulate-delivery",
+      "recovery",
+      "independence",
+      "restore"
+    ]
+  },
+  "independence": {
+    "scope": "Two direct loopback clients, four Gate and adapter listeners verified closed then reopened. The same client connections submitted consecutive confirmed blocks. Browser renewals used synthetic completion after restart.",
+    "repeats": 2,
+    "heightDuringOutage": 133,
+    "heightAfterRestart": 134,
+    "reconnects": 0,
+    "renewalReceiptsAfterRestart": 2,
+    "poolControls": {
+      "210": {
+        "network": "regtest",
+        "basisPoints": 210,
+        "initialJobs": 2,
+        "reconnects": 1,
+        "crossSessionRefusals": 2,
+        "confirmedBlocks": [
+          {
+            "worker": "A",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 4895001026,
+            "serviceSats": 105000021
+          },
+          {
+            "worker": "B",
+            "height": 134,
+            "feeSats": 1048,
+            "minerSats": 4895001026,
+            "serviceSats": 105000022
+          }
+        ]
+      },
+      "0": {
+        "network": "regtest",
+        "basisPoints": 0,
+        "confirmedBlocks": [
+          {
+            "worker": "A",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 5000001047,
+            "serviceSats": 0
+          }
+        ]
+      },
+      "150": {
+        "network": "regtest",
+        "basisPoints": 150,
+        "initialJobs": 2,
+        "reconnects": 1,
+        "crossSessionRefusals": 2,
+        "confirmedBlocks": [
+          {
+            "worker": "A",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 4925001032,
+            "serviceSats": 75000015
+          },
+          {
+            "worker": "B",
+            "height": 134,
+            "feeSats": 1048,
+            "minerSats": 4925001033,
+            "serviceSats": 75000015
+          }
+        ]
+      },
+      "policy": {
+        "network": "regtest",
+        "concurrentPolicies": true,
+        "confirmedBlocks": [
+          {
+            "worker": "B",
+            "height": 133,
+            "feeSats": 1047,
+            "minerSats": 4925001032,
+            "serviceSats": 75000015,
+            "basisPoints": 150
+          },
+          {
+            "worker": "A",
+            "height": 134,
+            "feeSats": 1048,
+            "minerSats": 4895001026,
+            "serviceSats": 105000022,
+            "basisPoints": 210
+          }
+        ]
+      },
+      "scaled": {
+        "network": "regtest",
+        "advertisedDifficulty": 1e-10,
+        "clients": 2
+      },
+      "reject": {
+        "network": "regtest",
+        "authorizedMiners": 2,
+        "jobsDelivered": 0,
+        "rejectedProposals": 2
+      }
+    },
+    "malformed": {
+      "network": "regtest",
+      "authorizedMiners": 2,
+      "jobsDelivered": 0,
+      "malformedPayoutsWithheld": 2
+    },
+    "retry": "The repeated malformed-input run failed to fetch pinned Core on the first attempt. The unchanged retry passed."
+  },
+  "recovery": {
+    "coordinated": [
+      {
+        "restoredStores": 4,
+        "refusedMixedOrMissing": 8,
+        "matchedWorkEvents": 4,
+        "appliedReceipts": 2,
+        "unchangedReplays": 2,
+        "restoreMs": 605,
+        "baseAgeMs": 46416
+      },
+      {
+        "restoredStores": 4,
+        "refusedMixedOrMissing": 8,
+        "refusedTampered": 4,
+        "matchedWorkEvents": 4,
+        "appliedReceipts": 2,
+        "unchangedReplays": 2,
+        "restoreMs": 559,
+        "baseAgeMs": 47778
+      }
+    ],
+    "scope": "Three PostgreSQL 16 databases and a fresh SQLite file. Each renewal used one real software share and a synthetic threshold event. A complete later cutoff was required. PostgreSQL 18 restore emitted an unsupported setting. The PostgreSQL 16 server tools passed both runs.",
+    "gate": "Separate encrypted logical backup. Removed source, refused stale copy, retried one pending 503 callback with the same identity and refused replay after settled restore.",
+    "management": "Restored retained history, revocation, one receipt and mail state using complete checkpoints and independent cutoff evidence. Compatible receiver accepted an existing renewal once with starts disabled.",
+    "limits": "Disposable data, in-process custody and synthetic mail. No asynchronous recovery guarantee, production restore, live-provider test or full-stack downgrade."
+  }
+}

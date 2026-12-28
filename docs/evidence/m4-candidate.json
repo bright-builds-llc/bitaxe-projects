@@ -1,0 +1,107 @@
+{
+  "format": "bitaxe-m4-private-v1",
+  "network": "regtest",
+  "externalAdmission": false,
+  "distribution": false,
+  "purpose": "Reproduce the privately exercised M3 baseline for M4 qualification. A matching report alone cannot authorize deployment.",
+  "sources": {
+    "bitaxe-infrastructure": {
+      "commit": "bba96cf6a9d40278c707954d9ba62bd205452589",
+      "files": {
+        "scripts/staging/build-gate": "6fa01475efa81f0717250d681fc5d48faeb6f1b9c971b1a2151cacbedf07e2df",
+        "scripts/staging/build-pool": "6a201692d63891fbcecc92e35d91383be3b9e6e9c5d3a39161f017e6c7f6a5de",
+        "scripts/staging/prepare": "33e12616bd5e17aaddda7fd7c543cfd144f87551699b2178f4af36a5e69eb273",
+        "scripts/preflight/profiles.mjs": "6ade2bd021d14e7b2663181d6f1d26f634fa7d9d5adeb191747d050f5b5d6262"
+      }
+    },
+    "bitaxe-turnstile-system": {
+      "commit": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+      "files": {
+        "Cargo.lock": "d3a3d9673faf3277cf075265c948ce6b4a0de0f0740ec8b1c493e6358dde461e",
+        "bun.lock": "3431e5a98d7cb24c66b0f36dd78b97b7bd119c3334724a06edb9ca4e39fd7f0a",
+        "conformance/bwg-0.1/subscription-renewal-v1.json": "1805b6ec7eee47334c7b50e7d466430ed037445493a0d07d0383ffc7f569584c"
+      }
+    },
+    "bitaxe-worker-management": {
+      "commit": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+      "files": {
+        "bun.lock": "5cb15ac23644dad9a605885cdc126408bd23eed91541f632cf374f6663340e1d",
+        "src/schema.sql": "4b80bd00e8ae8a4410daa7978dab1b6867f2324d002756f34fc0cc7211c2640d",
+        "relay.proto": "adff4b6110cb331fe53c05750baa5da4f5cf6a90dedc898403bb28e8da56330f"
+      }
+    },
+    "bitaxe-esp-miner-c": {
+      "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+      "files": {
+        "sdkconfig.defaults": "cdfbad942b84aa6e7d27cfa92fe8457384e1dee130a23c105d12779ce8af6ec0"
+      }
+    },
+    "hydrapool-p1-port": {
+      "commit": "b2cbeea4f572415abcacbbeb8ad87ad2b867a02f",
+      "files": {
+        "Cargo.toml": "8c7e57187e8aa44e1c60bf27bcffe3c59e93bab0530179226fdd135079359665",
+        "Cargo.lock": "1bc74ab2779a7ce9e3f2e8cbd865d566a70fd29ccc94d2f45af3b718a9875101"
+      }
+    },
+    "p2poolv2-p1-port": {
+      "commit": "409540ddb425902b12fa1a26ca05e6528d242f60",
+      "files": {
+        "Cargo.lock": "6dcd7120463a0978c45dd11bd83d63624f59c98a1cfd3f71dd44f0471cd6b184"
+      }
+    }
+  },
+  "stagedPoolCommit": "10ca404aee73eaa1a91dee2baac234f5ae2d5019",
+  "migrationTrees": {
+    "gate_authority": "0385e8ff36764d53f4476b02002392a0b7f016b1",
+    "pool_adapter": "432ec5c0aabc99eeca1788e69e79cbd3c17f35f7",
+    "relying_service": "9ddede5c69c02ce575f7c2a9880c0cdde841cf59"
+  },
+  "build": {
+    "browser": "Bun 1.4.2",
+    "managementBuildRevision": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+    "managementBuildTime": "2026-12-24T00:03:49-06:00",
+    "firmware": "ESP-IDF v6.1",
+    "bitcoinCore": "31.1",
+    "stagedGateRust": "1.91.1",
+    "stagedPoolRust": "1.99"
+  },
+  "firmwareInventorySha256": "0f4a08f6ab0c29bcbaac54806430f2a445a7b705a28b1a2ebb5fefedb51f581d",
+  "gateWeb": {
+    "reference-account-page-entry.js": "bcbb8f4797f1bf9e448c5dbbbba303adf494ca8c17f3ea654a39130243253755",
+    "signup-bridge.js": "766f5d8793cabca2b058f6c25c1962a477ff3bd8a2ce11778e7136de03aed346"
+  },
+  "managementWeb": {
+    "assets/index-BolHt5eM.js": "21f2c8f3105b1fcf3bcf80988f1470c3d19341e96dfaa1731d4e5e0513fa05e6",
+    "assets/index-CFOo-IgE.css": "c3a27e14199d3e9b6e6b7cab264099e3d269d7991c867a43ef68e50c2207314e",
+    "index.html": "e3eeb3c16ff7fc71d61d429588d52cba153f2d3b7e83b4fafa57297e14818c8d"
+  },
+  "linux": {
+    "network": "regtest",
+    "images": {
+      "gate": "75004cfe92b5f0f78d3c4a0a8b73136c91cf14316879d25f725887bd0c32f08d",
+      "management": "ee792fd7da958b97cacfee60a82a47438ed76f538e03cb00fb57d85bf8786d5b",
+      "pool": "ec82c09c7808def9d2e0d07462e4e1cc1fae29a964d3ac3fdd7646762f920148"
+    },
+    "binaries": {
+      "gate-authority": "06dce5285ba15a62ad49ae24a0fa91b705f86022a52cd451ad728b77d8f96915",
+      "pool-adapter": "4a489f41db372c462e95675a9cf86a9bd045c9238b5570776c7759fe03e9e29e",
+      "reference-service": "06e86eff4d66d569478225e6efb9378797553a5b95b71a4004996c3bf444a4dc"
+    },
+    "gateBrowser": "bcbb8f4797f1bf9e448c5dbbbba303adf494ca8c17f3ea654a39130243253755",
+    "managementBrowser": "d5785087630541b5e8330756776166a38314928bbd08156cb89308bbb9b166c4",
+    "basisPoints": 210,
+    "mail": "local",
+    "renewalStarts": false,
+    "enforcement": false
+  },
+  "evidence": [
+    "2026-12-20-private-staging.json",
+    "2026-12-24-aws-gate-fleet.json",
+    "2026-12-27-running-lapse.json"
+  ],
+  "rollback": {
+    "compatibleManagementTestCommit": "40d44b6c027482c8746b3386a545c29d7df47f8d",
+    "receiver": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+    "instructions": "Disable new starts first. Retain every committed receipt, revocation and pending action. Only use an independently tested schema-compatible receiver. No full-stack downgrade approved."
+  }
+}

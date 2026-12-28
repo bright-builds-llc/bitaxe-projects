@@ -44,6 +44,10 @@ Read each checkout's own instructions before changing it. For a pinned run, use 
 
 When a new component is ready for implementation, confirm its public name, owner and license. Create its own Git root, adopt Bright Builds using the [local setup guidance](AGENTS.md#repo-local-guidance), publish a minimal testable contract and add it to the [ownership table](ARCHITECTURE.md#who-owns-each-decision). Use synthetic examples in public materials. Design work can stay here until implementation begins.
 
+## Verify the M4 baseline
+
+Use the [clean-checkout instructions](docs/m4-qualification.md#reproduce-the-comparison) and run `just candidate WORKSPACE ARCHIVE` from this repository. This read-only comparison requires the infrastructure verifier and an operator-supplied private archive. A successful local result still reports the runtime as unchecked. Use the separate operator collection step in an approved private regtest window.
+
 ## One initiative, several changes
 
 1. **Describe the outcome here.** Use a roadmap ID and one observable journey. Link the relevant decision, open questions, owning tasks and acceptance evidence. A coordination issue can hold these links. Keep the detailed task status with the owner.

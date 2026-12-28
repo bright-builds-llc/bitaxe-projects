@@ -12,3 +12,7 @@ doctor:
 # Compare the 19 shared Gate and firmware fixtures at the current local commits.
 compatibility:
     @bun --no-env-file --no-install scripts/workspace.ts compatibility
+
+# Verify a clean M4 snapshot and the operator-supplied private firmware archive.
+candidate workspace archive:
+    @python3 -B ../bitaxe-infrastructure/scripts/release/verify.py docs/evidence/m4-candidate.json {{quote(workspace)}} {{quote(archive)}}

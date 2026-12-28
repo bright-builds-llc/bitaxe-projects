@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## M4 private qualification
+
+[December 28 UTC results](m4-qualification.md) cover a clean rebuild of the web assets, the private firmware archive, an AWS inventory collected with ingress closed, a local ordinary-pool outage control and recovery of three PostgreSQL stores with SQLite. The [candidate manifest](evidence/m4-candidate.json) pins the earlier release. The [test record](evidence/2026-12-28-m4-private.json) links the tested files to their published commits. The paired pilot was left parked.
+
 ## Running local mining during lapse
 
 **December 27 UTC · [The Gamma 601 resumed local mining automatically](evidence/2026-12-27-running-lapse.json).** Both saved pool slots temporarily targeted a private TLS server on the operator’s Mac. It supplied non-paying jobs and rejected every submission. The operator resumed the Gamma once at the beginning of the test. The Ultra 205 remained paused.
