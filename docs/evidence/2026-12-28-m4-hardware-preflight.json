@@ -1,0 +1,152 @@
+{
+  "dateUtc": "2026-12-28",
+  "scope": "Software and archived inputs only. No USB or LAN discovery, ROM access, reset, flashing, live work, signing, new pairing or public image publication. No cellular or mainnet activity.",
+  "publication": {
+    "bitaxe-infrastructure": {
+      "commit": "3c2c29573fe094cc186d9a3f5d43d815a7c19e60",
+      "branch": "main",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52389984247",
+        "Staging checks": "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52389984218"
+      }
+    },
+    "bitaxe-worker-management": {
+      "commit": "efacceade63685cbd828a6b4f9c943fadbf6098d",
+      "branch": "main",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52389884745",
+        "Verify": "https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52389883731"
+      }
+    },
+    "bitaxe-turnstile-system": {
+      "commit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+      "branch": "codex/m2-gate-integration",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/52390993431",
+        "Verify": "https://github.com/bright-builds-llc/bitaxe-turnstile-system/actions/runs/52390993483"
+      }
+    },
+    "bitaxe-esp-miner-c": {
+      "commit": "75de27362eb39b54d385890f1ebb76d50c9390e9",
+      "branch": "codex/m2-native-tls-monitoring",
+      "passed": {
+        "BWG Host Tests": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248531",
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248607",
+        "Build Firmware": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248524",
+        "Unit Test": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52390248547"
+      }
+    },
+    "hydrapool-p1-port": {
+      "commit": "95e9c11ab3f0718ac898d55a8e22421ef4512e56",
+      "branch": "codex/p1-solo-pool",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/hydrapool/actions/runs/52390506485",
+        "Hydrapool solo regression": "https://github.com/bright-builds-llc/hydrapool/actions/runs/52390508653"
+      }
+    },
+    "bitaxe-projects": {
+      "commit": "97b98776f0fb14da3b725073b63457cf22da601c",
+      "branch": "main",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52391117339",
+        "Workspace checks": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52391117619"
+      }
+    }
+  },
+  "ciNote": "Fourteen successful push workflows. Gate passed all four conformance profiles. The two standalone Hydra cases are ignored by the Gate suite. Hydrapool has its own independent regression. Two local browser timing cases passed unchanged on rerun.",
+  "localReleaseCheck": {
+    "sourcePins": 6,
+    "archiveFiles": 14,
+    "workspaceTests": 12,
+    "sharedFixtures": 19,
+    "qualificationFiles": 37,
+    "directTestDiscoveryCorrection": 1,
+    "freshWebBuildMatched": true,
+    "runtimeComparison": "Saved inventory from the earlier private AWS window only. No new deployment."
+  },
+  "privateSystemFontBuild": {
+    "offlineSource": "4b9a32b15f4e58a006a72cfae83ad1b316435e4e",
+    "offlineTree": "33165bc6573f3c64b6ea1f406f0a119bb6222249",
+    "sourceTarSha256": "25beb2ebfaaa02a115c7f223d3694b0336a3ef235ca36012c06978d94f764f09",
+    "inventorySha256": "03eb675b85b984ab34d2864cf4960bfafc1e4ec5ade7c5434c1ac199a716734b",
+    "appSha256": "28fa3d300b1d62282451f998cb2ec08e786f8497a57dbc96897c266e0604d5f5",
+    "elfSha256": "a9b4de033e6abebacf1b2c458552f837d65f195c4a630a3003835259d0c0fef0",
+    "noticesSha256": "2f7ac518ce673db9c677c08586ce74e8df762cf070b5da920f8df1ec5b6ec6ca",
+    "appBytes": 3020432,
+    "freeBytesPerAppSlot": 1173872,
+    "matchedBaseline": [
+      "partition_table/partition-table.bin",
+      "sdkconfig",
+      "dependencies.lock",
+      "public-trust/trust.json",
+      "public-trust/capability-601.json",
+      "public-trust/capability-205.json"
+    ],
+    "bootloaderDiffers": true,
+    "baselineAppSha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e"
+  },
+  "privateBuildChecks": {
+    "inventoryEntries": 14,
+    "sourceReconstructed": true,
+    "plainHost": 711,
+    "sanitizedHost": 711,
+    "emulator": 327,
+    "noticeTests": 20,
+    "fontExportTests": 5,
+    "noticeRegenerationMatched": true,
+    "publicSourceCheck": "Refused. The exact modified tree has a local commit and source archive, with no corresponding published GitHub source URL."
+  },
+  "offlineChecks": {
+    "usbUpdaterUnitTests": 13,
+    "otaLayoutTests": 12,
+    "infrastructureProfileAndTransportTests": 44,
+    "boardSpecificAppChecks": 2,
+    "wrongDigestRefusals": 4,
+    "inputs": "Archived candidate partition table and synthetic confirmed boot records. Cached public regtest signer, signed board capabilities, M3-pinned page builder. No private keys or active listener.",
+    "boards": [
+      "601",
+      "205"
+    ],
+    "swapsRefused": 2,
+    "cachedSignerMatches": true,
+    "wrongSignerRefused": true,
+    "existingProfileRejectsCandidate": true,
+    "slots": [
+      {
+        "assumedActive": "ota_0",
+        "trial": "ota_1",
+        "afterAbort": "ota_0"
+      },
+      {
+        "assumedActive": "ota_1",
+        "trial": "ota_0",
+        "afterAbort": "ota_1"
+      }
+    ]
+  },
+  "operatorChecks": {
+    "region": "us-east-2",
+    "regtestStopped": true,
+    "inboundGrants": 0,
+    "regtestDnsPublished": false,
+    "monthlyBudgetUsd": 150,
+    "thresholdsVerifiedPercent": [
+      50,
+      80,
+      100
+    ],
+    "mailSentByPreflight": false
+  },
+  "decision": {
+    "allowFlash": false,
+    "allowLiveWork": false,
+    "externalAdmission": false,
+    "next": "Supervised read-only inspection of Gamma 601 with Ultra 205 as the control. Keep both supplies, fans and USB attached. Confirm the live application, layout, eligibility and recovery plan in order before considering an update."
+  },
+  "open": [
+    "Resolve exact source provenance and obtain specific image approval before an update. The prior regtest page correctly refuses the modified image.",
+    "Check live identity, baseline, firmware, partition metadata, bootloader rollback support and signed trust at the supervised window.",
+    "Isolate the dedicated signup route and account from the existing pilot, prove independent ordinary service and use a separate enrollment pair to preserve existing bindings.",
+    "No long-term hardware, independent-network, cellular, public or mainnet qualification."
+  ]
+}
