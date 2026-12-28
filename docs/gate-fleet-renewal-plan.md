@@ -6,6 +6,8 @@
 
 **Scope.** Build and verify locally first, then use private AWS regtest over the existing home network. Keep mainnet, cellular, separate-network acceptance, Mac-offline testing, remote commands, ordinary-mining credits and public rollout deferred. No live destinations, payments, block submissions or user balance. The two physical boards and existing account are preserved. No new repository is needed.
 
+The [M3 completion review](m3-completion-review.md) records the outcome of this original plan. Use the [roadmap](../ROADMAP.md#m3-renew-the-whole-account) for the current checklist.
+
 ## What the last tests established
 
 | Starting point                                                                                                                                                                                                                                                                                                                                                       | Consequence for this cycle                                                                                                                                  |

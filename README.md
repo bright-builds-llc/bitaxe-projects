@@ -16,7 +16,7 @@ This repository coordinates the open-source Bitcoin Work Gate, miner firmware, h
 
 Check out the [workspace repositories](ORCHESTRATION.md#start-from-the-workspace) side by side. Run `just status`, `just doctor` and `just compatibility` here to check revisions, tools and shared fixtures.
 
-Both miners have completed individual Gate transport checks and reported to the [physical fleet dashboard](docs/compatibility.md#physical-fleet-monitoring) without USB. Separate-network access, Mac-offline verification and supervised mainnet work remain open.
+Both miners have reported to the [physical fleet dashboard](docs/compatibility.md#physical-fleet-monitoring) without USB. Each has earned a full renewal on private regtest. The [M3 completion review](docs/m3-completion-review.md) records the evidence and limits. The [M4 hosted pilot plan](docs/m4-hosted-pilot-plan.md) starts with a reproducible release and recovery drills. Independent access remains open. Cellular and mainnet are deferred.
 
 | If you want to…                                      | Read                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------ |

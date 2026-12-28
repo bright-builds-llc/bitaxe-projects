@@ -57,7 +57,7 @@ Keep destructive revocation on disposable identities until recovery is supported
 
 ## M3 Renew the whole account
 
-Follow the [integrated Gate and fleet renewal plan](docs/gate-fleet-renewal-plan.md). First prove that both miners keep reporting during a dedicated session on the clock-fix firmware. Then verify that either worker can renew the whole account exactly once. Keep service economics, cellular testing and mainnet outside this cycle.
+**Complete for private regtest.** The [M3 completion review](docs/m3-completion-review.md) reconciles the [original plan](docs/gate-fleet-renewal-plan.md) with the software and physical runs. Both miners can independently renew the same account. Enforcement on the existing pilot remains off.
 
 - [x] [Verify the local software path](docs/compatibility.md#gate-and-fleet-renewal-in-software) with two reporters, per-share accounting, simulated completion and lost-response recovery.
 - [x] [Repeat on isolated private AWS regtest](docs/compatibility.md#private-aws-renewal-rehearsal) with disposable state before supervised work.
@@ -80,10 +80,13 @@ The [initial independent proof](docs/research/hydrapool-v27-solo-result.md) and 
 
 ## M4 Rehearse the hosted pilot
 
+Follow the [M4 hosted pilot plan](docs/m4-hosted-pilot-plan.md). Prepare privately on AWS Ohio regtest. Keep external admission pending until the independent-access check and release review pass. Cellular testing and mainnet remain deferred.
+
 - [ ] Pick a host, supported board and pinned release set. Separate test and production credentials. Document service ownership, support contacts and recovery steps.
 - [ ] Resolve the [firmware distribution questions](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/blob/master/reference/README.md), including inherited fonts, corresponding source and notices. Review pool patch distribution, consent, privacy, retention and operator terms.
-- [ ] Repeat signup, pairing, two-device observation and dedicated renewal against the admitted split profile. Confirm the terms shown match actual jobs.
+- [ ] Complete full-threshold signup, pairing, two-device observation and dedicated renewal on disposable state. Confirm the disclosed split matches actual jobs and the ordinary pool remains independent.
 - [ ] Exercise a relay outage, Gate outage, database restore and rollback. Verify no repeated email, entitlement or stale command. Record the last compatible versions and recovery limits.
+- [ ] Close the M2 independent-access gap and complete an approved external pilot journey with a supported recovery path. Record a release decision.
 
 ## M5 Add opt-in pool earning
 
