@@ -1,0 +1,124 @@
+{
+  "dateUtc": "2026-12-28",
+  "scope": "Owner-supervised Gamma 601 application-only USB trial. The Ultra was not updated. No work, credit, enrollment, account change, cellular or mainnet session.",
+  "publication": {
+    "bitaxe-projects": {
+      "commit": "dad2c0c2bafa6e8dc354f169e9bffc394d58899c",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52396954504",
+        "Workspace checks": "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52396954384"
+      }
+    },
+    "bitaxe-esp-miner-c": {
+      "commit": "86c5817109bc76896720d67c78db0ee891bf835b",
+      "passed": {
+        "Bright Builds Checks": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52396916733",
+        "BWG Host Tests": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52396916692",
+        "Build Firmware": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52396916734",
+        "Unit Test": "https://github.com/bright-builds-llc/bitaxe-esp-miner-c/actions/runs/52396916745"
+      }
+    }
+  },
+  "profile": {
+    "name": "m4-gamma",
+    "infrastructureBase": "3c2c29573fe094cc186d9a3f5d43d815a7c19e60",
+    "profileInputSha256": {
+      "page.mjs": "2d73af311c2a9b2e9f21165d854764080369908f9b7b4c135149e96acaf4f31d",
+      "profiles.mjs": "29a5718a3e24785c9c4756a879da6c979ab4412fd15d46cb1b78e9e0c4a25997",
+      "transport": "de73fb642cb7a4159bab145926465f21f81d8c3b1bc12749b447d9009930400e",
+      "transport-host": "23f0da493e51086bbe38888e907767665428b7a2007cf964b7acc7baa0d41d4a"
+    },
+    "deployedGate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+    "candidateSource": "4b9a32b15f4e58a006a72cfae83ad1b316435e4e",
+    "candidateElf": "a9b4de033e6abebacf1b2c458552f837d65f195c4a630a3003835259d0c0fef0",
+    "allowedBoard": "601",
+    "network": "regtest",
+    "mode": "Reject all. No standard worker or renewal page.",
+    "checks": "Matched private offline provenance, both signed capabilities, live lease key, installed Gate revision, served browser bundle and page config over loopback HTTPS. The default profile remains pinned to the previous firmware.",
+    "tests": {
+      "node": 55,
+      "otaLayout": 12,
+      "offlineUsb": 13
+    },
+    "publishedCommit": "218475b4425a363e52c919044da42b600a29a62b"
+  },
+  "staging": {
+    "tipBefore": 136,
+    "tipAfter": 137,
+    "reason": "The parked regtest tip was stale. The first refresh found no loaded wallet and issued no work. Loaded and unloaded the existing staging wallet around a single private regtest block. Core exited initial sync.",
+    "publicIngress": false,
+    "publishedDns": false,
+    "restoredNormalServices": true,
+    "tlsChecksAfter": 3,
+    "parkedBeforeFlash": true
+  },
+  "update": {
+    "attempts": 1,
+    "board": "601",
+    "beforeUtc": "2026-12-28T22:21:15.742+00:00",
+    "from": "ota_1",
+    "previousSha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "to": "ota_0",
+    "applicationSha256": "28fa3d300b1d62282451f998cb2ec08e786f8497a57dbc96897c266e0604d5f5",
+    "applicationBytes": 3020432,
+    "bootRecordBytes": 4096,
+    "startedWritingUtc": "2026-12-28T22:21:30.545+00:00",
+    "resetUtc": "2026-12-28T22:22:01.615+00:00",
+    "verifiedUtc": "2026-12-28T22:24:11.710+00:00",
+    "uptimeAtVerificationS": 127,
+    "version": "system-fonts-75de27362eb3",
+    "checks": "USB and LAN identities matched. ROM identity, security state, flash capacity, actual layout, valid prior selector and prior app digest verified. Full inactive app readback preceded one selector write and readback. The updater left the bootloader, factory image, prior running slot, partition table and NVS outside its write set. Firmware startup can update NVS."
+  },
+  "result": {
+    "startupLog": {
+      "boot": 1,
+      "markValid": 1,
+      "pairing": 1,
+      "display": 1,
+      "watchdog": 0,
+      "rollback": 0,
+      "i2c": 0,
+      "panic": 0
+    },
+    "ownerConfirmedReadableDisplayAndRunningFan": true,
+    "axeOS": "Served index, main JavaScript and system-font CSS matched the candidate files.",
+    "settings": "Updater compared selected settings before and after restart. No pool changes observed. Wi-Fi unlock remained locked.",
+    "samples": 10,
+    "uptimeSeconds": [
+      36,
+      130
+    ],
+    "inputMv": [
+      5445.3125,
+      5453.125
+    ],
+    "powerW": [
+      4.9955797,
+      4.996214
+    ],
+    "fanRpm": [
+      3680,
+      3691
+    ],
+    "regulatorC": [
+      29.0,
+      29.0
+    ],
+    "internalHeapBytes": [
+      27027,
+      27639
+    ],
+    "paused": true,
+    "miningOnBoot": false,
+    "hashRate": 0,
+    "readOnlyRecheck": {
+      "timeUtc": "2026-12-28T22:25:23.699+00:00",
+      "uptimeSeconds": 199,
+      "sameDigestAndSlot": true,
+      "hashrate": 0,
+      "paused": true,
+      "bootLogCountsUnchanged": true
+    }
+  },
+  "limits": "Private source verification only. The new profile is prepared and was tested temporarily with ingress closed. No post-update live relay handshake, mining session, second cold boot, physical rollback test, Ultra trial or distribution approval. The prior pairing loaded locally. Idle input voltage remains elevated and was not independently measured."
+}
