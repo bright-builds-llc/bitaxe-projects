@@ -2,13 +2,21 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## M4 Gamma USB application trial
+
+**December 28 UTC · [Application update passed](evidence/2026-12-28-m4-gamma-usb.json).** The live regtest issuer and loopback HTTPS preview matched the new Gamma-only profile with public ingress closed. The host was restored and parked before the USB update. No work or renewal was requested. The default profile still selects the earlier firmware.
+
+The registered Gamma started on `ota_1`. After verifying the existing application and partition layout, the updater wrote the 3,020,432-byte application to `ota_0`, verified it in full and changed one inactive boot record. The device marked the trial valid and loaded its saved pairing. The exact digest and paused state matched at 127 and 199 seconds. The served AxeOS assets matched the private build. The owner confirmed readable text and normal cooling. No rollback, panic, watchdog or I²C failure was observed in the startup check.
+
+The Ultra was unchanged. A fresh relay handshake, work under load and cold-boot recovery remain separate checks. See the [M4 runbook](m4-supervised-acceptance.md) for the next window.
+
 ## Gamma 601 read-only inspection
 
-**December 28 UTC · [Private source and Gamma inspection](evidence/2026-12-28-m4-gamma-inspection.json).** The private system-font archive matched the published source and inventory hashes. The Gamma still runs the prior `a3dcac6c` image in `ota_1`. Registry, USB metadata and AxeOS identity agreed. Across seven samples in 31.6 seconds the board stayed paused, reported no work and kept its update window locked. The owner confirmed the display and fan were normal.
+**December 28 UTC · [Private source and Gamma inspection](evidence/2026-12-28-m4-gamma-inspection.json).** The private system-font archive matched the published source and inventory hashes. At inspection time the Gamma ran the prior `a3dcac6c` image in `ota_1`. Registry, USB metadata and AxeOS identity agreed. Across seven samples in 31.6 seconds the board stayed paused, reported no work and kept its update window locked. The owner confirmed the display and fan were normal.
 
 The fan ran at 3,670–3,691 RPM and input voltage read 5.445–5.453 V. The elevated idle voltage remains unconfirmed by an independent measurement. The regulator reported 29 °C and the ASIC temperature was unavailable. The retained log had 1,170 relay handshake failures with no matching watchdog, panic, overheating, bus or display fault entries. The regtest host was confirmed parked. A live reconnect remains to be checked in a supervised window.
 
-See the [M4 hardware runbook](m4-supervised-acceptance.md) before considering an application update. The private comparison leaves public-source verification and hardware admission separate.
+The subsequent [Gamma application trial](#m4-gamma-usb-application-trial) used the verified private source. The private comparison leaves public-source verification and hardware admission separate.
 
 ## M4 private qualification
 
