@@ -2,6 +2,14 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Gamma 601 read-only inspection
+
+**December 28 UTC · [Private source and Gamma inspection](evidence/2026-12-28-m4-gamma-inspection.json).** The private system-font archive matched the published source and inventory hashes. The Gamma still runs the prior `a3dcac6c` image in `ota_1`. Registry, USB metadata and AxeOS identity agreed. Across seven samples in 31.6 seconds the board stayed paused, reported no work and kept its update window locked. The owner confirmed the display and fan were normal.
+
+The fan ran at 3,670–3,691 RPM and input voltage read 5.445–5.453 V. The elevated idle voltage remains unconfirmed by an independent measurement. The regulator reported 29 °C and the ASIC temperature was unavailable. The retained log had 1,170 relay handshake failures with no matching watchdog, panic, overheating, bus or display fault entries. The regtest host was confirmed parked. A live reconnect remains to be checked in a supervised window.
+
+See the [M4 hardware runbook](m4-supervised-acceptance.md) before considering an application update. The private comparison leaves public-source verification and hardware admission separate.
+
 ## M4 private qualification
 
 [December 28 UTC results](m4-qualification.md) cover a clean rebuild of the web assets, the private firmware archive, an AWS inventory collected with ingress closed, a local ordinary-pool outage control and recovery of three PostgreSQL stores with SQLite. The [candidate manifest](evidence/m4-candidate.json) pins the earlier release. The [test record](evidence/2026-12-28-m4-private.json) links the tested files to their published commits. The paired pilot was left parked.

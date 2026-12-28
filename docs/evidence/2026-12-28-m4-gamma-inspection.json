@@ -1,0 +1,95 @@
+{
+  "dateUtc": "2026-12-28",
+  "scope": "Supervised Gamma 601 read-only inspection on the existing app and independent offline comparison of the private candidate. No serial open, ROM, flash operation, button press, settings update, pairing or work session. No cellular or mainnet access.",
+  "preflightCommit": "0674084b994a1af0ee678b2d6c8d2ca4bdda12c5",
+  "provenance": {
+    "independentPins": "2026-12-28-m4-hardware-preflight.json",
+    "offlineCommit": "4b9a32b15f4e58a006a72cfae83ad1b316435e4e",
+    "offlineTree": "33165bc6573f3c64b6ea1f406f0a119bb6222249",
+    "appSha256": "28fa3d300b1d62282451f998cb2ec08e786f8497a57dbc96897c266e0604d5f5",
+    "sourceTarSha256": "25beb2ebfaaa02a115c7f223d3694b0336a3ef235ca36012c06978d94f764f09",
+    "inventorySha256": "03eb675b85b984ab34d2864cf4960bfafc1e4ec5ade7c5434c1ac199a716734b",
+    "result": "Matched the published pins, clean Git export, embedded commit, ELF binding, regtest host, 14 archive entries, dependency lock, notices regenerated from the build, app and other build outputs. The original GitHub URL check still refuses this private source.",
+    "verifierBase": "75de27362eb39b54d385890f1ebb76d50c9390e9",
+    "verifierFilesSha256": {
+      "tools/third_party_notices.py": "ef23157dcf4a7202a0b8e345a4e5871cc2e8873addebba24128d109d25f3f1b3",
+      "tools/test_third_party_notices.py": "991b23f38c06a689d9a72cc27f68cfe7181f1e57185033a7f84ee478a1f9a6b7"
+    },
+    "tests": {
+      "noticesAndProvenance": 31,
+      "hostPlain": 711,
+      "hostSanitized": 711,
+      "wrongTarPinRejected": true,
+      "missingPinsRejected": true,
+      "originalUriRulePreserved": true
+    },
+    "verifierCommit": "86c5817109bc76896720d67c78db0ee891bf835b"
+  },
+  "inspection": {
+    "model": "Gamma 601",
+    "asic": "BM1370",
+    "usb": "One idle registered match, identity confirmed over Wi-Fi. No serial data exchanged.",
+    "ownerConfirmedDisplayAndFanNormal": true,
+    "startUtc": "2026-12-28T22:09:08.871+00:00",
+    "endUtc": "2026-12-28T22:09:40.437+00:00",
+    "durationMs": 31566,
+    "sampleCount": 7,
+    "installedVersion": "v2.16.0rc0-83-ga3dcac6c",
+    "installedAppSha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+    "installedBytes": 3036912,
+    "reportedSlot": "ota_1",
+    "checksumAndSettingsStable": true,
+    "rebootObserved": false,
+    "paused": true,
+    "mineOnBoot": false,
+    "hashrateGhS": 0,
+    "jobs": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "savedPools": 2,
+    "fallbackActive": false,
+    "otaButtonRequired": true,
+    "updateWindowLocked": true,
+    "hardwareFault": false,
+    "ranges": {
+      "fanRpm": [
+        3670,
+        3691
+      ],
+      "inputMv": [
+        5445.3125,
+        5453.125
+      ],
+      "powerW": [
+        4.9955797,
+        4.996214
+      ],
+      "coreMv": [
+        19.0,
+        19.0
+      ],
+      "regulatorC": [
+        29.0,
+        29.0
+      ],
+      "freeInternalBytes": [
+        26075,
+        26075
+      ]
+    },
+    "asicTemperature": "Unavailable during pause. Both sensor fields reported -1.",
+    "inputVoltage": "Elevated self-reported idle voltage consistent with the prior inspection. No independent measurement. Recheck before load."
+  },
+  "log": {
+    "watchdogTrips": 0,
+    "panic": 0,
+    "busOrDisplayFailures": 0,
+    "relayUnavailable": 1170,
+    "overheatEvents": 0,
+    "checkedUtc": "2026-12-28T22:10:06+00:00",
+    "retainedLines": 6013,
+    "pausedAtEnd": true
+  },
+  "interpretation": "The failure count covers the retained log, not the sampling interval. Handshake failures are consistent with the parked host. Stopped regtest instance, no inbound rules and no published regtest address independently confirmed. No live relay or TLS recovery test.",
+  "limits": "Only the Gamma was inspected. Actual flash layout and rollback metadata were not read. No public source release, live page admission, installation, distribution or mining approval."
+}
