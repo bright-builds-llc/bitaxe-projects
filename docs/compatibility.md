@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Gamma work-only preflight
+
+**December 29 UTC · [Four software prerequisites tested](m4-work-only-preflight.md).** A simulated serial device using the heartbeat profile received separate signed signup and renewal jobs over encrypted Stratum in private Ohio regtest. Each job ran at difficulty 512, renewed once and was canceled with zero work credited. A separate synthetic signup supplied the temporary account. The trial passed backup login, route isolation and pool continuity checks. No miner participated. See the [source and test record](evidence/2026-12-29-m4-prerequisites.json).
+
 ## M4 private software rehearsal
 
 **December 29 UTC · [Six isolated AWS regtest scenarios passed](m4-software-rehearsal.md).** The [candidate evidence](evidence/2026-12-29-m4-software.json) records per-file hashes, two-owner isolation, one extension after a dropped reply, no extension after an interrupted job, and four-store restoration after removing the disposable originals. Two ordinary clients stayed connected across Gate downtime and across a separate rollback of the receipt handler. All 128 management tests passed on Linux.

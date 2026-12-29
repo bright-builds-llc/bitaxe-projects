@@ -1,0 +1,28 @@
+# M4 work-only software preflight
+
+[Physical plan](m4-physical-acceptance.md) · [Evidence and file hashes](evidence/2026-12-29-m4-prerequisites.json) · [Earlier recovery drill](m4-software-rehearsal.md)
+
+**Decision — review the candidate before scheduling the Gamma.** The [plan](https://github.com/bright-builds-llc/bitaxe-projects/commit/4cdb52d87bc2871499010b7a6e8bfd6567a2e158) is published. All 50 tested file hashes match the published [management](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/79385392c00cd945aab924b11a11f615e21af932) and [infrastructure](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/c78a65e61ecb31f5206e51b4c4b8c823c84b9e45) commits. The operator image was built and tested in an isolated guest and discarded. No release was installed on the paired pilot.
+
+## What passed
+
+| Prerequisite               | Evidence from the closed rehearsal                                                                                                                                                                                                                                                | Remaining physical or release check                                                                                                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gamma admission            | The private `3ad35c65` archive and both signed capabilities verified. The live regtest issuer's public key matched. The new profile exposed only the Gamma 601. Changed board, ELF, issuer and action inputs failed.                                                              | Verify the selected physical port, running application, power, cooling, pause bars and display motion immediately before work.                                                                      |
+| Separate work policies     | The real Gate and adapter served the signed 2^44 signup and 2^46 renewal policies. The browser and simulated worker checked the 97.9% / 2.1% terms and job outputs. Each difficulty-512 lease renewed once, canceled and restored.                                                | Earn 8 and 32 complete shares respectively. Require matching verifier, adapter, Authority, spent pass and account callback before advancing. Neither run submitted work.                            |
+| Independent pool and relay | Two ordinary clients retained their connections and confirmed blocks 133 and 134 across the trial. The TLS edge sent WebSocket traffic to a pilot stand-in, removed browser credentials and denied private callbacks and pairing.                                                 | Verify the rendered routes and socket permissions on the selected release in a closed window. Confirm existing telemetry goes to its original account and the scaled CPU service stays unreachable. |
+| Disposable account         | The canceled signup created no trial account or mail. A separate synthetic signup used one CPU share worth 429 expected hashes, a synthetic completion and a local mailbox. A second virtual passkey proved recovery. Canceling renewal left the original trial expiry unchanged. | Use a distinct temporary owner, clean browser profile and independent disposable passkeys. Leave the existing owner, device identities and paid-through date untouched.                             |
+
+The trial initially hid its renewal terms immediately after reserving the only allowed attempt. The browser correctly refused to start. Management now keeps the issued terms visible while blocking a second reservation. A regression test verifies both properties and that entering drain disables the terms.
+
+## Reproduction and limits
+
+Use the infrastructure checkout's `scripts/acceptance/README.md` and management's `WORK-TRIAL.md` with the matching source hashes. The physical profile uses a different image from the browser simulation. Its offline check rejected a mismatched signer, started the private services using disposable credentials, verified zero worker connections and removed both private sockets. The deployed signer was checked by public key only. No live signing material was supplied to the guest.
+
+The test used one simulated worker model. No physical miner, native serial chooser, real inbox, cellular connection, external owner or mainnet service participated. The AWS host retained its release and paired chain tip. The short-lived trial stores provide no durable recovery guarantee.
+
+## Before load
+
+1. Verify Linux CI at the exact release commits. Review the candidate image, restore material, paired-pilot baseline and signed configuration. Keep the earlier preview switch disabled.
+1. In a closed window, validate the private route change and rollback on the selected host. Verify ordinary pool continuity and exclusive routing of the paired relay. Keep browser and worker ingress closed until the operator confirms the release and the supervised window.
+1. Follow the [single-worker plan](m4-physical-acceptance.md#3-one-supervised-window). Use the paired Gamma only for work. Do not re-pair either miner or repeat the session on the Ultra. Fresh physical enrollment and two-reporter acceptance remain separate.

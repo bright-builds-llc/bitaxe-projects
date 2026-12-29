@@ -87,6 +87,7 @@ Follow the [M4 hosted pilot plan](docs/m4-hosted-pilot-plan.md). Prepare private
 - [x] Verify private [account recovery and the software journey](docs/m4-software-rehearsal.md) with disposable owners, two signed reporters, scoped exports, receipt reconciliation and logical closure.
 - [ ] Name the support contact and stop authority. Approve the candidate build, recovery limits and operating window before inviting anyone.
 - [ ] Resolve the [firmware distribution questions](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/blob/master/reference/README.md), including inherited fonts, corresponding source and notices. Review pool patch distribution, consent, privacy, retention and operator terms.
+- [x] Check the [work-only software path](docs/m4-work-only-preflight.md) in an isolated guest with a simulated Gamma, full-difficulty jobs, disposable credentials and an independent ordinary pool.
 - [ ] Use the [single-miner physical plan](docs/m4-physical-acceptance.md) for full-threshold signup and a dedicated renewal on disposable state. Confirm the disclosed split matches actual jobs and the ordinary pool remains independent.
 - [ ] Qualify fresh physical enrollment separately. Require two independently paired reporters for the shared-expiry and isolation claim. Run work on one miner only.
 - [x] Verify the isolated hosted relay and Gate outages, four-store restore, independent pool and compatible receipt rollback.

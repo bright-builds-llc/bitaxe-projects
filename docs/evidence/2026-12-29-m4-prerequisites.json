@@ -1,0 +1,206 @@
+{
+  "dateUtc": "2026-12-29",
+  "network": "regtest",
+  "region": "us-east-2",
+  "physicalWorkers": 0,
+  "realMail": false,
+  "externalAdmission": false,
+  "plan": "4cdb52d87bc2871499010b7a6e8bfd6567a2e158",
+  "linuxPlanChecks": [
+    52448434524,
+    52448434581
+  ],
+  "pairedBaseline": "m4-candidate.json",
+  "pairedBaselineSha256": "74df844a1e31dc22c5a7a6a807a5cd548e608cf294411d4f58ba5902eee6ee8a",
+  "localChanges": {
+    "bitaxe-worker-management": {
+      "baseCommit": "f7dc29827fff2ca1caf5ab04864b816703cccab7",
+      "fileSha256": {
+        "README.md": "55fba8f7155d3b6ffd99a5e035d05dccbac4c175a962cd21fc92fa9b5e36613b",
+        "WORK-TRIAL.md": "a4ac5e6a4512349ac83ecd0202de8e18cdc57db15a0050fc4d68dce679dd3108",
+        "scripts/browser-trial.mjs": "a076b2f5e9c36b0a9b713a67110c24abe0c2e3669e2e66e82e3ed24612b37e98",
+        "src/passkey.ts": "f4f5bfe3f6b7edd148298edbf1d8f9a4241e29736fdbfb740c156953d6cdf6a2",
+        "src/renewal.ts": "9aac05ee5aae87ae7da389dca6784cc29b1abe553f0cf4ff8853cc94bb650e6b",
+        "src/server.ts": "faddd80f37a39c6e637e4b670eeb831197543980db258a25f633a46f46a26a7f",
+        "src/signup.ts": "c469f1b662816cab3a5dc91050f3be09fcb21941a8a1f42772986ce86881e8da",
+        "src/store.ts": "e14528738214725fd67133c52ee04e244e8f715cace7d4657f45a4206cebfbef",
+        "src/subscription.ts": "d28158f698e96fdf9141547c779f7c441358844f6696fe9d034d5813a63b4243",
+        "src/trial-policy.ts": "0e0bdd4e2e878b6e8a3c577dcff7cfe8d1b0d6decaed7817ce9dfd09ed5c44f7",
+        "src/trial.ts": "7344b89d173d6fcdd72304fe0282a78d5c9a6bb9e31851bbe9819fe0f60377ea",
+        "test/renewal-helper.ts": "040d166b6617a49c1ca2952c6ea8386d3c3162781aeacfdf241ca88e7b5eb50a",
+        "test/trial.test.ts": "19c087530ff95755cf59d8f252c2c367d9183a4c8d7979a127683b3f08ab5c74",
+        "web/api.ts": "977be1d30659f55747aa2c261d37fe567bef1b63ff53c28984cce16d83454d40",
+        "web/dashboard.tsx": "92aa8ef1b6b981fc22b6db92abd5d6b332825d2d65b0981e33d6a295a0c37f7c",
+        "web/security.tsx": "443513f5ad5e058d1e7e594a4c7864a683e632c78d9554b2d126c1725755e1df"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-worker-management",
+        "commit": "79385392c00cd945aab924b11a11f615e21af932",
+        "branch": "main",
+        "verifiedFiles": 16
+      }
+    },
+    "bitaxe-infrastructure": {
+      "baseCommit": "0d9acf5660105c5b7c1f6e2da0da4dd574d43f25",
+      "fileSha256": {
+        ".github/workflows/rehearsal.yml": "c2042d7037dba2d0b77080d6c6c034e8fc02d07b8d42a9a89a4db0796f7490b7",
+        "README.md": "7ec00867638a77cc52ad80ae68322425e60ba3c9ea801ab17b483fc1bf3a7b6c",
+        "scripts/acceptance/Dockerfile": "34af2279a37a4317657510615c2e1198da6c8c896dc29b94495cd3c68487bf92",
+        "scripts/acceptance/README.md": "aef13fc5cfa8c2343c2a7b573546fa38152c2766ac4a898d1d820bd69811aa28",
+        "scripts/acceptance/boot": "6a65dc25af5ecfea14c28bff0094dba70ef6a87d12f476d6970c9778a6eea9b8",
+        "scripts/acceptance/check.mjs": "21562a11f7d5321c007d904173a2be71589fc322bc2319192381ee0295bcac99",
+        "scripts/acceptance/front.mjs": "10539fee86e9cad75a2b9b5032d5989a2b0a6b9f440371153b54faad643cf79e",
+        "scripts/acceptance/front.test.mjs": "dab9cb96494878776867affeff6944e68b567a99981a56a58fc6acd8c9678196",
+        "scripts/acceptance/gate.mjs": "0f79c79758baf0779ef88f6b41adc6cb2261d2334f4f179274a88883070ef6fe",
+        "scripts/acceptance/inspect.mjs": "4e3b605800a022a7147ebf81e5082189ab97b8bf70b76144a0545d0b6f9654f0",
+        "scripts/acceptance/ledger.mjs": "fd958a7d337e1dadb76d5173bb17816a9290a4017342d84460a89b405b748e94",
+        "scripts/acceptance/ledger.test.mjs": "aa1517ae6d5cb4a3eb58d9f232073ea9a6286077666bb5a7e0c56f62f3511b2d",
+        "scripts/acceptance/operator.mjs": "406c0f4f3e07934930da86eaadd3dd8873a4dd16700e20714a55ee6ad9a54be2",
+        "scripts/acceptance/routes.mjs": "fa05269eb201dcb29fd36747811cf65895d074cc8abda666d7a170717b6fc069",
+        "scripts/acceptance/routes.test.mjs": "b8802f6b2caa7306d5161c067f786a773277acd40b634b68cfb2baf4699d7420",
+        "scripts/acceptance/runtime.mjs": "f48706cb679cb1da38def579bda7a0b0b373219963091a23a3f987801ac97c1d",
+        "scripts/acceptance/seal": "7f37e07b50e2dd759af7fce311192a1f7051ef4b830414372a0f7735902ce40c",
+        "scripts/pilot/Dockerfile": "b0ea1b8ab62460662455967bdafaba361a9bfe2e66da7a0e0d9ca30807f154a1",
+        "scripts/pilot/guest": "1f9166cf8fd895287164b8678fe22de8a3e530fade991f73a95760cd6304b0a0",
+        "scripts/pilot/hosted": "3c9e828715101899abebca94ead536151f946d0cbb2b3f9e7b42337d9c67fa21",
+        "scripts/pilot/launch": "0073a4c6ea8de1e475c3ab2edb818645bc7c2e9db61e7717352579bcd2e88ebd",
+        "scripts/pilot/pack.py": "90dcae1e3724c6cf5a95eba8902aa6f871543a38e32c5409106dc6ccde66e344",
+        "scripts/preflight/README.md": "ef5c9e9f059e2598b1cda18f075f91910751e2803a985690c85410653fd420ec",
+        "scripts/preflight/m4-archive-check.mjs": "49a36fd9dab0c7973f6841798a9827c326239b6c4a01ccf2008647f60eedc2ed",
+        "scripts/preflight/m4.mjs": "13907e1debc3b9cb26f1bd1b25c360ba85be1f941ddedc3c4777cbef14866806",
+        "scripts/preflight/page.mjs": "a0333ffd605316de5c514a7c5e0d0367a28bcf32bfe6f56c961ed254ee9f32b7",
+        "scripts/preflight/pool-earned-server.mjs": "19f7065a2b1e1e5d0a5f27cda59e4357e55b5549196245229101b7dfbbc881ee",
+        "scripts/preflight/pool-earned.test.mjs": "815c7abfb046cbaab0c449744ffbacc5eb52453af61ad66fa63f4b7abe9e936b",
+        "scripts/preflight/profiles.mjs": "a11096853d481adc66a51ccf412249f7d27c8bdc31374af27b04eace9e80b88e",
+        "scripts/preflight/profiles.test.mjs": "e37c96c84831557212dbe3fef32ce5ff1b04a1162b6e4b39035693b5c0681d15",
+        "scripts/rehearsal/m3/browser.mjs": "af23f427eeb0899b25fa3ce87a5061d54a624be4bfb33baf681a4582e2aa199b",
+        "scripts/rehearsal/m3/check-job.mjs": "2c3adb1c6ce0b5ae0951ab8fe3d6d7530d5b32481b3328946633d141be66e80f",
+        "scripts/rehearsal/m3/independence.mjs": "c344be48344b0d9bd1b74819400bca77822d87a8fa0d8d93fbe06776522f5d86",
+        "scripts/rehearsal/m3/journey.mjs": "2c85e26a26706312731faa3d755181b9bcf4b299c886db50dd87732461ec0b49"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-infrastructure",
+        "commit": "c78a65e61ecb31f5206e51b4c4b8c823c84b9e45",
+        "branch": "main",
+        "verifiedFiles": 34
+      }
+    }
+  },
+  "preparedInputs": {
+    "softwareBundleSha256": "45791b34add753842ede5b5e2e6708f3235a6969f64acee035784c2a54dc35af",
+    "operatorCheckImageSha256": "78047a0409b925a98983041cdb9a9f304da6dd7104f55cb3fe1735054c0c2663",
+    "operatorImageDiscarded": true,
+    "legacyRegressionBundleSha256": "a7f1960fe567f62a8377dc01108be8d37b5d33b58e9edbdcf4b739a2cf6c9ba3"
+  },
+  "admission": {
+    "profile": "m4-gamma-heartbeat",
+    "board": "601",
+    "firmwareSource": "3ad35c65a7ae9c082ebd10031cf678463a8d645a",
+    "archiveVerified": true,
+    "livePublicKeyMatched": true,
+    "workersAdvertised": 1,
+    "simulatedSerial": true,
+    "ephemeralSigning": true
+  },
+  "terms": {
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "extraFeeBasisPoints": 0,
+    "difficulty": 512,
+    "workPerAcceptedShare": 2199056810496
+  },
+  "hardJobs": [
+    {
+      "action": "signup",
+      "requiredExpectedHashes": 17592186044416,
+      "requiredShares": 8,
+      "expectedHashesAtCrossing": 17592454483968,
+      "submissions": 0,
+      "leaseExtensions": 1,
+      "restoration": "cancelled",
+      "credited": false
+    },
+    {
+      "action": "renewal",
+      "requiredExpectedHashes": 70368744177664,
+      "requiredShares": 32,
+      "expectedHashesAtCrossing": 70369817935872,
+      "submissions": 0,
+      "leaseExtensions": 1,
+      "restoration": "cancelled",
+      "credited": false
+    }
+  ],
+  "account": {
+    "canceledSignupGrants": 0,
+    "canceledSignupMail": 0,
+    "separateFixtureCpuWork": 429,
+    "syntheticSignupCompletions": 1,
+    "syntheticRenewalCompletions": 0,
+    "backupLogin": true,
+    "pairedDevices": 0,
+    "renewalReceipts": 0,
+    "expiryUnchanged": true
+  },
+  "isolation": {
+    "websocketReceiver": "disposable pilot stand-in",
+    "credentialsStripped": true,
+    "privateCallbacksBlocked": true,
+    "pilotCookiePreserved": true,
+    "ordinaryClientReconnects": 0,
+    "ordinaryRegtestHeights": [
+      133,
+      134
+    ],
+    "rejectedCrossSessionJobs": 2
+  },
+  "regression": {
+    "managementTests": 137,
+    "assertions": 549,
+    "localNodeTests": 100,
+    "localUsbLayoutTests": 12,
+    "localPythonTests": 24,
+    "separateSimulatedJourney": {
+      "network": "regtest",
+      "simulated": true,
+      "verifiedPerAction": 429,
+      "syntheticThresholds": 3,
+      "passkeyLogins": 2,
+      "paired": 2,
+      "wss": true,
+      "scopedCsv": true,
+      "accountExport": true,
+      "wrongDeviceDenied": true,
+      "crossOwnerDenied": true,
+      "replaysDenied": 3,
+      "responseDropped": true,
+      "receipts": 1,
+      "daysAdded": 30
+    },
+    "separateSimulatedRestore": {
+      "restoredStores": 4,
+      "originalStoresRemoved": true,
+      "cutoffAgeMs": 431,
+      "refusedMixedOrMissing": 8,
+      "refusedTampered": 4,
+      "matchedWorkEvents": 4,
+      "appliedReceipts": 2,
+      "unchangedReplays": 2,
+      "restoreMs": 396,
+      "baseAgeMs": 51566
+    }
+  },
+  "cleanup": {
+    "inboundGrants": 0,
+    "publishedAddresses": 0,
+    "pairedChainHeightBeforeAndAfter": 137,
+    "pairedRuntimeMatchedBeforeAndAfter": true,
+    "stopped": true
+  },
+  "limits": [
+    "No physical work, credit, enrollment or device access",
+    "Guest routes only, paired ingress unchanged",
+    "Offline operator startup only",
+    "Candidate sources uncommitted at test time"
+  ]
+}
