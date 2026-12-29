@@ -35,7 +35,17 @@ Have the owner confirm the selected device and terms in the actual interface. St
 | Service commitments           | Preserve consumed grants, revocations, receipts, action outcomes and mail acknowledgements across recovery. Do not equate device revocation with deletion of the entire account. Before external enrollment, publish the retention periods and deletion process for account records, logs and backups. |
 | Support and export            | Give the participant a private contact and a way to request closure. Export only their retained data. Keep raw incident details private. Share only counts, redacted times, versions, digests and outcomes in project evidence.                                                                        |
 
-The current pilot uses one passkey. If it is lost, do not substitute an email or device proof for ownership of the account. Hold account changes and escalate to the recovery owner. Before external admission, require a tested recovery option such as a second registered passkey, plus a way to remove the lost credential and invalidate its sessions. Independently verify that a replacement device cannot inherit another owner’s history.
+## Recovering an account
+
+The paired pilot still uses one passkey. The private software candidate migrates enrolled credentials and ends sessions that cannot be attributed to a key. Schedule a fresh sign-in after migration. Do not enable the older login service on the new database.
+
+1. Require the participant to add a named, independently accessible backup before depending on this pilot. Test it from a fresh browser session while the original still works. Two names in the same inaccessible provider would leave the owner stranded. The candidate allows up to eight passkeys. It cannot establish independence of their storage.
+1. If one key is lost, use a different enrolled key, remove the lost one and check active sessions. Removing a key invalidates its sessions. The owner can also end every other session. Removing the current or final key is blocked. Sign-in sessions last twelve hours. Sensitive actions require passkey verification within five minutes.
+1. If all keys are lost, keep access closed. Neither an email code, a miner proof nor staff intervention authorizes reassignment. Record the incident privately and escalate to the recovery owner.
+1. Before closure, offer the authenticated owner a JSON export. Settle pending work and uncertain mail first. Closure requires the signed-in email, a fresh passkey check and an explicit deletion confirmation. The service closes access and relays, removes contact data, labels, telemetry and alerts, and revokes device identities. The pilot retains pseudonymous grant, device, removal, closure and receipt records indefinitely to prevent replay. Older backups, logs, downloads and delivered mail may retain earlier data.
+1. A later signup needs new work, email verification and a passkey. It cannot inherit a closed owner's devices, history or term. A new device owner needs a fresh identity and proof of possession. Do not transfer an existing identity in place or clear a revocation to permit reuse.
+
+Before an external run, approve a retention and purge schedule for retained commitments, backups and logs. Document the operator contact and the procedure for an owner who loses every key. Keep external admission closed until the participant has reviewed these limits.
 
 ## Close or recover
 

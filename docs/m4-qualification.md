@@ -4,6 +4,8 @@
 
 **December 28, 2026 UTC · Private baseline matched. External admission remains closed.** We reproduced the release that earned the two M3 terms, checked the running Ohio regtest artifacts with ingress closed and tested the next changes on disposable state. The new software has not been deployed to the paired pilot.
 
+The [December 29 software rehearsal](m4-software-rehearsal.md) uses this reference release for comparison. The results below describe the earlier baseline.
+
 ## Published sources
 
 The [qualification evidence](evidence/2026-12-28-m4-private.json) maps all 37 tested files to the five producer commits and links the push workflows. The only difference from the original inputs is a test runner correction in firmware. Both direct Python execution and test discovery now include all 20 archive and notice cases.

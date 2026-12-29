@@ -1,0 +1,34 @@
+# M4.2–M4.4 private software rehearsal
+
+[Plan](m4-hosted-pilot-plan.md) · [Baseline](m4-qualification.md) · [Operator checklist](m4-pilot-operations.md) · [Evidence](evidence/2026-12-29-m4-software.json)
+
+**December 29 UTC · Keep the existing paired pilot on its current version.** This rehearsal used a separate management build and fresh databases in disposable containers on the Ohio regtest host. The candidate has no external admission or distribution approval. Existing signup, renewal, mail and enforcement settings stay unchanged.
+
+## M4.2 Account recovery
+
+On a disposable database, Chrome enrolled a passkey on the deployed management version. Migration ended the original session. The owner signed back in with the original key, added an independent virtual authenticator, used it to remove the original key and verified that neither the old key nor its sessions still worked. The test also exercised ending other sessions, an owner-only download, canceling deletion and closing the account.
+
+The [participant procedure](m4-pilot-operations.md#recovering-an-account) covers the eight-key limit, backup verification, loss of every key, export and retained records. A fresh signup cannot inherit another owner's history. Revoked device identities stay retired. Logical deletion retains replay and recovery records. No exercise here establishes a backup purge interval or provides a way around loss of every passkey.
+
+## M4.3 Hosted journey
+
+The browser, management service, Gate roles and simulated devices ran together on AWS with only loopback access. The browser used a temporary TLS trust pin, a virtual passkey and a simulated serial connection. The test registered one owner, paired two separately signed workers, observed their authenticated telemetry and renewed the account. A second owner completed a separate signup and could neither claim those identities nor export the first owner's data.
+
+Each of the three completed actions included one CPU share worth **429 expected hashes** and a synthetic completion event. Signup and renewal retained their separate requirements of 2^44 and 2^46 expected hashes. The verifier checked both test destinations at 97.9% and 2.1%. Work preceded email in the local mailbox. All three replay attempts failed. A dropped redemption response produced one receipt and one 30-day extension. These results demonstrate software behavior only. No miner earned a term in this window.
+
+## M4.4 Failure recovery
+
+The final run completed all six scenarios through the operator command in `bitaxe-infrastructure/scripts/pilot/hosted`. The [evidence](evidence/2026-12-29-m4-software.json) records the exact input bundle, reference releases and hashes of local changes. The management tree digest covers sorted SHA-256 lines for `src/`, `web/`, `test/`, `package.json`, `bun.lock`, `vite.config.ts` and `tsconfig.json`. The 52 file hashes match the published [management](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/f7dc29827fff2ca1caf5ab04864b816703cccab7) and [infrastructure](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/0d9acf5660105c5b7c1f6e2da0da4dd574d43f25) commits. The paired pilot still uses its previous deployment pins.
+
+- **Partial work.** One simulated worker reached 429 expected hashes. Stopping the Authority and adapter closed all four listeners. Control failed, the worker restored its prior state and both reporters were online and idle. No synthetic event, pass, redemption, renewal or service extension followed.
+- **Lapse and relay outage.** A test clock advanced into lapse. New samples stopped while dedicated work remained possible. The first renewal restored monitoring. During the next session one reporter went stale and then offline while its peer stayed fresh. Reconnection produced one recovery for the original incident. Only the test clock changed.
+- **Receiver rollback.** The first callback received a 503. The pinned predecessor applied the retry on the candidate schema, its response was lost, and the candidate acknowledged the same receipt. A second term also lost its first reply. Five attempts produced two receipts. Two ordinary pool clients confirmed one block before and one after the receiver transition without reconnecting or earning account time. A separate local check disabled new starts and exercised the predecessor transaction with the candidate stopped.
+- **Four-store recovery.** The rehearsal took a base snapshot and then a final encrypted checkpoint after stopping writers. It removed the three disposable PostgreSQL databases and the original SQLite file. Fresh stores matched four accepted events and two spent passes to two receipts. Restore and reconciliation took 486 ms on this small fixture. The final cutoff was 511 ms old when restore began, and the initial snapshot was about 52 seconds old. Both callback replays left the recovered state unchanged. A stale, missing or altered image failed for each store. Component tests separately covered revocations, retired credentials, account closure, and withholding uncertain mail.
+- **Independent mining.** The same two ordinary clients confirmed consecutive blocks while Gate and the adapter were stopped and after restart. Cross-session submissions failed. The 210-basis-point service amounts were 105,000,021 and 105,000,022 test satoshis after transaction fees and rounding. A separate zero-fee control confirmed a block with no service output.
+
+## Decision before further work
+
+1. Review the published artifacts and recovery limits before changing deployment pins. The Linux exercise used the pinned Gate and pool binaries and a new management build. The hardware preview still stops the ordinary scaled CPU backend. Keep that backend unreachable from hardware. Qualify separate listeners and storage for an admitted physical path before using it.
+1. Keep restores isolated until a complete cutoff and independent commitments reconcile. The drill used ephemeral key material. It does not prove recovery after loss of the host or after the last complete checkpoint. The old receipt transaction is compatible. The old public login server cannot enforce the migrated account policy.
+1. Select a disposable owner and authorized enrollment identities that preserve the two existing bindings. Obtain release and source clearance, including inherited fonts and pool notices. Require supervision for full-threshold signup and renewal. Use one worker by default. Add a second only for ownership or simultaneous telemetry checks that require it.
+1. Keep external invitations, real application mail, cellular testing and mainnet deferred. External admission also needs a support contact, operating window, accepted retention and recovery terms, and the independent M2 access check on an approved network with the Mac offline.

@@ -84,10 +84,12 @@ Follow the [M4 hosted pilot plan](docs/m4-hosted-pilot-plan.md). Prepare private
 
 - [x] [Reproduce the private baseline](docs/m4-qualification.md) from six source pins. Compare the firmware archive, served bundles and running Linux images with the manifest. Verify regtest budget alerts and shutdown.
 - [x] Test independent ordinary mining across a Gate restart and restore the four stores together on disposable local state. Verify compatible management rollback.
+- [x] Verify private [account recovery and the software journey](docs/m4-software-rehearsal.md) with disposable owners, two signed reporters, scoped exports, receipt reconciliation and logical closure.
 - [ ] Name the support contact and stop authority. Approve the candidate build, recovery limits and operating window before inviting anyone.
 - [ ] Resolve the [firmware distribution questions](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/blob/master/reference/README.md), including inherited fonts, corresponding source and notices. Review pool patch distribution, consent, privacy, retention and operator terms.
 - [ ] Complete full-threshold signup, pairing, two-device observation and dedicated renewal on disposable state. Confirm the disclosed split matches actual jobs and the ordinary pool remains independent.
-- [ ] Repeat the relay outage, Gate outage, database restore and version rollback on the isolated hosted candidate. Verify no repeated email, entitlement or stale command. Record the last compatible versions and recovery limits.
+- [x] Verify the isolated hosted relay and Gate outages, four-store restore, independent pool and compatible receipt rollback.
+- [ ] Rehearse the release transition with durable recovery material and separately approved hosted listeners. Verify a compatible receiver remains available throughout and keep obsolete login routes closed.
 - [ ] Close the M2 independent-access gap and complete an approved external pilot journey with a supported recovery path. Record a release decision.
 
 ## M5 Add opt-in pool earning

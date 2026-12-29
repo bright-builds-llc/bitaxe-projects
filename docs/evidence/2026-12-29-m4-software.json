@@ -1,0 +1,204 @@
+{
+  "dateUtc": "2026-12-29",
+  "scope": "M4.2 through M4.4, disposable software only",
+  "network": "regtest",
+  "region": "us-east-2",
+  "externalAdmission": false,
+  "distribution": false,
+  "pairedPilotUpgraded": false,
+  "realApplicationMail": false,
+  "physicalWorkers": 0,
+  "manifest": "m4-candidate.json",
+  "manifestSha256": "74df844a1e31dc22c5a7a6a807a5cd548e608cf294411d4f58ba5902eee6ee8a",
+  "localChanges": {
+    "bitaxe-worker-management": {
+      "baseCommit": "efacceade63685cbd828a6b4f9c943fadbf6098d",
+      "fileSha256": {
+        "ACCOUNT-DATA.md": "33bbc0d9a3b9fb8f2ae1b6f59e02aa3ba5fae9c4caa6c0b5dd9b2d2f43c242f0",
+        "README.md": "8297b1e9012ac5ed672f0d28041fd925ba02d102d4805975eae7dc35669f6c69",
+        "RECOVERY.md": "bb36f64927b49e6fc53c46cdeb4a6fa353dcd8390e8671c7766d1dc99e9a73a5",
+        "package.json": "38d4ec6bb366ec672b6f4ff4d58f297e3bbb94eb4c63f3c286bfec6ee59c61f8",
+        "scripts/account-check.mjs": "be73e752632092a7aa176bdf257fd393dfad987af2d1d46c5dbeb84633994466",
+        "scripts/browser-check.mjs": "a05c2cb64b911e7c94484c0a7151741ae73e889fa9bc03a08c8467739bdd8600",
+        "scripts/browser-passkeys.mjs": "48b6dea248692be866022dff1c5fa7e75a5c75aba20f8e02c5406fc21938ff34",
+        "scripts/browser-rollback.mjs": "865e70f2797c76c0e9349429f616e2d5270ad6e9e2bf3e6ccb8a4c120c3b9229",
+        "src/account-data.ts": "5476711b990c0ced8e88293688455ac018d65dd4ba7d8133c08a500c6fe6cf0d",
+        "src/notices.ts": "56b99567358420bb95443478cee80f07a0887b4152fdbe0e95cd24c10f5ce212",
+        "src/passkey.ts": "ff0ad13868ebd394e37e999927335b94a230cd2b471a88b5cde65dc8b8fdc67c",
+        "src/recovery-checks.ts": "f6bda60950cf9f0471d617249d86d17a35115b68cd849131310af441ff1cf20f",
+        "src/schema.sql": "456ea561bb9ac146a190c431997e3a56cc80ab61e0acb9d6be627a518965abf1",
+        "src/security.ts": "5755e84fab56cf7fbdfa595bde28635e61c031b71d384210cc9d73bf6a77ec07",
+        "src/server.ts": "26872c437ba61467fa1c4f76f9b2f182229f152c492054606c0b2e7c28486146",
+        "src/signup.ts": "3bb0901df5712febc33d1764ef8ba32f4788eac79443c72a638987c8245d0fe4",
+        "src/store.ts": "b3d8b182915344b59936a30541b0db2400e470c6ac9d5953917177ea3c64a599",
+        "test/account-data.test.ts": "b23ce1469ace21a1cf4f012d1ee5081c6be488e88ad874df8569d63e2017b89d",
+        "test/helpers.ts": "ed121d4282de2240e02b43a8952140c3b61349d761ca9e89adc35de7b7aef25d",
+        "test/recovery.test.ts": "aceeed76d0289ffe03e668a5af317d51af82fad071d8922a943ac4445d346253",
+        "test/security.test.ts": "69c4ac583367cdea7017715f136513adf948eac9de6e11e749689613b71ad37d",
+        "web/account-data.tsx": "2df15c38bdd1cc7f765776e198d9cbf4ba66ec06b2db1571560287b146b9a7db",
+        "web/api.ts": "d7cf066483fae0285d297fc8935828b27e2070824a6b491c73eea63a785d04c9",
+        "web/app.tsx": "0973b8010fc8c300df8d844ca6539147f367798aee0e33232bdbb83e9d5a1a23",
+        "web/dashboard.tsx": "45b32551999198fbc594c6aacdcbe5336ecf8c4b88f96810cd54b81caa582cda",
+        "web/security.css": "8b41a287d5b2409fd10615effcda932f5a4483c1cb82ed47d3677950dee14120",
+        "web/security.tsx": "3b78b6e65092136b5b7110a0c7dcec7d46538c490071e0aac709599891dcb636"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-worker-management",
+        "commit": "f7dc29827fff2ca1caf5ab04864b816703cccab7",
+        "branch": "main",
+        "verifiedFiles": 27
+      }
+    },
+    "bitaxe-infrastructure": {
+      "baseCommit": "c74e944f85de95ff5fd037e898b7bb196203c13e",
+      "fileSha256": {
+        ".github/workflows/rehearsal.yml": "e416daffecc7e6346d90e18c52ca4ce9ef22b9f08ca51b19b5cafc799553f93a",
+        "README.md": "b50b3ff881d843b1239a3c925e6a008f743e69eb63d30a421558232a6ec5a11a",
+        "scripts/pilot/Dockerfile": "6d00ec6536a9949675d2f9951ed3aaf589e0389174c12be7d92e2d0fa9e5b772",
+        "scripts/pilot/README.md": "651bc200a848602a27c6f1f5a9102ed312b5b92e6e20980b15a4a47239c63aa7",
+        "scripts/pilot/cleanup": "f262740a04f467783463da601f708eea121b7cc21d990483cc91e31359ee0761",
+        "scripts/pilot/guest": "682853ed0b5590f12911e4aaf3a449a8a5ba1fc9eb5e7e30cfce3ec9e3d402cf",
+        "scripts/pilot/guest.mjs": "ddeaffb73fddf539dbc259c71be6dbc753cc717294c6677874bfabf15be34696",
+        "scripts/pilot/hosted": "37d3c16a0d17f53f43ae209deaf335915fb8636114d769c32d4bcbdd105731ec",
+        "scripts/pilot/launch": "53615d0ab8ca6b52cbb87d0e951cafc5c63d708267f5cafb12b4a58981076454",
+        "scripts/pilot/pack.py": "94f62ddef7004cf4a2d78a4ec04dadf77d5a9006f45264526005774122595ef1",
+        "scripts/pilot/prepare": "9a88aaf1ac25f3fc04501e0aaffed7ed548f7c2c87055cb2af39b6a477cd4038",
+        "scripts/pilot/send": "dfbd53b3ad25446fe3bce283d7779324887485c32cba540167cf0e546177c2fa",
+        "scripts/pilot/test_pack.py": "9fd592851922e26b8223a4e2c1db7579c242779ffbad00839d11caa61bb70b8d",
+        "scripts/rehearsal/fleet.mjs": "a400792fc7e6fef9f6cc05bd7a7e7be147a0efb126875f57c91394e0297dbb17",
+        "scripts/rehearsal/journey.test.mjs": "09aa2636d018828addc2f03af05d438200f08909e2b15413295301c033d4fd7c",
+        "scripts/rehearsal/m3/README.md": "bafd920d45b85a1e980573b69259516c168ce014da8694e83e2bbda972d31d46",
+        "scripts/rehearsal/m3/browser.mjs": "bd6f08ca0cfc67fbae6e7cf998e08dc757cfd4f63c0b9073a8983e8cf5d4de7f",
+        "scripts/rehearsal/m3/fleet.mjs": "a75d70fde588fa551141425c792d90ced4f7e98a0eb1a812d310d9cd9c63b010",
+        "scripts/rehearsal/m3/independence.mjs": "3960c01bcb4b816049c603be6fda939fd2b060d46550f4ec22343aeaa572ca41",
+        "scripts/rehearsal/m3/journey-fleet.mjs": "1a8214c02cb5e737139fe757d791c8f500d9cc6128985237e7fbd853316772f2",
+        "scripts/rehearsal/m3/journey.mjs": "a2eb79b7cce5144a5febda676777b39264faa05dd749e06d454e677e289ec0b5",
+        "scripts/rehearsal/m3/recovery.mjs": "dafb8b01cc2b8a83ed091f477ae0f79d2f29d7e5161664576f86c702806781b0",
+        "scripts/rehearsal/m3/restore.mjs": "3e4e13393a0416f5b4fb2c1af7c88eb5a3cb483c9ec9520f30258c63beda7c49",
+        "scripts/rehearsal/m3/run": "61545909cb90172138d7c43e64ecbfcd2085fbb3a5d2738638337ca8f0a15847",
+        "scripts/rehearsal/m3/services.mjs": "2e16035bc9f0d65b77432f4fd6982b7adb76246a1dc684cec69e8d1a234325ad"
+      },
+      "publication": {
+        "repository": "bright-builds-llc/bitaxe-infrastructure",
+        "commit": "0d9acf5660105c5b7c1f6e2da0da4dd574d43f25",
+        "branch": "main",
+        "verifiedFiles": 25
+      }
+    }
+  },
+  "build": {
+    "managementTreeSha256": "99e84ef2dcb45375e4d80afa78ad9c25766b02f7035ddad59c7c0babc6d945de",
+    "bundleSha256": "8ea3cd3aef82e6382499d3329e14c9ed56a4e0d07fa382a73c1d401ca35da937",
+    "toolImageSha256": "c4707f067f4c3378b98b44737b635f2f8c405186a52890956f116bd6f7e92f75",
+    "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+    "managementPredecessor": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+    "hydrapoolBinarySource": "10ca404aee73eaa1a91dee2baac234f5ae2d5019",
+    "hydrapoolHarness": "95e9c11ab3f0718ac898d55a8e22421ef4512e56",
+    "firmwareSimulationOnly": "a3dcac6cad23bbaf139714503a17694331fb3824",
+    "core": "31.1",
+    "postgresMajor": 16,
+    "network": "loopback only"
+  },
+  "localChrome": {
+    "virtualAuthenticators": 2,
+    "legacyMigration": true,
+    "removedKeyDenied": true,
+    "previousSessionDenied": true,
+    "otherSessionsRevoked": true,
+    "exportAndClosure": true,
+    "startsDisabledForRollback": true
+  },
+  "hosted": {
+    "managementTests": 128,
+    "assertions": 475,
+    "signupExpectedHashes": 17592186044416,
+    "renewalExpectedHashes": 70368744177664,
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "earned": false,
+    "journey": {
+      "network": "regtest",
+      "simulated": true,
+      "verifiedPerAction": 429,
+      "syntheticThresholds": 3,
+      "passkeyLogins": 2,
+      "paired": 2,
+      "wss": true,
+      "scopedCsv": true,
+      "accountExport": true,
+      "wrongDeviceDenied": true,
+      "crossOwnerDenied": true,
+      "replaysDenied": 3,
+      "responseDropped": true,
+      "receipts": 1,
+      "daysAdded": 30
+    },
+    "interruption": {
+      "simulated": "601",
+      "verified": 429,
+      "syntheticThreshold": false,
+      "interruption": true,
+      "restoration": "control_failed",
+      "renewals": 0,
+      "receipts": 0,
+      "expiryUnchanged": true
+    },
+    "recovery": {
+      "managementRestarts": 2,
+      "callbackAttempts": 5,
+      "predecessorApplied": true,
+      "receipts": 2,
+      "offline": 1,
+      "recovered": 1
+    },
+    "checkpoint": {
+      "restoredStores": 4,
+      "originalStoresRemoved": true,
+      "cutoffAgeMs": 511,
+      "refusedMixedOrMissing": 8,
+      "refusedTampered": 4,
+      "matchedWorkEvents": 4,
+      "appliedReceipts": 2,
+      "unchangedReplays": 2,
+      "restoreMs": 486,
+      "baseAgeMs": 52258
+    },
+    "ordinary": {
+      "gateStopAndReturn": [
+        133,
+        134
+      ],
+      "receiverRollback": [
+        133,
+        134
+      ],
+      "separateFreshChains": true,
+      "reconnectsPerDrill": 0,
+      "foreignJobsRefusedPerDrill": 2,
+      "serviceSatsPerDrill": [
+        105000021,
+        105000022
+      ],
+      "control": {
+        "basisPoints": 0,
+        "confirmedHeights": [
+          133
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Synthetic completions after verified CPU shares",
+    "Ephemeral keys and full cutoff only",
+    "Receipt transaction rollback only",
+    "No live hardware preview or external access"
+  ],
+  "cleanup": {
+    "runtimeMatchedBeforeAndAfter": true,
+    "disposableDirectoriesRemoved": true,
+    "pairedChainHeightBeforeAndAfter": 137,
+    "stopped": true,
+    "inboundRules": 0,
+    "publishedAddresses": 0
+  }
+}

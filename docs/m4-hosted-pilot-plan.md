@@ -8,6 +8,8 @@ M4 has two decisions. The first is whether the system is ready for a private own
 
 The [private qualification record](m4-qualification.md) distinguishes the reproduced baseline, the tested source changes and the remaining hosted work.
 
+See the [M4.2–M4.4 software results](m4-software-rehearsal.md) for the tested recovery path, hosted journey and limits on rollback.
+
 ## Scope and proposed defaults
 
 | Decision       | Proposed first pilot                                                                                                                                                                                                                                                    |

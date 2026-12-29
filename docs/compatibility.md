@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## M4 private software rehearsal
+
+**December 29 UTC · [Six isolated AWS regtest scenarios passed](m4-software-rehearsal.md).** The [candidate evidence](evidence/2026-12-29-m4-software.json) records per-file hashes, two-owner isolation, one extension after a dropped reply, no extension after an interrupted job, and four-store restoration after removing the disposable originals. Two ordinary clients stayed connected across Gate downtime and across a separate rollback of the receipt handler. All 128 management tests passed on Linux.
+
+This exercise used simulated serial workers, a local mailbox and virtual passkeys. Completed actions used explicit synthetic threshold events. The earlier physical results below remain separate. No existing pairing, firmware or pilot deployment was selected for upgrade.
+
 ## M4 Ultra live acceptance
 
 **December 29 UTC · [Reconnection, bounded work and USB-free cold recovery passed](evidence/2026-12-29-m4-ultra-live.json).** The Ultra 205 authenticated with its existing pairing on heartbeat build `3ad35c65`. The Gamma 601 remained idle on that same image. Both reported advancing sequences before Gate started.

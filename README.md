@@ -16,7 +16,7 @@ This repository coordinates the open-source Bitcoin Work Gate, miner firmware, h
 
 Check out the [workspace repositories](ORCHESTRATION.md#start-from-the-workspace) side by side. Run `just status`, `just doctor` and `just compatibility` here to check revisions, tools and shared fixtures.
 
-Both miners have reported to the [physical fleet dashboard](docs/compatibility.md#physical-fleet-monitoring) without USB. Each has earned a full renewal on private regtest. The [M3 completion review](docs/m3-completion-review.md) records the evidence and limits. The [first private M4 checks](docs/m4-qualification.md) cover the release manifest, service recovery and ordinary pool continuity. The [hosted pilot plan](docs/m4-hosted-pilot-plan.md) tracks remaining admission work. Independent access remains open. Cellular and mainnet are deferred.
+Both miners have reported to the [physical fleet dashboard](docs/compatibility.md#physical-fleet-monitoring) without USB. Each has earned a full renewal on private regtest. The [M3 completion review](docs/m3-completion-review.md) records the evidence and limits. The [first private M4 checks](docs/m4-qualification.md) cover the release manifest, service recovery and ordinary pool continuity. The [closed AWS rehearsal](docs/m4-software-rehearsal.md) covers account recovery, signup through renewal and failure handling. The [hosted pilot plan](docs/m4-hosted-pilot-plan.md) tracks remaining admission work. Independent access remains open. Cellular and mainnet are deferred.
 
 | If you want to…                                      | Read                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------ |
