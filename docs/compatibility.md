@@ -2,6 +2,18 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Degen Pool local statistics
+
+**December 29 UTC · [Private dashboard proof](hydrapool-dashboard-plan.md).** The local web build read an isolated Hydrapool instance backed by pruned Bitcoin Core 31.1 on macOS arm64. One CPU worker used a single ordinary Stratum connection, a 210-basis-point solo profile and fixed difficulty one. Scaling and the difficulty bypass were both off. No Gate, account, physical board, production pool or AWS service participated.
+
+The negative control was rejected with both accepted counters still at zero. The next share raised the count and assigned difficulty sum to one and confirmed regtest block 133. The browser showed 44.21 MH/s after 97.150 seconds of observation, consistent with 2³² expected hashes divided by the elapsed time. This is a noisy startup estimate. The best observed share difficulty was four.
+
+Stopping the local collector left the last reading visible with a delayed warning. Core confirmed block 134 during that interruption. After a 197.265-second gap the next sample showed two accepted shares and two units of assigned difficulty. The dashboard began a new observation window. The [source and configuration record](evidence/2026-12-29-hydrapool-dashboard.json) identifies the tested edits and the published [Hydrapool harness](https://github.com/bright-builds-llc/hydrapool/commit/393485c176a7eb718cb8d2aa17ace929a201135e) and [web client](https://github.com/bright-builds-llc/degen-pool-web/commit/601682349495304b71a4e5ff8fcdb69797454d4f).
+
+A fresh automated run repeated both confirmations and the outage. Chrome matched 30.50 MH/s to the first accepted difficulty unit over 140.809 seconds. After observing a misleading filled area for one reading, we changed the chart to draw only the measured point. Replaying the captured counters at 390 and 1,366 pixels verified single-point, multiple-point and recovery behavior. Both runs shut down.
+
+This proves the local data path and collector independence. It does not demonstrate long-term retention, production capacity or a public mainnet pool.
+
 ## Closed M4 deployment
 
 **December 29 UTC · [Closed host cutover and rollback passed](m4-work-only-preflight.md#closed-deployment-and-rollback).** The first probe exposed a single-use connection hazard. The corrected rehearsal preserved all work and account counters at zero, restored the paired routes and left staging parked. See the [redacted measurements](evidence/2026-12-29-m4-closed-deployment.json). The Ultra Wave observation remains unresolved. Neither miner was accessed.

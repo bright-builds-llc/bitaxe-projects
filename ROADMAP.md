@@ -71,6 +71,8 @@ Keep destructive revocation on disposable identities until recovery is supported
 
 The [initial independent proof](docs/research/hydrapool-v27-solo-result.md) and subsequent [hardening runs](docs/compatibility.md#private-staging-candidate) passed on regtest. The forks remain separate from upstream. The legacy zero-fee profile remains available.
 
+The [Degen Pool statistics plan](docs/hydrapool-dashboard-plan.md) records the [local Hydrapool proof](docs/compatibility.md#degen-pool-local-statistics) and remaining work before publishing ordinary mining statistics.
+
 - [x] Confirm the 2.1% split in two accepted regtest blocks from different miners, including transaction fees and rounding.
 - [x] Reconnect a miner, refuse the other miner's job, and repeat with a fresh 1.5% policy and a zero-fee control.
 - [x] Run ordinary pool mining without a Gate Authority or Pool Adapter.

@@ -1,0 +1,107 @@
+{
+  "dateUTC": "2026-12-29",
+  "scope": "local regtest only",
+  "platform": "macOS arm64",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "rust": "1.91.1",
+  "node": "24.13.0",
+  "bun": "1.4.2",
+  "hydrapool": {
+    "baseCommit": "95e9c11ab3f0718ac898d55a8e22421ef4512e56",
+    "localFileSha256": {
+      "scripts/p1/dashboard.mjs": "8857a6430c8fc2d5db7680d343fa2166f8efae30ccf03977841372bbd833e043",
+      "scripts/p1/regtest-worker.c": "ebb8eb7afd830469f17ab78563f133002eb90c6eb9f710e97b43d103d66592b4",
+      "scripts/p1/regtest.sh": "8c97fdcfdcf4cbe9b0c518a67cfe40705b64afe6b0a1e9ab0cbde5e273454a84",
+      "scripts/p1/verify.mjs": "8c13fff4baec3526401a9f430ec5dab94a47be2f52c6ddccd86042016010f1d4"
+    },
+    "publishedCommit": "393485c176a7eb718cb8d2aa17ace929a201135e"
+  },
+  "hydrapoolBinarySha256": "20b9a015455c592b67eb02c7ddfa9c7cdfb22950a077d90e8e395eddf1d29142",
+  "p2poolv2": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "bitaxeTurnstileSystem": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "degenPoolWeb": {
+    "baseCommit": "ddca9d3703c83b24f6dc5d9688d5ce5f30e4df0a",
+    "localFileSha256": {
+      "package.json": "17cb5cc6ca8e7d6d58265bd343964cf2d32fdadc5e807383a79b266e403053c3",
+      "local-pool.ts": "14625db7f17bc026e2d23ed4c68f235b91044ee383f7ae5c326d4cd1e0bce8de",
+      "local-proof.ts": "fd98405d2a4021029bc856f99fe47c0e9cf63cff424af70ec8e4c5b21db945b8",
+      "local-run.ts": "54b60a607b132ab7ff559078a1033597546ad910fda06be986cea09487cca962",
+      "src/chart.tsx": "52ab57c49ccb0af9d519b47df021d3b72ef01eaf44296824a3ebef252cde2d01",
+      "src/energy.ts": "7f76a062e5340a11d72eb137f7295909b2d6e50d2a6df2902b0a879afd78f630",
+      "src/identity.tsx": "1d30354978a88e0133da61d5890ca26e596999af61a039e8a8f97a2e5e609196",
+      "src/main.tsx": "6370d96203956b2481ee6ae3469c6dd0d442f17748440314b5b6e3e38eb701fb",
+      "src/regtest-panels.tsx": "f6522991eca5c19e171fa995210b5dc82bcc1ca9963b25ccf1ae2f7c509d8d72",
+      "src/regtest.css": "5d05a4c7d5bee864b3bb09b3525e64e471310ea83271dccf7c8b379e176123ae",
+      "src/regtest.ts": "c565ede83b6dee1ed381add953d7609be60e22875138be66fa4a5f35f42a1c32"
+    },
+    "publishedCommit": "601682349495304b71a4e5ff8fcdb69797454d4f"
+  },
+  "strictProfile": {
+    "soloSplit": true,
+    "feeBasisPoints": 210,
+    "network": "regtest",
+    "ignoreDifficulty": false,
+    "regtestScaledDifficulty": false,
+    "difficulty": 1,
+    "cpuThreads": 6,
+    "connectedWorkers": 1
+  },
+  "manual": {
+    "rejectedLowShares": 1,
+    "confirmedHeights": [
+      133,
+      134
+    ],
+    "acceptedTotals": [
+      0,
+      1,
+      2
+    ],
+    "difficultyTotals": [
+      0,
+      1,
+      2
+    ],
+    "startupIntervalMs": 97150,
+    "renderedMHs": 44.21,
+    "collectorGapMs": 197265,
+    "secondBlockDuringGap": true,
+    "restartBaselineWithoutRate": true
+  },
+  "notes": "The checkout file digests include the final single-point chart correction and browser assertion. Replayed observed counters to verify that correction. No production or hosted deployment.",
+  "automated": {
+    "script": "bun run regtest:verify",
+    "exitCode": 0,
+    "rejectedLowShares": 1,
+    "confirmedHeights": [
+      133,
+      134
+    ],
+    "startupIntervalMs": 140809,
+    "renderedMHs": 30.5,
+    "acceptedTotals": [
+      0,
+      1,
+      2
+    ],
+    "difficultyTotals": [
+      0,
+      1,
+      2
+    ],
+    "secondBlockDuringGap": true,
+    "restartBaselineWithoutRate": true,
+    "checkedCleanup": true
+  },
+  "bundles": {
+    "automatedRun": {
+      "index-C5MGItxG.css": "cc23475dd94f4554bec25f7a4690047fb5b2098606775caebb70ad796e006bb8",
+      "index-SUUvuQcs.js": "eaf6848cc4b9961b0274a6be6d3b2eb11183de6d3df0dc845e9325e17c2ea9c6"
+    },
+    "singlePointRecheck": {
+      "index-C5MGItxG.css": "cc23475dd94f4554bec25f7a4690047fb5b2098606775caebb70ad796e006bb8",
+      "index-H5rG7EVt.js": "4909c34f7a05fca9f024a64e738f726d74570dec09c5b2770e39ba5bf4d0b0ec"
+    }
+  }
+}
