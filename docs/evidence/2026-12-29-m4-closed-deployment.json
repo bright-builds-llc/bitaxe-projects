@@ -1,0 +1,129 @@
+{
+  "dateUtc": "2026-12-29",
+  "network": "regtest",
+  "region": "us-east-2",
+  "publicIngress": false,
+  "physicalWorkers": 0,
+  "externalMail": false,
+  "release": {
+    "bitaxe-projects": {
+      "commit": "838fe657402e7405735434c33fbd725276e88730",
+      "ubuntuLatest": [
+        {
+          "id": "52591067527",
+          "name": "workspace",
+          "success": true
+        },
+        {
+          "id": "52591067421",
+          "name": "bright-builds-checks",
+          "success": true
+        }
+      ]
+    },
+    "bitaxe-infrastructure": {
+      "commit": "c78a65e61ecb31f5206e51b4c4b8c823c84b9e45",
+      "ubuntuLatest": [
+        {
+          "id": "52590973455",
+          "name": "bright-builds-checks",
+          "success": true
+        },
+        {
+          "id": "52590973524",
+          "name": "offline",
+          "success": true
+        }
+      ]
+    },
+    "bitaxe-worker-management": {
+      "commit": "79385392c00cd945aab924b11a11f615e21af932",
+      "ubuntuLatest": [
+        {
+          "id": "52590971455",
+          "name": "bright-builds-checks",
+          "success": true
+        },
+        {
+          "id": "52590971647",
+          "name": "application",
+          "success": true
+        }
+      ]
+    }
+  },
+  "sourceEvidence": "2026-12-29-m4-prerequisites.json",
+  "sourceEvidenceSha256": "c4f3e5c40d3d9652e261fc620516d381e2c287f9b9c9fb12d698326c170f91e0",
+  "releaseFilesMatched": 50,
+  "bundleSha256": "45791b34add753842ede5b5e2e6708f3235a6969f64acee035784c2a54dc35af",
+  "temporaryOperatorImage": "deca902210aabdd70d55080be1ef4800332229d60b71e1909ff061b688e5081c",
+  "guest": {
+    "managementTests": 137,
+    "assertions": 549,
+    "fullDifficulty": 512,
+    "simulatedWorkers": [
+      "601"
+    ],
+    "signupAndRenewalCanceled": true,
+    "hardJobSubmissions": 0,
+    "separateSyntheticSignupCompletions": 1,
+    "ordinaryHeights": [
+      133,
+      134
+    ],
+    "ordinaryReconnects": 0
+  },
+  "closedHost": {
+    "liveIssuerPublicKeyMatched": true,
+    "operatorCheckRejectedUntrustedSigner": true,
+    "disposableSigner": true,
+    "supervisedMode": false,
+    "webAndWorkerSocketMode": "0660",
+    "nginxReloadAndRollbackCycles": 2,
+    "trialPageMatchedDirectSocket": true,
+    "pairedRelayBinaryChallenge": true,
+    "blockedRoutes": 6,
+    "ordinaryTlsSurvivedBothCycles": true,
+    "firstProbe": "TLS connection reached the worker socket. The final zero-session assertion failed.",
+    "diagnosticSessionsBeforeAndAfter": [
+      0,
+      1
+    ],
+    "diagnosticAcceptedWork": 0,
+    "guardCommit": "0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f",
+    "guardLinuxChecks": [
+      52592742012,
+      52592742156
+    ],
+    "repeatProbe": "Checked active route and socket permissions without dialing worker port. Both probe guards refused.",
+    "repeatCountersAtClose": {
+      "accounts": 0,
+      "grants": 0,
+      "outbox": 0,
+      "devices": 0,
+      "renewal_receipts": 0,
+      "sessions": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "expectedHashes": 0,
+      "challenges": 0,
+      "events": 0
+    }
+  },
+  "cleanup": {
+    "priorConfigHashesMatched": 3,
+    "originalServiceIdentitiesAndStartTimesMatched": 7,
+    "pairedHeightBeforeAndAfter": 137,
+    "releaseArtifactsMatched": true,
+    "temporaryDirectoryRemoved": true,
+    "parked": true,
+    "publishedAddresses": 0,
+    "inboundGrants": 0
+  },
+  "limits": [
+    "No miner interaction or installed board proof",
+    "No live lease signing key supplied",
+    "Host relay handshake only, no device authentication",
+    "No physical earnings, passkey changes or permanent upgrade to the paired pilot"
+  ]
+}

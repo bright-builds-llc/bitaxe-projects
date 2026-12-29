@@ -2,11 +2,11 @@
 
 [Software results](m4-software-rehearsal.md) · [Existing hardware evidence](m4-supervised-acceptance.md) · [Operating checklist](m4-pilot-operations.md) · [Milestone criteria](m4-hosted-pilot-plan.md#3-run-the-hosted-journey-on-disposable-state)
 
-**December 29 UTC — software prerequisites exercised in closed regtest. Physical acceptance pending.** See the [software preflight](m4-work-only-preflight.md) for tested versions, the limits of simulation and the remaining operator checks. The sources are published. Release review and the closed deployment check precede any physical session.
+**December 29 UTC — software prerequisites exercised in closed regtest. Physical acceptance pending.** See the [software preflight](m4-work-only-preflight.md) for tested versions, the limits of simulation and the remaining operator checks. The [closed deployment and rollback](m4-work-only-preflight.md#closed-deployment-and-rollback) passed with disposable keys. Require a fresh verifier and release review before any physical session. Never dial the trial worker port to test readiness.
 
 Use one Gamma 601 for full signup and one dedicated renewal on private AWS Ohio regtest. Keep the Ultra 205 idle. In our [earned sessions](evidence/2026-12-27-earned-renewals.json) the Gamma restored its prior state after 117 seconds versus 227 seconds for the Ultra. This favors a shorter supervised window. Its [existing pairing](evidence/2026-12-29-heartbeat-alignment.json) must survive. No reflash, cold boot, USB interruption or repeat of the Ultra acceptance is scheduled.
 
-**Ultra 205 observation, December 29.** The owner later saw the Wave animation remain on one frame. Treat its current display health as unresolved. That observation alone cannot distinguish a display fault from a controller stall. Keep the Ultra out of the trial. At a separately authorized read-only inspection, compare fresh samples and uptime with the screen and review reset, watchdog and display-bus logs before restarting it.
+**Ultra 205 observation, December 29.** The owner later saw the Wave animation remain on one frame. Treat its current display health as unresolved. In the archived heartbeat build, `main/display_heartbeat.c` stops advancing frames after one second without a screen-loop update. A stuck frame alone cannot distinguish a display fault from a controller stall. Keep the Ultra out of the trial. At a separately authorized read-only inspection, compare fresh samples and uptime with the screen and review reset, watchdog and display-bus logs before restarting it.
 
 ## What the software release proves
 

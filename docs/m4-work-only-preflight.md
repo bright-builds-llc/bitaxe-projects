@@ -2,7 +2,7 @@
 
 [Physical plan](m4-physical-acceptance.md) · [Evidence and file hashes](evidence/2026-12-29-m4-prerequisites.json) · [Earlier recovery drill](m4-software-rehearsal.md)
 
-**Decision — review the candidate before scheduling the Gamma.** The [plan](https://github.com/bright-builds-llc/bitaxe-projects/commit/4cdb52d87bc2871499010b7a6e8bfd6567a2e158) is published. All 50 tested file hashes match the published [management](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/79385392c00cd945aab924b11a11f615e21af932) and [infrastructure](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/c78a65e61ecb31f5206e51b4c4b8c823c84b9e45) commits. The operator image was built and tested in an isolated guest and discarded. No release was installed on the paired pilot.
+**Closed deployment passed on December 29 UTC. Physical acceptance remains pending.** The [plan](https://github.com/bright-builds-llc/bitaxe-projects/commit/4cdb52d87bc2871499010b7a6e8bfd6567a2e158) is published. All 50 tested file hashes match the published [management](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/79385392c00cd945aab924b11a11f615e21af932) and [infrastructure](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/c78a65e61ecb31f5206e51b4c4b8c823c84b9e45) commits. The operator image was built and tested in an isolated guest and discarded. No release was installed on the paired pilot.
 
 ## What passed
 
@@ -21,8 +21,18 @@ Use the infrastructure checkout's `scripts/acceptance/README.md` and management'
 
 The test used one simulated worker model. No physical miner, native serial chooser, real inbox, cellular connection, external owner or mainnet service participated. The AWS host retained its release and paired chain tip. The short-lived trial stores provide no durable recovery guarantee.
 
+## Closed deployment and rollback
+
+The [closed deployment record](evidence/2026-12-29-m4-closed-deployment.json) covers the published [coordination release](https://github.com/bright-builds-llc/bitaxe-projects/commit/838fe657402e7405735434c33fbd725276e88730) and both service commits. All six Ubuntu jobs passed. Fresh exports reproduced the tested bundle byte for byte. In the isolated guest, 137 management tests passed and the ordinary clients confirmed two consecutive regtest blocks across the trial.
+
+With ingress closed and DNS withdrawn, the operator switched the host's actual HTTPS and encrypted Gate routes to the sealed image's private sockets. The test harness used disposable keys and the image's work-only runtime. Supervised mode stayed off. The HTTPS response matched the Gamma-only signup page served directly through the socket. The existing relay returned a binary WebSocket challenge. No device authenticated. Six restricted routes were denied. An ordinary pool connection survived the switch and rollback.
+
+**Do not probe port 3334 during a trial.** On the first switch, a TLS check reached the dedicated worker socket and the final zero-session check failed. An isolated replay showed that even a connection sending no data uses the verifier's sole session. It credited zero work. The [operator guard](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f) now refuses routine health and isolation checks whenever the trial socket directory exists. Use the trial status command and inspect the configuration and permissions until the trial is removed.
+
+The second switch used a new verifier. Both guards refused the probes. All eleven counters stayed at zero, including sessions, challenges, accepted work and receipts. Both rollbacks restored the original configuration hashes. Seven pilot services retained their identities and start times. The paired chain stayed at height 137. All temporary routes and containers were removed, compute stopped and no inbound grants or address records remained.
+
 ## Before load
 
-1. Verify Linux CI at the exact release commits. Review the candidate image, restore material, paired-pilot baseline and signed configuration. Keep the earlier preview switch disabled.
-1. In a closed window, validate the private route change and rollback on the selected host. Verify ordinary pool continuity and exclusive routing of the paired relay. Keep browser and worker ingress closed until the operator confirms the release and the supervised window.
+1. Review the release and restore material, confirm a fresh regtest tip and verify the actual board identity, signed configuration and owner supervision. Keep the legacy preview switch disabled.
+1. Require a new zero-session verifier for each action. Keep browser and worker ingress closed until the operator confirms the release and supervised window. Repeat the deployment check if the admitted image or routing changes.
 1. Follow the [single-worker plan](m4-physical-acceptance.md#3-one-supervised-window). Use the paired Gamma only for work. Do not re-pair either miner or repeat the session on the Ultra. Fresh physical enrollment and two-reporter acceptance remain separate.

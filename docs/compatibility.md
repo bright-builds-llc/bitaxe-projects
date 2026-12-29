@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Closed M4 deployment
+
+**December 29 UTC · [Closed host cutover and rollback passed](m4-work-only-preflight.md#closed-deployment-and-rollback).** The first probe exposed a single-use connection hazard. The corrected rehearsal preserved all work and account counters at zero, restored the paired routes and left staging parked. See the [redacted measurements](evidence/2026-12-29-m4-closed-deployment.json). The Ultra Wave observation remains unresolved. Neither miner was accessed.
+
 ## Gamma work-only preflight
 
 **December 29 UTC · [Four software prerequisites tested](m4-work-only-preflight.md).** A simulated serial device using the heartbeat profile received separate signed signup and renewal jobs over encrypted Stratum in private Ohio regtest. Each job ran at difficulty 512, renewed once and was canceled with zero work credited. A separate synthetic signup supplied the temporary account. The trial passed backup login, route isolation and pool continuity checks. No miner participated. See the [source and test record](evidence/2026-12-29-m4-prerequisites.json).
