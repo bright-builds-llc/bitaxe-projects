@@ -2,13 +2,23 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## M4 Ultra live acceptance
+
+**December 29 UTC · [Reconnection, bounded work and USB-free cold recovery passed](evidence/2026-12-29-m4-ultra-live.json).** The Ultra 205 authenticated with its existing pairing on heartbeat build `3ad35c65`. The Gamma 601 remained idle on that same image. Both reported advancing sequences before Gate started.
+
+The Ultra received a difficulty-4096 job and one signed extension. Cancellation was requested 35.720 seconds after Start. The device confirmed restoration at 55.738 seconds and the pause flag at 70.890 seconds. Peak reported temperature was 43 °C and peak local hashrate was 492.05 GH/s. The reject-all profile produced zero accepted events, zero service credit and no pass. Each board supplied 15 fleet readings, including two during confirmed work. The longest gaps were 10.276 seconds on the Ultra and 10.111 seconds on the Gamma.
+
+The operator closed the mining port before the owner unplugged the Ultra’s USB cable and cycled its power. The Ultra reported a power-on reset and reauthenticated at sequence one. Its first post-boot sample reported 14 seconds of uptime. The 38.690-second interval between stored samples includes shutdown and startup. The Gamma stayed online throughout. The owner separately confirmed that the Ultra’s fan restarted, the pause bars were visible and Wave moved normally.
+
+Both boards finished paused with their original pairings. The account still had two renewal receipts, unchanged expiry and no new incident. The host returned to normal service before shutdown. The [earlier Gamma test](#m4-gamma-live-acceptance) used a different firmware image. It does not establish Gamma work or cold recovery on the shared heartbeat build.
+
 ## Ultra heartbeat admission
 
 **December 29 UTC · [Read-only checks and closed Ultra preview passed](evidence/2026-12-29-ultra-admission.json).** Both registered boards matched the same private heartbeat application `3ad35c65` in `ota_0`. No flash, reset or settings change was necessary. The Ultra stayed paused over seven readings. Its fan ran at 3,185–3,193 RPM. It reported 5.463–5.471 V at idle, without an independent meter reading. The owner separately confirmed visible pause bars, normal Wave motion and a spinning fan.
 
 Both devices reported Wave with Automatic refresh. The Ultra reported Normal speed and the Gamma Fast. These are current API observations. The style recorded at the original alignment was different on the Gamma. The [Wave-default change](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/d4b3e5d1cd7dca2434b7139f2c340f304db4b658) affects unset preferences.
 
-The private `m4-ultra` page matched the live signer and application and offered only the Ultra. The host served the reject-all preview over loopback HTTPS, with no public ingress or DNS. The service returned to normal and the host was parked. A live relay check, work under load and USB-free recovery are still pending on this build.
+The private `m4-ultra` page matched the live signer and application and offered only the Ultra. The host served the reject-all preview over loopback HTTPS, with no public ingress or DNS. The service returned to normal and the host was parked. The [subsequent live Ultra session](#m4-ultra-live-acceptance) covered telemetry, work under load and cold recovery.
 
 ## Shared display heartbeat
 
@@ -16,7 +26,7 @@ The private `m4-ultra` page matched the live signer and application and offered 
 
 The [initial trial](evidence/2026-12-28-heartbeat-usb.json) exposed missing pause bars on both OLEDs. A rendered-pixel test reproduced the contrast problem. The owner confirmed the fix after reboot. Both boards accepted [seven animations and Off](evidence/2026-12-29-heartbeat-galaxy.json). The owner confirmed the [thinner galaxy arms on Gamma](evidence/2026-12-29-gamma-galaxy-arms.json) before the Ultra update.
 
-The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate and operation under load remain untested. The [subsequent closed preview](#ultra-heartbeat-admission) covered Ultra admission only.
+The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate was not measured. The [subsequent closed preview](#ultra-heartbeat-admission) and [live tests](#m4-ultra-live-acceptance) covered the Ultra.
 
 ## M4 Gamma live acceptance
 

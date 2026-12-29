@@ -1,0 +1,145 @@
+{
+  "dateUtc": "2026-12-29",
+  "scope": "Supervised Ultra 205 with the Gamma 601 as a paused control on the same heartbeat application. Private AWS Ohio regtest, home Wi-Fi, local mail only. No firmware change, new pairing, account creation, subscription credit, payout, cellular or mainnet session.",
+  "priorRecord": "2026-12-29-ultra-admission.json",
+  "firmware": {
+    "commit": "3ad35c65a7ae9c082ebd10031cf678463a8d645a",
+    "sha256": "d2d5b9c9536b4fa27022cdf2ac6e384d02b91c191fa9d30a6df253414a211226",
+    "elf": "edf7491084a05d8da8f8f148ef6b2fc5fa7bf69603ce4897a5aa6ea27d274a59",
+    "version": "system-fonts-d8bdac67b731",
+    "partition": "ota_0"
+  },
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "admission": "m4-ultra",
+  "method": "Matched registered USB metadata to the LAN identity and running digest. Verified the live isolated signer, served page and bundle, Ultra-only selection, signed test terms, disabled renewals and reject-all backend. Used a guarded serial bridge with Chrome and local status polling. Compared original pairing keys, owner binding, receipts, expiry and pending renewals on the host without exporting them.",
+  "reconnection": {
+    "before": "Only older readings were present after parked staging. Neither was counted as fresh.",
+    "firstUltraReportUtc": "2026-12-29T01:35:41.899Z",
+    "firstSequence": 1,
+    "reusedSavedPairing": true,
+    "authenticated": true,
+    "bothReportersAdvanced": true,
+    "idleInputMv": 5465.0,
+    "ownerConfirmedPauseBarsVisible": true,
+    "ownerConfirmedWaveMovingNormally": true,
+    "ownerConfirmedFansNormal": true
+  },
+  "work": {
+    "source": "Isolated synthetic job at difficulty 4096. Reject-all profile without an upstream.",
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "otherFees": 0
+  },
+  "gateSession": {
+    "startUtc": "2026-12-29T01:38:10.201Z",
+    "leaseMs": 60000,
+    "startAckMs": 13551,
+    "renewals": 1,
+    "renewalAckMs": 19699,
+    "extensionMs": 19621,
+    "cancelRequestMs": 35720,
+    "stoppingMs": 36046,
+    "restoredMs": 55738,
+    "coreIdleMs": 56739,
+    "pauseFlagMs": 70890,
+    "temperaturePeakC": 43.0,
+    "peakWatts": 11.56,
+    "minimumInternalFreeBytes": 13187,
+    "peakGhPerSecond": 492.04828,
+    "observedRejectedShares": 1,
+    "acceptedEvents": 0,
+    "verifiedHashes": 0,
+    "passes": 0,
+    "sessions": 1,
+    "result": "cancelled",
+    "fleet": {
+      "601": {
+        "readings": 15,
+        "maximumGapMs": 10111,
+        "readingsDuringWork": 2,
+        "peakMhPerSecond": 0
+      },
+      "205": {
+        "readings": 15,
+        "maximumGapMs": 10276,
+        "readingsDuringWork": 2,
+        "peakMhPerSecond": 404933
+      }
+    }
+  },
+  "restoration": {
+    "deviceConfirmed": true,
+    "selectedSettingsMatched": true,
+    "idleHashrate": 0,
+    "bootMiningDisabled": true,
+    "watchdogOrDisplayOrBusFaults": 0,
+    "stratumClosedBeforePowerCycle": true
+  },
+  "coldBoot": {
+    "operatorConfirmedPowerCycle": true,
+    "ownerConfirmedPauseBarsVisible": true,
+    "ownerConfirmedWaveMovingNormally": true,
+    "ownerConfirmedFanRestart": true,
+    "usbAbsentThroughVerification": true,
+    "usbRemovedUtc": "2026-12-29T01:40:50.539Z",
+    "localUnavailableUtc": "2026-12-29T01:40:57.026Z",
+    "localReturnUtc": "2026-12-29T01:41:14.969Z",
+    "resetReason": "Reset due to power-on event",
+    "lastPreBootSampleUtc": "2026-12-29T01:40:45.715Z",
+    "firstPostBootSampleUtc": "2026-12-29T01:41:24.405Z",
+    "lastPreBootUptimeS": 4416,
+    "firstPostBootUptimeS": 14,
+    "firstSequence": 1,
+    "gapMs": 38690,
+    "postBootReadings": 6,
+    "postBootMaxGapMs": 10104,
+    "gammaReadings": 13,
+    "gammaMaxGapMs": 10123,
+    "gammaReconnects": 0,
+    "ultraReconnects": 1,
+    "bootLog": {
+      "watchdog": 0,
+      "panic": 0,
+      "bus": 0,
+      "overheat": 0,
+      "pairedAtBoot": 1,
+      "auth": 1,
+      "display": 1,
+      "rollback": 0
+    },
+    "slotDigestAndSelectedSettingsMatched": true,
+    "heartbeat": "Wave, automatic refresh, normal speed",
+    "paused": true,
+    "fanRpm": 3216,
+    "inputMv": 5467.5
+  },
+  "finalFleet": {
+    "states": [
+      "Online",
+      "Online"
+    ],
+    "alertsSinceRun": 0,
+    "receipts": 2,
+    "expiryUnchanged": true,
+    "paused": true
+  },
+  "limits": "One run on this build. Uptime is reported by firmware. The sample gap includes shutdown and startup and does not measure the precise power-off duration. No independent voltage measurement, physical signup, earned renewal, new pairing or Gate work on the Gamma heartbeat build.",
+  "publication": {
+    "bitaxe-infrastructure": {
+      "commit": "c74e944f85de95ff5fd037e898b7bb196203c13e",
+      "checks": [
+        "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52425732669",
+        "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52425732651"
+      ]
+    },
+    "bitaxe-projects": {
+      "commit": "afc3d535f4d4a4b8529be7396ec77d9aa7ffa589",
+      "checks": [
+        "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52425763559",
+        "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52425763730"
+      ]
+    }
+  },
+  "cleanup": "Normal services and TLS restored, regtest height 137. Inbound grants removed, temporary DNS withdrawn, EC2 confirmed stopped."
+}
