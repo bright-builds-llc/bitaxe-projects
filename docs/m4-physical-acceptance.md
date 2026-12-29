@@ -1,0 +1,60 @@
+# M4 physical acceptance with one working miner
+
+[Software results](m4-software-rehearsal.md) · [Existing hardware evidence](m4-supervised-acceptance.md) · [Operating checklist](m4-pilot-operations.md) · [Milestone criteria](m4-hosted-pilot-plan.md#3-run-the-hosted-journey-on-disposable-state)
+
+**Decision on December 29 UTC — prepare software first.** Use one Gamma 601 for full signup and one dedicated renewal on private AWS Ohio regtest. Keep the Ultra 205 idle. In our [earned sessions](evidence/2026-12-27-earned-renewals.json) the Gamma restored its prior state after 117 seconds versus 227 seconds for the Ultra. This favors a shorter supervised window. Its [existing pairing](evidence/2026-12-29-heartbeat-alignment.json) must survive. No reflash, cold boot, USB interruption or repeat of the Ultra acceptance is scheduled.
+
+## What the software release proves
+
+The following six push jobs passed on `ubuntu-latest`. The [qualification record](evidence/2026-12-29-m4-software.json) ties the 52 tested source files to their published versions. These commits are the starting point for a new hardware candidate. They leave the paired pilot on its prior deployment.
+
+| Repository and commit                                                                                                                | Application check                                                                                | Shared checks                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [Management f7dc298](https://github.com/bright-builds-llc/bitaxe-worker-management/commit/f7dc29827fff2ca1caf5ab04864b816703cccab7)  | [Verify](https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52447879456) | [Bright Builds](https://github.com/bright-builds-llc/bitaxe-worker-management/actions/runs/52447879281) |
+| [Infrastructure 0d9acf5](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/0d9acf5660105c5b7c1f6e2da0da4dd574d43f25) | [Staging](https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52447879114)   | [Bright Builds](https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52447879045)    |
+| [Coordination 916e51d](https://github.com/bright-builds-llc/bitaxe-projects/commit/916e51d60fb7c6fc9030d1f7796d6a1f5cc45d79)         | [Workspace](https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52447956943)       | [Bright Builds](https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52447956891)          |
+
+The closed rehearsal used a verified CPU share followed by a synthetic threshold for each completed action. The remaining question is whether an admitted physical miner can complete both full targets, return to pause after each and produce exactly one account benefit per action.
+
+## 1. Clear the blockers without a miner
+
+Keep ingress closed. Require every item before scheduling load.
+
+- [ ] **Firmware and infrastructure** — Verify the running private heartbeat build against [its offline archive and application hashes](evidence/2026-12-29-heartbeat-alignment.json). Prepare a separate Gamma-only profile for `3ad35c65`. Today's [profiles](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0d9acf5660105c5b7c1f6e2da0da4dd574d43f25/scripts/preflight/profiles.mjs) associate `m4-gamma` with an older image and `m4-ultra` with a reject-all Ultra trial. Keep both historical profiles intact. Check live issuer, signed capability, approved origin, TLS and actual served bundle. Reject an incorrect model, ELF, signer or action in software.
+- [ ] **Gate and infrastructure** — Implement separate full-target signup and renewal sessions. Bind one action, worker, challenge, recipient flow and work budget at a time. Give each session a fresh verifier and distinct credentials. The [existing verifier](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0d9acf5660105c5b7c1f6e2da0da4dd574d43f25/scripts/preflight/pool-earned-work.mjs) fixes the budget at 2^46. Signup must stop accepting shares as soon as a complete share takes the total to or above 2^44. Renewal must do the same at 2^46. Test final-share delivery, timeout, stale and duplicate shares, replay, cross-action rejection and wrong payout scripts. Exclude synthetic completion, low-difficulty CPU jobs, RPC, forwarding and block submission from the physical path.
+- [ ] **Infrastructure** — Prove independent ordinary mining and storage through the actual preview switch. The [current switch](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0d9acf5660105c5b7c1f6e2da0da4dd574d43f25/scripts/preflight/transport-host) stops the scaled pool. Keep scaled jobs isolated and unreachable. Test a separate ordinary control with software clients. Restrict the physical route to approved HTTPS and encrypted Gate Stratum only. Keep ordinary Stratum, callbacks, RPC and databases private. Test wrong routes from outside the service process.
+- [ ] **Management** — Provide fresh trial storage, scoped Gate actions, a local mailbox, a clean browser profile and a disposable passkey. Verify routing under the trusted origin. The installed devices' automatic WSS reconnects must reach their original receiver exclusively. Require a rehearsal proving no test callback, cookie, grant or receipt can change the paired pilot. Never send a paired board to a receiver that would revoke or reject its identity.
+- [ ] **Release operator** — Record exact release digests, compatible receipt handler and recovery material privately. Rehearse restore and rollback on isolated copies. A complete checkpoint with ephemeral keys proves only that cutoff. Verify durable key access, post-cutoff commitments and uncertain mail before risking persistent data. Keep the earlier login server off a migrated database. Confirm the budget, stop timer, regtest tip, certificate, no existing leases and closed ingress before enabling restricted access.
+
+## 2. Choose the enrollment boundary
+
+**Use the paired Gamma only as a Gate worker** if the front end and relay can be isolated as above. Do not pair it to the temporary owner. Confirm fresh telemetry on the original account throughout. A simulated reporter can test the disposable owner's dashboard. Label this result physical work with simulated enrollment.
+
+**For full physical enrollment**, prefer one authorized unpaired Gamma in place of the paired board for the entire session. Verify its own firmware admission first. Use the native browser chooser and a fresh possession proof after signup. Confirm the owner sees only the enrolled worker, a signed WSS report, retained history and a scoped CSV. Never reset a pilot identity to obtain a spare.
+
+A second physical device is justified only to establish that two independently enrolled reporters share one expiry and remain isolated if one drops offline. That result decides whether to claim two-device physical enrollment. Use a second authorized unpaired reporter for observation only if that decision is required. Otherwise leave that criterion open and use the existing two-worker software evidence. Never repeat signup or renewal on the second device.
+
+## 3. One supervised window
+
+Reserve 45–60 minutes plus time to drain outstanding leases. Keep USB connected and use home Wi-Fi. The owner watches the selected board and handles private mailbox and passkey prompts locally. The operator chimes before each start. Leave BOOT and RESET alone. Stop if supervision drops.
+
+1. **Inspect at idle.** Match the registered USB identity, local status, app digest and saved settings. No ROM or flash access. Verify pause, zero hashrate, mining on boot disabled and stable sensors. Review the previously elevated voltage reading against the approved limits before load. Record separate observations for fan, visible pause bars and moving heartbeat. Stop for unresolved supply, thermal, cooling, display or identity concerns. Snapshot the original fleet, receipts, expiry, incidents and pairings privately.
+1. **Earn signup.** Confirm no account or queued mail. Check the signed offer and actual job for two distinct regtest destinations, 97.9% miner, 2.1% service and no extra fee. Use the native chooser and check that only the intended worker starts. Require the verifier, adapter and Authority to start at zero and the lease to stay bounded. Reconcile the accepted work at all three layers. Require a single consumed signup grant, refusal of reuse or recipient substitution, one local verification message and one 30-day trial after enrollment. Confirm pause, cooldown and original settings before moving on.
+1. **Check access.** Follow the chosen enrollment boundary. Confirm owner isolation and fresh monitoring. Verify the backup passkey in a fresh session on the disposable account. Keep key deletion, account closure and fault injection on disposable software fixtures.
+1. **Earn renewal.** Use the same miner after a fresh passkey check and review the new job independently. Require a separate accepted-work ledger, one redemption, one receipt and expiry equal to `max(previous expiry, accepted redemption time) + 30 days`. On a lost reply use **Check renewal** for that attempt. Do not start another job until all ledgers agree.
+
+| Action  | Required expected hashes | At proposed Gamma difficulty 512 | Expected result           |
+| ------- | -----------------------: | -------------------------------: | ------------------------- |
+| Signup  |       17,592,186,044,416 |                8 accepted shares | One recipient-bound grant |
+| Renewal |       70,368,744,177,664 |               32 accepted shares | One account extension     |
+
+The counts assume fixed difficulty and 2,199,056,810,496 expected hashes per accepted share. Eight shares total 17,592,454,483,968 and 32 total 70,369,817,935,872. Accept the last complete share, then stop. The small excess over the target cannot fund the next action. Reconcile verifier, adapter and Authority records by identity. Count neither rejects nor work from another session. Use the signed policy as the authority. Keep the 60-second renewable lease, two-minute pass and 15-minute verifier deadline separate. End an incomplete run at its deadline without manual or synthetic credit.
+
+## 4. Stop, restore and decide
+
+Cancel immediately on an unexpected destination, fee, worker, chain, loss of monitoring or supervision, abnormal readings, display or fan fault, reset or unclear restoration. Disable new starts, preserve receipt reconciliation and close the mining route. Verify pause and zero hashrate independently after cooldown. Keep access closed on uncertainty and investigate before any retry.
+
+- [ ] Verify original pool settings, stable cooling, display and relay. Compare the original pilot's account term, receipts, incidents and device bindings with the private baseline. Require no unexpected changes.
+- [ ] Drain remaining leases and callbacks. Confirm delivery state, remove temporary routes and trial credentials, verify service health and restore closed ingress. Withdraw temporary DNS, park compute and verify no public address or inbound grant.
+- [ ] Publish only redacted release pins, work totals, stop and restoration times, monitoring gaps, receipt counts and expiry deltas. Mark physical work, fresh physical enrollment and simultaneous two-device coverage separately. Keep private identifiers and secrets out of Git.
+- [ ] Keep M4 external admission pending. Distribution clearance, approved support and retention terms, separate-network access with the Mac offline and an authorized external pilot are separate decisions. Cellular, mainnet, real application email and invitations remain out of scope.

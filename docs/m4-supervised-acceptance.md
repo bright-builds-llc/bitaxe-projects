@@ -4,7 +4,7 @@
 
 **December 29 UTC · [Ultra 205 supervised transport and cold recovery passed](compatibility.md#m4-ultra-live-acceptance).** The [read-only inspection and closed admission test](evidence/2026-12-29-ultra-admission.json) verified the existing shared heartbeat build. Keep it installed. Do not reflash the older system-font trial. Both devices reported Wave. The Ultra used Normal speed and the Gamma used Fast.
 
-The Ultra run completes this check. The Gamma remained online as the idle control. No repeat is planned.
+The Ultra run completes this check. The Gamma remained online as the idle control. No repeat is planned. For the next phase follow the [single-miner physical acceptance plan](m4-physical-acceptance.md). It separates work on the paired Gamma from enrollment on a fresh device.
 
 Use one representative board by default. Before proposing the same test on another board, identify a material risk that existing evidence cannot address and explain how the outcome would change the release decision. A second device can serve as an idle control when the test specifically measures fleet isolation.
 
@@ -60,7 +60,7 @@ For the system-font trial, check the local display label at startup, the AxeOS i
 
 ### D. Keep signup and existing-owner work separate
 
-Schedule a separate private window. Check current budget coverage, automatic stop timer, fresh regtest tip, certificates, release inventory and closed inbound rules before allowing any route. Verify the controlled test endpoint independently. The current reject-all profile cannot earn a signup. The dedicated M3 renewal profile serves a different action. Neither substitutes for a reviewed M4 signup path. First repeat the non-paying software controls on the selected release.
+Use the [single-miner plan](m4-physical-acceptance.md#2-choose-the-enrollment-boundary) for the next private window. The two-device steps below apply only to full enrollment coverage. Check current budget coverage, automatic stop timer, fresh regtest tip, certificates, release inventory and closed inbound rules before allowing any route. Verify the controlled test endpoint independently. The current reject-all profile cannot earn a signup. The dedicated M3 renewal profile serves a different action. Neither substitutes for a reviewed M4 signup path. First repeat the non-paying software controls on the selected release.
 
 - **Existing boards.** Use the current pilot only for read-only monitoring and explicitly scoped controls. Do not pair either board to a disposable owner, revoke it, move the pilot clock or apply a test renewal to the real term.
 - **Fresh owner.** Use a disposable account, independent management state, local mail and a pair of authorized unpaired devices. Avoid routing existing devices to a receiver that would return an unpaired or revoked response. A simulated pair can rehearse the sequence, but cannot close physical enrollment.
