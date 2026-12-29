@@ -10,13 +10,21 @@ The [initial trial](evidence/2026-12-28-heartbeat-usb.json) exposed missing paus
 
 The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate, operation under load and live service admission remain untested for this build.
 
+## M4 Gamma live acceptance
+
+**December 28 UTC · [Telemetry, bounded work and cold recovery passed](evidence/2026-12-28-m4-gamma-live.json).** The Gamma 601 authenticated on its saved pairing with the private system-font build `4b9a32b1` in `ota_0`. This run predates the [shared heartbeat image](#shared-display-heartbeat). That newer image needs its own live test. Both miners had been away for over 24 hours. Their last readings had been cleared, so the operator checked fresh sequences and the original registered identities before starting work.
+
+The Gamma received a difficulty-4096 job, renewed its lease once and requested cancellation 35.708 seconds after Start. The device confirmed restoration at 83.074 seconds and the pause flag at 98.872 seconds. Its local sensor peaked at 45.125 °C. Both miners supplied 17 fleet readings, including three each during confirmed work. The maximum reporting gaps were 10.064 seconds for the Gamma and 10.045 seconds for the idle Ultra. The reject-all session earned no credit, pass or service time.
+
+The operator closed Stratum access before the cold boot. With USB removed, the owner cycled only the Gamma’s supply. The board reported a power-on reset and its first authenticated sample at 12 seconds of uptime. The 39.292-second gap between stored samples includes shutdown and startup. It stayed below the 45-second stale threshold. The Ultra remained online without reconnecting. Both devices finished paused with the same pairings, two receipts and unchanged account expiry. No new incident appeared. The operator closed ingress and parked regtest.
+
 ## M4 Gamma USB application trial
 
 **December 28 UTC · [Application update passed](evidence/2026-12-28-m4-gamma-usb.json).** The live regtest issuer and loopback HTTPS preview matched the new Gamma-only profile with public ingress closed. The host was restored and parked before the USB update. No work or renewal was requested. The default profile still selects the earlier firmware.
 
 The registered Gamma started on `ota_1`. After verifying the existing application and partition layout, the updater wrote the 3,020,432-byte application to `ota_0`, verified it in full and changed one inactive boot record. The device marked the trial valid and loaded its saved pairing. The exact digest and paused state matched at 127 and 199 seconds. The served AxeOS assets matched the private build. The owner confirmed readable text and normal cooling. No rollback, panic, watchdog or I²C failure was observed in the startup check.
 
-The Ultra was unchanged. A fresh relay handshake, work under load and cold-boot recovery remain separate checks. See the [M4 runbook](m4-supervised-acceptance.md) for the next window.
+The Ultra was unchanged. The later [live Gamma checks](#m4-gamma-live-acceptance) covered relay authentication, work under load and cold-boot recovery. See the [M4 runbook](m4-supervised-acceptance.md) for the next window.
 
 ## Gamma 601 read-only inspection
 

@@ -1,0 +1,153 @@
+{
+  "dateUtc": "2026-12-28",
+  "scope": "Supervised Gamma 601 on the private system-font application. Paused Ultra 205 as the control. Private AWS Ohio regtest and home Wi-Fi only. No mainnet, cellular, external mail, enrollment, credit or firmware writes in this test.",
+  "publishedProfile": "218475b4425a363e52c919044da42b600a29a62b",
+  "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+  "management": "6c1ddf1ac43b41ebd0671557c47a5c784b127378",
+  "firmware": {
+    "commit": "4b9a32b15f4e58a006a72cfae83ad1b316435e4e",
+    "sha256": "28fa3d300b1d62282451f998cb2ec08e786f8497a57dbc96897c266e0604d5f5",
+    "elf": "a9b4de033e6abebacf1b2c458552f837d65f195c4a630a3003835259d0c0fef0",
+    "version": "system-fonts-75de27362eb3",
+    "partition": "ota_0"
+  },
+  "peerFirmware": "a3dcac6cad23bbaf139714503a17694331fb3824",
+  "method": "Validated the running app over AxeOS and matched registered USB metadata. Verified the signed capabilities, live regtest issuer, actual HTTPS page, adapter isolation and test-only split. Used a guarded serial bridge with real Chrome and an authenticated fleet observer. The management database was read only. Pairing records, revocations, subscription expiry, receipts and pending states were compared throughout.",
+  "telemetry": {
+    "baseline": "Both reports were older than a day and their latest readings had been pruned while parked. The observer initially expected an existing sample. It was corrected to handle missing history without counting it as a reconnect.",
+    "firstObservedGammaSampleUtc": "2026-12-28T22:35:34.291Z",
+    "sequence": 2,
+    "bothFresh": true,
+    "pairingLoaded": true,
+    "signedRelayAuthenticated": true,
+    "pairingRequiredAgain": false,
+    "initialIdleInputMv": 5445.3125,
+    "peakInputMvDuringRun": 5453.125,
+    "controlVersion": "v2.16.0rc0-83-ga3dcac6c"
+  },
+  "gateSession": {
+    "startUtc": "2026-12-28T22:38:00.949Z",
+    "leaseMs": 60000,
+    "startAckMs": 11655,
+    "renewals": 1,
+    "renewalAckMs": 19757,
+    "extensionMs": 19667,
+    "cancelRequestMs": 35708,
+    "stoppingMs": 36147,
+    "restoredMs": 83074,
+    "coreIdleMs": 83467,
+    "pauseFlagMs": 98872,
+    "temperaturePeakC": 45.125,
+    "peakWatts": 13.139,
+    "minimumInternalFreeBytes": 15783,
+    "peakGhPerSecond": 914.7255,
+    "observedRejectedShares": 0,
+    "acceptedEvents": 0,
+    "verifiedHashes": 0,
+    "passes": 0,
+    "sessions": 1,
+    "result": "cancelled",
+    "fleet": {
+      "601": {
+        "readings": 17,
+        "maximumGapMs": 10064,
+        "readingsDuringWork": 3,
+        "peakMhPerSecond": 882640
+      },
+      "205": {
+        "readings": 17,
+        "maximumGapMs": 10045,
+        "readingsDuringWork": 3,
+        "peakMhPerSecond": 0
+      }
+    }
+  },
+  "terms": {
+    "network": "regtest",
+    "minerBasisPoints": 9790,
+    "serviceBasisPoints": 210,
+    "otherFees": 0,
+    "difficulty": 4096,
+    "workSource": "Isolated reject-all synthetic job, no upstream. The adapter and Authority each recorded zero accepted events. No work carried over."
+  },
+  "restoration": {
+    "confirmedByDevice": true,
+    "poolSettingsPreserved": true,
+    "hashrate": 0,
+    "mineOnBoot": false,
+    "pairedDevices": 2,
+    "receiptCount": 2,
+    "expiryChanged": false,
+    "pendingRenewals": 0,
+    "cooldownLog": {
+      "watchdogTrips": 0,
+      "busOrDisplayFailures": 0,
+      "panic": 0,
+      "overheatEvents": 0
+    }
+  },
+  "coldBoot": {
+    "operatorConfirmedPowerCycle": true,
+    "operatorConfirmedDisplayAndFan": true,
+    "usbRemovedUtc": "2026-12-28T22:43:17.342Z",
+    "lanUnavailableObservedUtc": "2026-12-28T22:43:28.552Z",
+    "firstLocalReturnUtc": "2026-12-28T22:43:48.422Z",
+    "firstLocalUptimeS": 5,
+    "resetReason": "Reset due to power-on event",
+    "lastPreBootReportUtc": "2026-12-28T22:43:15.916Z",
+    "lastPreBootUptimeS": 1271,
+    "firstPostBootReportUtc": "2026-12-28T22:43:55.208Z",
+    "firstPostBootUptimeS": 12,
+    "firstPostBootSequence": 1,
+    "sampleGapMs": 39292,
+    "postBootSamples": 8,
+    "postBootMaxGapMs": 10050,
+    "peerSamples": 29,
+    "peerMaxGapMs": 10051,
+    "peerReconnects": 0,
+    "gammaReconnects": 1,
+    "bootLog": {
+      "watchdog": 0,
+      "panic": 0,
+      "bus": 0,
+      "overheat": 0,
+      "pairedAtBoot": 1,
+      "auth": 1,
+      "display": 1,
+      "rollback": 0
+    },
+    "usbAbsentThroughVerification": true,
+    "sameAppSlotDigestAndSettings": true,
+    "paused": true,
+    "hashrate": 0,
+    "localFanRpm": 3680,
+    "localInputMv": 5445.3125,
+    "localPowerW": 4.996
+  },
+  "finalFleet": {
+    "states": [
+      "Online",
+      "Online"
+    ],
+    "alertsSinceRun": 0,
+    "receipts": 2,
+    "expiryUnchanged": true,
+    "paused": true
+  },
+  "limits": "One supervised Gamma run and one cold boot. The observed gap spans the last pre-boot and first post-boot stored samples. The uptime is reported by firmware, not a measured power-off duration. The Ultra stayed powered throughout. The idle voltage was self-reported. No full signup, renewal, off-network test or external mail.",
+  "publication": {
+    "218475b4425a363e52c919044da42b600a29a62b": [
+      "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52399602895",
+      "https://github.com/bright-builds-llc/bitaxe-infrastructure/actions/runs/52399602759"
+    ],
+    "5413e28d645bc3464a8b6d7d4aba6ae18e5516e0": [
+      "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52399646219",
+      "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52399646395"
+    ],
+    "ea10ba7b9da98f2b8caae725a5c5635a75161671": [
+      "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52399706529",
+      "https://github.com/bright-builds-llc/bitaxe-projects/actions/runs/52399706472"
+    ]
+  },
+  "cleanup": "Removed the Stratum grant before the cold boot and allowed only home HTTPS. After recovery, removed inbound grants and the private observer pin. Verified normal TLS and services on regtest height 137, withdrew DNS and confirmed compute stopped."
+}
