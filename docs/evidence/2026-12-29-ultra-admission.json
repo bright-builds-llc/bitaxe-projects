@@ -1,0 +1,124 @@
+{
+  "dateUtc": "2026-12-29",
+  "scope": "Read-only hardware check and closed private regtest preview. The owner chose to keep the aligned build. No serial open, reflash, reset, settings change, new pairing, physical work, cellular or mainnet activity.",
+  "priorAlignment": "2026-12-29-heartbeat-alignment.json",
+  "firmwareAtSync": "d4b3e5d1cd7dca2434b7139f2c340f304db4b658",
+  "sharedInstalledApp": {
+    "commit": "3ad35c65a7ae9c082ebd10031cf678463a8d645a",
+    "sha256": "d2d5b9c9536b4fa27022cdf2ac6e384d02b91c191fa9d30a6df253414a211226",
+    "elf": "edf7491084a05d8da8f8f148ef6b2fc5fa7bf69603ce4897a5aa6ea27d274a59",
+    "version": "system-fonts-d8bdac67b731",
+    "partition": "ota_0"
+  },
+  "verifiedSource": {
+    "publicBase": "7153d268c0a4e8ad14f19bb936c20eb558127bb6",
+    "sourceTarSha256": "ef76bc8341f0126d951b81dfd141b4b9a702cb33668befa848c4ffa2e9b6bbda",
+    "inventorySha256": "1381af5cd7922ecb65182dc43772215f32193b1059a622dcdaf530e311609a01",
+    "result": "Exact offline export, clean build, notices, lock and binary inputs verified. No distribution clearance."
+  },
+  "inspection": "Matched private registry, idle USB metadata, AxeOS identity, slot and running digest on each board. Compared selected settings and repeated checksum. The firmware API reports stored choices, not physical motion.",
+  "boards": [
+    {
+      "board": "205",
+      "startUtc": "2026-12-29T01:17:30+00:00",
+      "endUtc": "2026-12-29T01:18:01+00:00",
+      "samples": 7,
+      "fanRpm": [
+        3185,
+        3193
+      ],
+      "inputMv": [
+        5462.5,
+        5471.25
+      ],
+      "powerW": [
+        0.67,
+        0.96
+      ],
+      "coreMv": [
+        0.0,
+        0.0
+      ],
+      "paused": true,
+      "hashrate": 0,
+      "bootMining": false,
+      "settingsStable": true,
+      "updateLocked": true,
+      "savedPairingLoaded": true,
+      "markedValid": true,
+      "displayInitialized": true,
+      "matchingFaultEntries": 0,
+      "reportedHeartbeat": "Wave",
+      "reportedRefresh": "Automatic",
+      "reportedSpeed": "Normal"
+    },
+    {
+      "board": "601",
+      "startUtc": "2026-12-29T01:17:26+00:00",
+      "endUtc": "2026-12-29T01:17:57+00:00",
+      "samples": 7,
+      "fanRpm": [
+        3670,
+        3691
+      ],
+      "inputMv": [
+        5445.3125,
+        5453.125
+      ],
+      "powerW": [
+        4.9955845,
+        4.996026
+      ],
+      "coreMv": [
+        17.0,
+        19.0
+      ],
+      "paused": true,
+      "hashrate": 0,
+      "bootMining": false,
+      "settingsStable": true,
+      "updateLocked": true,
+      "savedPairingLoaded": true,
+      "markedValid": true,
+      "displayInitialized": true,
+      "matchingFaultEntries": 0,
+      "reportedHeartbeat": "Wave",
+      "reportedRefresh": "Automatic",
+      "reportedSpeed": "Fast"
+    }
+  ],
+  "ownerConfirmedUltra": {
+    "pauseBarsVisible": true,
+    "waveMovingNormally": true,
+    "fanNormal": true
+  },
+  "profile": {
+    "name": "m4-ultra",
+    "base": "218475b4425a363e52c919044da42b600a29a62b",
+    "inputSha256": {
+      "scripts/preflight/profiles.mjs": "0bc616619f26f5eee3394990411a1a67fe79583da77953e2ac43d30363976912",
+      "scripts/preflight/page.mjs": "34a7c1ea5034d2d0ef8ee3459e4fcda31b36c93510711e075ce1c59861c39414",
+      "scripts/preflight/transport": "847051a97bf104c7854fc72dbc017ba726ff25c730f408fae1f7242db8bc8335",
+      "scripts/preflight/transport-host": "82f876ce8ef8fb965cd4875e94f5ada52c4ebbca66cd7ccd8473b0126d758317"
+    },
+    "gate": "b1ba3562b62fc9c1da7b4ffc7b388982a5bacaf0",
+    "mode": "Ultra 205 only. Isolated reject-all transport. No standard CPU worker or renewal page.",
+    "issuer": "Matched the live isolated signer and both signed capabilities before filtering. Verified the complete served config and Gate bundle over host loopback HTTPS.",
+    "localTests": {
+      "node": 57,
+      "operatorAndRelease": 18,
+      "layout": 12
+    },
+    "publishedCommit": "c74e944f85de95ff5fd037e898b7bb196203c13e"
+  },
+  "aws": {
+    "chain": "regtest",
+    "heightBeforeAndAfter": 137,
+    "inboundAccessOpened": false,
+    "publishedDNS": false,
+    "restoredServices": true,
+    "tlsChecksAfter": 3,
+    "instanceStopped": true
+  },
+  "limits": "No running session, telemetry authentication, physical flash read or cold boot in this check. Idle input readings were elevated and not independently measured. The earlier Gamma live result belongs to a different image. The newest C default changes unset styles only."
+}

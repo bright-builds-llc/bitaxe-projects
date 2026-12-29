@@ -2,13 +2,21 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Ultra heartbeat admission
+
+**December 29 UTC · [Read-only checks and closed Ultra preview passed](evidence/2026-12-29-ultra-admission.json).** Both registered boards matched the same private heartbeat application `3ad35c65` in `ota_0`. No flash, reset or settings change was necessary. The Ultra stayed paused over seven readings. Its fan ran at 3,185–3,193 RPM. It reported 5.463–5.471 V at idle, without an independent meter reading. The owner separately confirmed visible pause bars, normal Wave motion and a spinning fan.
+
+Both devices reported Wave with Automatic refresh. The Ultra reported Normal speed and the Gamma Fast. These are current API observations. The style recorded at the original alignment was different on the Gamma. The [Wave-default change](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/d4b3e5d1cd7dca2434b7139f2c340f304db4b658) affects unset preferences.
+
+The private `m4-ultra` page matched the live signer and application and offered only the Ultra. The host served the reject-all preview over loopback HTTPS, with no public ingress or DNS. The service returned to normal and the host was parked. A live relay check, work under load and USB-free recovery are still pending on this build.
+
 ## Shared display heartbeat
 
-**December 29 UTC · [Gamma 601 and Ultra 205 now run the same application](evidence/2026-12-29-heartbeat-alignment.json).** The [firmware source](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/7153d268c0a4e8ad14f19bb936c20eb558127bb6) matches the tree used for the private system-font export. The installed application has its own offline source revision and isolated regtest inputs. Both boards stayed paused, retained their pairings at startup and served the expected AxeOS assets. The Gamma kept Barred spiral galaxy and the Ultra kept Wave, both on Automatic and Normal.
+**December 29 UTC · [Gamma 601 and Ultra 205 now run the same application](evidence/2026-12-29-heartbeat-alignment.json).** The [firmware source](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/7153d268c0a4e8ad14f19bb936c20eb558127bb6) matches the tree used for the private system-font export. The installed application has its own offline source revision and isolated regtest inputs. Both boards stayed paused, retained their pairings at startup and served the expected AxeOS assets. At alignment time the Gamma kept Barred spiral galaxy and the Ultra kept Wave, both on Automatic and Normal.
 
 The [initial trial](evidence/2026-12-28-heartbeat-usb.json) exposed missing pause bars on both OLEDs. A rendered-pixel test reproduced the contrast problem. The owner confirmed the fix after reboot. Both boards accepted [seven animations and Off](evidence/2026-12-29-heartbeat-galaxy.json). The owner confirmed the [thinner galaxy arms on Gamma](evidence/2026-12-29-gamma-galaxy-arms.json) before the Ultra update.
 
-The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate, operation under load and live service admission remain untested for this build.
+The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate and operation under load remain untested. The [subsequent closed preview](#ultra-heartbeat-admission) covered Ultra admission only.
 
 ## M4 Gamma live acceptance
 
