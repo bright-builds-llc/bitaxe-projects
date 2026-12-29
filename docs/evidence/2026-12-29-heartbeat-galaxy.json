@@ -1,0 +1,329 @@
+{
+  "checkedUtc": "2026-12-29T00:14:32+00:00",
+  "scope": "Thicker heartbeat and three new styles tested over USB and local AxeOS while paused. Local firmware snapshot with system fonts and isolated regtest inputs.",
+  "firmwareBase": "86c5817109bc76896720d67c78db0ee891bf835b",
+  "localSnapshot": "bc67d8bf811b55027f2cdd85cf0947f1a1248fee",
+  "sourceArchiveSha256": "0845762ee1c26a93f8f2c67128345937b951c26660812d5190fd48628ffcda83",
+  "inventorySha256": "6b69b810559c71540aa5656ee9196e1a21f4836c853d15f9ba77944aa6b9453d",
+  "app": {
+    "commit": "8372227a96e635e7fc2e302e09b0a068411b57f3",
+    "sha256": "cf3c831705c3f252de9011ebbc2cf88267b420fe4393966acbad8ce7b602165e",
+    "elf": "15d4aa77badbd6bee129ce28e56131a0d003e54db3f4f1cf7520366d10842558",
+    "version": "system-fonts-bc67d8bf811b",
+    "partition": "ota_1"
+  },
+  "appBytes": 3030848,
+  "installer": "218475b4425a363e52c919044da42b600a29a62b",
+  "layoutHelpers": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "verification": "Matched private registry, native USB, local API and ROM. Verified physical partition table, prior running application and inactive slot by readback before changing one boot record. Verified the record, exact running digest, selected settings and log after startup. Scanned for watchdog, rollback, I2C transfer, panic and overheat messages.",
+  "readbackColumns": [
+    "[style, target FPS, speed]",
+    "uptime seconds",
+    "fan RPM",
+    "input mV"
+  ],
+  "style": [
+    "Off",
+    "Spinner",
+    "Breathing dot",
+    "Traveling dot",
+    "Pixel heartbeat",
+    "Wave",
+    "Spiral",
+    "Barred spiral galaxy"
+  ],
+  "speed": [
+    "Slow",
+    "Normal",
+    "Fast"
+  ],
+  "automaticRate": "0 targets 30 FPS on these panels",
+  "boards": {
+    "601": {
+      "recovery": {
+        "commit": "0e839966602658d61f18d768b5f707d71cf74279",
+        "sha256": "4809299abc2199038328cd734115dc8f92d6554949652dcd1f8f1b4108f1183e",
+        "elf": "6eb7c8b559d13bcbdce0f2d95a39c7544b716abe77ab2746b33df64b34e6fbdd",
+        "version": "system-fonts-7b8ff2836af0",
+        "partition": "ota_0"
+      },
+      "installed": "ota_1",
+      "display": "SSD1306 (128x32)",
+      "rotationDegrees": 0,
+      "bootButtonRequired": true,
+      "bootMiningDisabled": true,
+      "paused": true,
+      "hashrate": 0,
+      "verifiedBeyond125Seconds": true,
+      "markValid": true,
+      "savedPairingLoaded": true,
+      "displayInit": true,
+      "selectedSettingsPreserved": true,
+      "servedWebAssetsMatched": true,
+      "settingsReadbacks": [
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          147,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            2,
+            5,
+            1
+          ],
+          151,
+          3680,
+          5453.125
+        ],
+        [
+          [
+            3,
+            10,
+            2
+          ],
+          155,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            4,
+            15,
+            1
+          ],
+          158,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            5,
+            20,
+            0
+          ],
+          168,
+          3701,
+          5453.125
+        ],
+        [
+          [
+            6,
+            30,
+            1
+          ],
+          178,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            7,
+            30,
+            2
+          ],
+          188,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            0,
+            30,
+            2
+          ],
+          191,
+          3691,
+          5453.125
+        ],
+        [
+          [
+            7,
+            0,
+            1
+          ],
+          201,
+          3680,
+          5445.3125
+        ]
+      ],
+      "lastUptimeSeconds": 511,
+      "loggedFaultMatches": 0,
+      "finalSettings": [
+        7,
+        0,
+        1
+      ],
+      "finalStyle": "Barred spiral galaxy",
+      "followupUptimeSeconds": [
+        555,
+        570,
+        585
+      ],
+      "followupFanRpm": [
+        3680,
+        3691,
+        3680
+      ],
+      "followupInternalHeapBytes": [
+        25111,
+        25111,
+        25111
+      ]
+    },
+    "205": {
+      "recovery": {
+        "commit": "0e839966602658d61f18d768b5f707d71cf74279",
+        "sha256": "4809299abc2199038328cd734115dc8f92d6554949652dcd1f8f1b4108f1183e",
+        "elf": "6eb7c8b559d13bcbdce0f2d95a39c7544b716abe77ab2746b33df64b34e6fbdd",
+        "version": "system-fonts-7b8ff2836af0",
+        "partition": "ota_0"
+      },
+      "installed": "ota_1",
+      "display": "SSD1306 (128x32)",
+      "rotationDegrees": 0,
+      "bootButtonRequired": true,
+      "bootMiningDisabled": true,
+      "paused": true,
+      "hashrate": 0,
+      "verifiedBeyond125Seconds": true,
+      "markValid": true,
+      "savedPairingLoaded": true,
+      "displayInit": true,
+      "selectedSettingsPreserved": true,
+      "servedWebAssetsMatched": true,
+      "settingsReadbacks": [
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          153,
+          3193,
+          5467.5
+        ],
+        [
+          [
+            2,
+            5,
+            1
+          ],
+          157,
+          3193,
+          5467.5
+        ],
+        [
+          [
+            3,
+            10,
+            2
+          ],
+          161,
+          3185,
+          5470.0
+        ],
+        [
+          [
+            4,
+            15,
+            1
+          ],
+          164,
+          3193,
+          5467.5
+        ],
+        [
+          [
+            5,
+            20,
+            0
+          ],
+          174,
+          3193,
+          5466.25
+        ],
+        [
+          [
+            6,
+            30,
+            1
+          ],
+          184,
+          3193,
+          5468.75
+        ],
+        [
+          [
+            7,
+            30,
+            2
+          ],
+          194,
+          3193,
+          5471.25
+        ],
+        [
+          [
+            0,
+            30,
+            2
+          ],
+          197,
+          3193,
+          5468.75
+        ],
+        [
+          [
+            5,
+            0,
+            1
+          ],
+          207,
+          3185,
+          5468.75
+        ]
+      ],
+      "lastUptimeSeconds": 236,
+      "loggedFaultMatches": 0,
+      "finalSettings": [
+        5,
+        0,
+        1
+      ],
+      "finalStyle": "Wave",
+      "followupUptimeSeconds": [
+        279,
+        294,
+        309
+      ],
+      "followupFanRpm": [
+        3185,
+        3185,
+        3185
+      ],
+      "followupInternalHeapBytes": [
+        24995,
+        24995,
+        24995
+      ]
+    }
+  },
+  "limits": "No measured frame rate, I2C utilization, load, reboot persistence, live relay or Gate admission test. The private firmware identity differs from prior controller pins.",
+  "softwareTests": {
+    "qemu": 337,
+    "hostPerMode": 711,
+    "axeOs": 160,
+    "oled": 4,
+    "motionCases": 126,
+    "usbUpdater": 13,
+    "layout": 12
+  },
+  "rendering": "The 8x8 overlay uses thicker strokes and matches OLED text polarity. The two arms of the barred galaxy are related by a half-turn. QEMU compared the rendered monochrome corner with the intended pixels and checked the pause bars separately.",
+  "visualCheck": "The owner confirmed the Gamma galaxy and Ultra wave looked good and both screens showed the pause bars. The owner requested thinner galaxy arms for a subsequent revision."
+}

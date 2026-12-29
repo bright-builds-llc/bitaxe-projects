@@ -1,0 +1,69 @@
+{
+  "checkedUtc": "2026-12-29T00:29:58+00:00",
+  "scope": "Ultra 205 joined Gamma 601 on the same private system-font heartbeat build. The Gamma was read only during this update.",
+  "firmwareCommit": "7153d268c0a4e8ad14f19bb936c20eb558127bb6",
+  "firmwareTree": "23c683ca953ad1eaf63b451c16e6fdf63487e19d",
+  "localSnapshot": "d8bdac67b731ff674991d2fa093a0dffdff0d1ca",
+  "provenance": "The published firmware tree matches the snapshot used for the private export. The installed build has a separate offline source commit, system fonts and isolated regtest inputs.",
+  "app": {
+    "commit": "3ad35c65a7ae9c082ebd10031cf678463a8d645a",
+    "sha256": "d2d5b9c9536b4fa27022cdf2ac6e384d02b91c191fa9d30a6df253414a211226",
+    "elf": "edf7491084a05d8da8f8f148ef6b2fc5fa7bf69603ce4897a5aa6ea27d274a59",
+    "version": "system-fonts-d8bdac67b731",
+    "partition": "ota_0"
+  },
+  "appBytes": 3030880,
+  "sourceArchiveSha256": "ef76bc8341f0126d951b81dfd141b4b9a702cb33668befa848c4ffa2e9b6bbda",
+  "inventorySha256": "1381af5cd7922ecb65182dc43772215f32193b1059a622dcdaf530e311609a01",
+  "installer": "218475b4425a363e52c919044da42b600a29a62b",
+  "layoutHelpers": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "recovery": {
+    "slot": "ota_1",
+    "sha256": "cf3c831705c3f252de9011ebbc2cf88267b420fe4393966acbad8ce7b602165e"
+  },
+  "verification": "Matched the registered Ultra to USB, AxeOS and ROM. Verified the partition table and prior application. Read back the complete inactive application before selecting it, then verified the boot record, running digest and selected settings beyond 125 seconds. Both boards served matching AxeOS assets.",
+  "boards": [
+    {
+      "model": "601",
+      "action": "read only",
+      "display": "SSD1306 (128x32)",
+      "style": "Barred spiral galaxy",
+      "refresh": "Automatic",
+      "speed": "Normal",
+      "uptimeSeconds": 492,
+      "fanRpm": 3670,
+      "inputMillivolts": 5453.125,
+      "paused": true,
+      "bootMiningDisabled": true,
+      "updateLockEnabled": true,
+      "firmwareDigestMatched": true,
+      "servedAxeOsMatched": true,
+      "markedValid": true,
+      "pairingLoaded": true,
+      "displayInitialized": true,
+      "loggedFaultMatches": 0
+    },
+    {
+      "model": "205",
+      "action": "inactive slot USB update",
+      "display": "SSD1306 (128x32)",
+      "style": "Wave",
+      "refresh": "Automatic",
+      "speed": "Normal",
+      "uptimeSeconds": 143,
+      "fanRpm": 3193,
+      "inputMillivolts": 5465.0,
+      "paused": true,
+      "bootMiningDisabled": true,
+      "updateLockEnabled": true,
+      "firmwareDigestMatched": true,
+      "servedAxeOsMatched": true,
+      "markedValid": true,
+      "pairingLoaded": true,
+      "displayInitialized": true,
+      "loggedFaultMatches": 0
+    }
+  ],
+  "ownerObservation": "The owner confirmed the thinner galaxy arms looked good on Gamma.",
+  "limits": "No mining, live relay authentication, external service admission or measured frame rate. Stored controller profiles have separate firmware pins."
+}

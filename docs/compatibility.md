@@ -2,6 +2,14 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Shared display heartbeat
+
+**December 29 UTC · [Gamma 601 and Ultra 205 now run the same application](evidence/2026-12-29-heartbeat-alignment.json).** The [firmware source](https://github.com/bright-builds-llc/bitaxe-esp-miner-c/commit/7153d268c0a4e8ad14f19bb936c20eb558127bb6) matches the tree used for the private system-font export. The installed application has its own offline source revision and isolated regtest inputs. Both boards stayed paused, retained their pairings at startup and served the expected AxeOS assets. The Gamma kept Barred spiral galaxy and the Ultra kept Wave, both on Automatic and Normal.
+
+The [initial trial](evidence/2026-12-28-heartbeat-usb.json) exposed missing pause bars on both OLEDs. A rendered-pixel test reproduced the contrast problem. The owner confirmed the fix after reboot. Both boards accepted [seven animations and Off](evidence/2026-12-29-heartbeat-galaxy.json). The owner confirmed the [thinner galaxy arms on Gamma](evidence/2026-12-29-gamma-galaxy-arms.json) before the Ultra update.
+
+The [USB updater](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/218475b4425a363e52c919044da42b600a29a62b/scripts/usb-update) verified the inactive application before selecting it. Both miners now use `ota_0`, with the previous build in `ota_1`. No rollback was exercised. Automatic targets 30 FPS on these panels. Actual frame rate, operation under load and live service admission remain untested for this build.
+
 ## M4 Gamma USB application trial
 
 **December 28 UTC · [Application update passed](evidence/2026-12-28-m4-gamma-usb.json).** The live regtest issuer and loopback HTTPS preview matched the new Gamma-only profile with public ingress closed. The host was restored and parked before the USB update. No work or renewal was requested. The default profile still selects the earlier firmware.

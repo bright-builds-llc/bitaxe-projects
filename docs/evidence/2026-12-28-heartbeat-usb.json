@@ -1,0 +1,307 @@
+{
+  "checkedUtc": "2026-12-28T23:56:54+00:00",
+  "scope": "Supervised application-only USB heartbeat and pause contrast checks on two paused development boards. Private system-font build, isolated regtest inputs, ESP-IDF 6.1.",
+  "firmwareBase": "86c5817109bc76896720d67c78db0ee891bf835b",
+  "localSnapshot": "7b8ff2836af0135241a5199e66958ede62d3a953",
+  "sourceArchiveSha256": "a4ed4046c6d35f3af2af46d3aec1cb71efcddc5fbdd6365937331ebc82b4dfa2",
+  "inventorySha256": "27476156c1160aa57cc5347a9e1263d60d2faa96f3c761a88d66fe1f770be4d9",
+  "app": {
+    "commit": "0e839966602658d61f18d768b5f707d71cf74279",
+    "sha256": "4809299abc2199038328cd734115dc8f92d6554949652dcd1f8f1b4108f1183e",
+    "elf": "6eb7c8b559d13bcbdce0f2d95a39c7544b716abe77ab2746b33df64b34e6fbdd",
+    "version": "system-fonts-7b8ff2836af0",
+    "partition": "ota_0"
+  },
+  "appBytes": 3029856,
+  "installer": "218475b4425a363e52c919044da42b600a29a62b",
+  "layoutHelpers": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "verification": "Matched private registry, native USB, local API and ROM. Verified physical partition table, prior running application and inactive slot by readback before changing one boot record. Verified the record, exact running digest, selected settings and log after startup. Scanned for watchdog, rollback, I2C transfer, panic and overheat messages.",
+  "readbackColumns": [
+    "[style, target FPS, speed]",
+    "uptime seconds",
+    "fan RPM",
+    "input mV"
+  ],
+  "style": [
+    "Off",
+    "Spinner",
+    "Breathing dot",
+    "Traveling dot",
+    "Pixel heartbeat"
+  ],
+  "speed": [
+    "Slow",
+    "Normal",
+    "Fast"
+  ],
+  "automaticRate": "0 targets 30 FPS on these panels",
+  "boards": {
+    "601": {
+      "recovery": {
+        "commit": "ccfcca0217d3206d7660e7763204fdaf8f5fdadd",
+        "sha256": "7d41767422925898e8b2fb434d876adbd2911f21e23cc75eb7881bc76418dcf0",
+        "elf": "41eacc717452b840c4a5588c371917c671f20bc98b40e8e5f859279e1586e64b",
+        "version": "system-fonts-3654467432e7",
+        "partition": "ota_1"
+      },
+      "installed": "ota_0",
+      "display": "SSD1306 (128x32)",
+      "rotationDegrees": 0,
+      "bootButtonRequired": true,
+      "bootMiningDisabled": true,
+      "paused": true,
+      "hashrate": 0,
+      "verifiedBeyond125Seconds": true,
+      "markValid": true,
+      "savedPairingLoaded": true,
+      "displayInit": true,
+      "selectedSettingsPreserved": true,
+      "servedWebAssetsMatched": true,
+      "settingsReadbacks": [
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          147,
+          3680,
+          5453.125
+        ],
+        [
+          [
+            2,
+            5,
+            1
+          ],
+          151,
+          3680,
+          5445.3125
+        ],
+        [
+          [
+            3,
+            10,
+            2
+          ],
+          155,
+          3680,
+          5453.125
+        ],
+        [
+          [
+            4,
+            15,
+            1
+          ],
+          158,
+          3680,
+          5453.125
+        ],
+        [
+          [
+            1,
+            20,
+            0
+          ],
+          162,
+          3680,
+          5453.125
+        ],
+        [
+          [
+            1,
+            30,
+            2
+          ],
+          166,
+          3691,
+          5453.125
+        ],
+        [
+          [
+            0,
+            30,
+            2
+          ],
+          170,
+          3691,
+          5453.125
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          173,
+          3691,
+          5445.3125
+        ]
+      ],
+      "lastUptimeSeconds": 447,
+      "loggedFaultMatches": 0,
+      "preservedAcrossUpdate": [
+        1,
+        15,
+        2
+      ],
+      "finalSettings": [
+        1,
+        0,
+        1
+      ],
+      "originalArchived": {
+        "commit": "4b9a32b15f4e58a006a72cfae83ad1b316435e4e",
+        "sha256": "28fa3d300b1d62282451f998cb2ec08e786f8497a57dbc96897c266e0604d5f5",
+        "elf": "a9b4de033e6abebacf1b2c458552f837d65f195c4a630a3003835259d0c0fef0",
+        "version": "system-fonts-75de27362eb3",
+        "partition": "ota_0"
+      }
+    },
+    "205": {
+      "recovery": {
+        "commit": "ccfcca0217d3206d7660e7763204fdaf8f5fdadd",
+        "sha256": "7d41767422925898e8b2fb434d876adbd2911f21e23cc75eb7881bc76418dcf0",
+        "elf": "41eacc717452b840c4a5588c371917c671f20bc98b40e8e5f859279e1586e64b",
+        "version": "system-fonts-3654467432e7",
+        "partition": "ota_1"
+      },
+      "installed": "ota_0",
+      "display": "SSD1306 (128x32)",
+      "rotationDegrees": 0,
+      "bootButtonRequired": true,
+      "bootMiningDisabled": true,
+      "paused": true,
+      "hashrate": 0,
+      "verifiedBeyond125Seconds": true,
+      "markValid": true,
+      "savedPairingLoaded": true,
+      "displayInit": true,
+      "selectedSettingsPreserved": true,
+      "servedWebAssetsMatched": true,
+      "settingsReadbacks": [
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          153,
+          3193,
+          5470.0
+        ],
+        [
+          [
+            2,
+            5,
+            1
+          ],
+          157,
+          3193,
+          5468.75
+        ],
+        [
+          [
+            3,
+            10,
+            2
+          ],
+          161,
+          3193,
+          5461.25
+        ],
+        [
+          [
+            4,
+            15,
+            1
+          ],
+          164,
+          3185,
+          5471.25
+        ],
+        [
+          [
+            1,
+            20,
+            0
+          ],
+          168,
+          3193,
+          5471.25
+        ],
+        [
+          [
+            1,
+            30,
+            2
+          ],
+          172,
+          3193,
+          5466.25
+        ],
+        [
+          [
+            0,
+            30,
+            2
+          ],
+          175,
+          3193,
+          5471.25
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          179,
+          3193,
+          5466.25
+        ]
+      ],
+      "lastUptimeSeconds": 202,
+      "loggedFaultMatches": 0,
+      "preservedAcrossUpdate": [
+        1,
+        15,
+        2
+      ],
+      "finalSettings": [
+        1,
+        0,
+        1
+      ],
+      "originalArchived": {
+        "commit": "a3dcac6cad23bbaf139714503a17694331fb3824",
+        "sha256": "7a791f70956fa2f1bf8f12b1bb20fc5d827ce84c9630293570ece9a1432d848e",
+        "elf": "a131d815d1e9474116bf67fe7b4e66fde4e08ba374ff49b29492023cbd9009d3",
+        "version": "v2.16.0rc0-83-ga3dcac6c",
+        "partition": "ota_0"
+      }
+    }
+  },
+  "limits": "No frame rate measurement, I2C utilization measurement, load, live relay or Gate admission test. This local snapshot differs from prior controller pins.",
+  "firstTrial": {
+    "application": {
+      "commit": "ccfcca0217d3206d7660e7763204fdaf8f5fdadd",
+      "sha256": "7d41767422925898e8b2fb434d876adbd2911f21e23cc75eb7881bc76418dcf0",
+      "elf": "41eacc717452b840c4a5588c371917c671f20bc98b40e8e5f859279e1586e64b",
+      "version": "system-fonts-3654467432e7",
+      "partition": "ota_1"
+    },
+    "checkedUtc": "2026-12-28T23:46:24+00:00",
+    "observation": "On both boards the spinner moved, but pause bars were missing until Identify mode was toggled. The rendered test found 0 of the expected 48 dark pixels. The fix uses the normal screen foreground at startup and after identification. All 48 pixels passed in the emulator."
+  },
+  "operatorObservation": "The owner confirmed the two pause bars beside the spinner on both displays after reboot with the corrected application. No Identify command was used on this build.",
+  "softwareTests": {
+    "qemu": 337,
+    "hostPerMode": 711,
+    "axeOs": 157,
+    "oled": 4,
+    "usbUpdater": 13,
+    "layout": 12
+  }
+}
