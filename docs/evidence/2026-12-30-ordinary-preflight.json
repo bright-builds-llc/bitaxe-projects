@@ -1,0 +1,96 @@
+{
+  "preflight": {
+    "region": "us-east-2",
+    "chain": "mainnet",
+    "state": "stopped",
+    "instanceType": "m7i.large",
+    "inboundRules": 0,
+    "metadataTokensRequired": true,
+    "encryptedRootGiB": 200,
+    "deleteOnTermination": true,
+    "publicNameOrWildcard": false,
+    "guestShutdown": "stop",
+    "budgetAlertsVerified": true,
+    "checkedAt": "2026-12-30T09:55:19.950Z"
+  },
+  "preflightSource": {
+    "base": "04d6c37d78c1af90722037d0435555311e36e727",
+    "sha256": {
+      "scripts/pool-stats/parked.mjs": "3400b8dc4a2d73ca38110685198e44200cc3b7129ced3c0aae52bc9225d242bd",
+      "scripts/pool-stats/parked.test.mjs": "af39ef4fd167454c9cf3dcc18794175c5fa59068c41db049b966fe799f2a2fca",
+      "scripts/pool-stats/sync-cli.test.mjs": "6f8b3316eb323b86b3e2e6c7bee8127600bda55502df4d4553094fc212ecb258",
+      "scripts/pool-stats/sync.mjs": "79db4024dac24829e5df435e2b50d641f1cf52f388b3ae23c771f7d9e1a3670a",
+      "scripts/pool-stats/sync.test.mjs": "6ecd2c7f93d1f0d3fc7845bf562226634f73ec13c3f2126adc05a50cb0bd2204",
+      "scripts/pool-stats/sync/README.md": "dc5f56e1d25aef9d221bd3938beb19d0851cd5a404daf7618c500ecaf8820077",
+      "scripts/pool-stats/sync/bitcoin.conf": "9b4e626d328dd44aa482374843d01ed2c51fb1f8c81d630068ab76a1d6740951",
+      "scripts/pool-stats/sync/guest": "1bcb73cce8caf6f004acb91b6726470014f56af138dd762760d6e0e67f21fbda",
+      "scripts/pool-stats/sync/inventory.mjs": "9e6760b9f2aa472ff8fba8cdea8f2af7b151851ea74608e29bd6242cf84123ab",
+      "scripts/pool-stats/sync/mock-aws.mjs": "1a88fdb93a59c59a015043db9d4d7f093759de93f43eb986057338f68591b2f6",
+      "scripts/pool-stats/sync/offline": "e9579227a15cdcd980ea49b3e76320265a1ca64a37cc2284156268a79ad79142"
+    }
+  },
+  "scope": "Read-only AWS inventory. No host boot, DNS change, sync, pool activation or new cloud deployment. Activity was checked in a local build against the hosted regtest capture.",
+  "activity": {
+    "capture": "2026-12-30-hosted-ordinary.json",
+    "network": "regtest",
+    "boardModels": [],
+    "browser": "Chrome",
+    "widths": [
+      1366,
+      390,
+      320
+    ],
+    "verifiedDownloads": 9,
+    "unit": "assigned difficulty",
+    "rows": {
+      "samples": 240,
+      "minutes": 60,
+      "minutesWithWork": 2
+    },
+    "accepted": "2",
+    "work": "3",
+    "expectedHashes": "12884901888",
+    "source": {
+      "base": "3bebc3f5f3e33ab3c1e7cea76dd1eed307626865",
+      "sha256": {
+        "src/ordinary-activity.tsx": "8f44ad72dadfc7d05d03a4f5ff2c4493afe7f5980343324e76d8d15e359d93ea",
+        "src/ordinary-rows.ts": "c038b672b6158bc22fb9216209364adb9aea983067b6d8fda8f1a94a507f8acf",
+        "src/ordinary-rows.test.ts": "1e8dff5c66f7a9311b331b829025198ffd51f1f00dbc7625ab447d8e1875d004",
+        "src/regtest.css": "5e8ea4a852e7d04536aee56e9a43a94e17004e769035c7878f912784122d7938"
+      }
+    }
+  },
+  "nodeOnlyWorkflow": {
+    "realCloudOperations": "Read-only inventory and budget queries only",
+    "fixtureTests": 40,
+    "operatorSimulation": [
+      "plan",
+      "start",
+      "status",
+      "stop",
+      "refuse terminating shutdown"
+    ],
+    "localCore": {
+      "version": "31.1",
+      "platform": "Linux x86_64 in networkless Ubuntu Noble",
+      "archiveSha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "chain": "main",
+      "height": 0,
+      "walletRpcAvailable": false,
+      "networkActive": false,
+      "peers": 0,
+      "pruned": true
+    },
+    "unverified": [
+      "Live EC2 boot and shutdown",
+      "Systems Manager execution on the target",
+      "systemd deadline",
+      "initial block download and ongoing synchronization",
+      "private mainnet Hydrapool operation and full-day comparison"
+    ]
+  },
+  "publishedRevisions": {
+    "infrastructure": "fdecddb7afab7a7ee808a76791f6b03419cce9b9",
+    "web": "2c9f7ecb1139e5833592cd40ddf858aff6a9204b"
+  }
+}

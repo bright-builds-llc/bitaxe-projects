@@ -1,6 +1,6 @@
 # Connecting Degen Pool to Hydrapool
 
-Local proof completed · 29 December 2026 · [Roadmap](../ROADMAP.md#p1-prove-independent-solo-mining) · [Dashboard](https://degenpool.us/)
+Private hosted regtest verified · 30 December 2026 · [Roadmap](../ROADMAP.md#p1-prove-independent-solo-mining) · [Dashboard](https://degenpool.us/)
 
 **First milestone.** Run a private copy of Overview and Ambient against one isolated Hydrapool process. Submit known work, see it on the chart, then stop the statistics publisher and prove that ordinary mining continues. Keep the public site labeled synthetic until a verified mainnet source exists.
 
@@ -10,7 +10,21 @@ The [dashboard](https://github.com/bright-builds-llc/degen-pool-web/blob/ddca9d3
 
 Both AWS staging hosts were stopped at review time. The [staging profile](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f/scripts/staging/pool#L19-L73) disables mainnet and relaxes difficulty checks on regtest. Its [ordinary listener](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f/scripts/staging/ingress#L13) and [Gate adapter](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f/scripts/staging/regtest-gate#L107) can feed the same process. Its totals cannot establish ordinary pool hashrate.
 
-## Proposed flow
+## Private hosted result
+
+The [Ohio rehearsal](compatibility.md#hosted-ordinary-pool-and-authenticated-cloudfront) used the dedicated ordinary export instead of raw metrics. A private host published one complete generation under `/stats/pool.json` to avoid mixing updates. The test dashboard polled every 15 seconds and selected history from the same generation. An independent CloudFront distribution required signed cookies, restricted S3 origin reads and cached each generation for up to three seconds. These settings were verified on regtest only.
+
+## Private mainnet preparation
+
+The [read-only inventory and Activity checks](evidence/2026-12-30-ordinary-preflight.json) verified the stopped staging host and its bindings to the mainnet stack. The host had no inbound rules, required IMDSv2 and had a 200 GiB encrypted gp3 root disk. Terminating it deletes the disk. No mainnet host or wildcard record existed in the public staging zone. The tagged monthly budget has alerts only.
+
+Before a separately authorized sync, run `node scripts/pool-stats/sync.mjs plan` from the infrastructure checkout. This read-only command also checks that guest shutdown stops the host. The [normal staging power command](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/04d6c37d78c1af90722037d0435555311e36e727/scripts/staging/power) publishes DNS on startup. Keep private node sync separate from that flow. Confirm usable disk space, wallet isolation, chain tip and initial download status on the running host before any pool qualification. The inventory cannot verify these runtime conditions.
+
+The [node-only workflow](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/fdecddb7afab7a7ee808a76791f6b03419cce9b9/scripts/pool-stats/sync) passed simulated start, status and stop checks. In a networkless Ubuntu container, the pinned Bitcoin Core 31.1 binary accepted the private configuration with pruning enabled, zero peers, networking disabled and wallet RPC unavailable. No paid boot, live peer activation, deadline shutdown or initial block download was exercised. Mainnet sync still requires an operating decision.
+
+The [ordinary Activity build](https://github.com/bright-builds-llc/degen-pool-web/blob/2c9f7ecb1139e5833592cd40ddf858aff6a9204b/src/ordinary-activity.tsx) supports **1 min** and **Samples**. It defaults to samples on regtest and minutes for the mainnet client. Each observed change counts once in the minute ending at or after its timestamp. Rows preserve actual observation boundaries. Exports use UTC, the selected work filter, exact shares and assigned difficulty, and expected hashes equal to assigned difficulty times 2³². The saved AWS hour yielded 240 sample intervals, 60 grouped rows and two rows with work. Nine CSV downloads matched the source counters across three browser widths. This update was tested locally after the temporary distribution was deleted.
+
+## Proposed public flow
 
 1. A separate collector on the pool host reads the loopback metrics endpoint every 15 seconds. Use bounded timeouts and retries. The pool never waits for a dashboard request or upload.
 1. The collector keeps seven days of timestamped aggregate samples on persistent storage. Compute rolling estimates before reducing chart resolution. Retain enough detail to reconstruct a window after a collector restart.
@@ -42,7 +56,7 @@ Use the pool start time and counter continuity to detect restarts. [Some totals 
 - [ ] **Production source qualification.** Demonstrate ordinary-only routing on the intended deployment, agree on cadence and retention, and verify scale and failure handling. Keep the public site in demo mode until cutover.
 - [x] **Private AWS delivery rehearsal.** [Two Ohio runs](compatibility.md#private-aws-pool-statistics) covered recorded and fresh local regtest inputs, access separation, denied publication during mining, checkpoint recovery, browser verification and accelerated seven-day replay.
 - [x] **Automated suspension and one-hour delivery.** [Two fresh private stacks](compatibility.md#automated-suspension-and-continuous-delivery) verified recovery after 48 denied writes and a separate uninterrupted hour with all 241 live observations from a local regtest source.
-- [ ] **Hosted endurance and delivery.** Repeat the hour and policy transitions with the dedicated ordinary pool hosted privately in AWS. Verify recovery, production-scale storage and authenticated edge delivery while keeping regtest data isolated from production.
+- [x] **Hosted endurance and delivery.** [Dedicated ordinary regtest on AWS](compatibility.md#hosted-ordinary-pool-and-authenticated-cloudfront) verified 243 consecutive signed updates, a real publication denial and collector restart, and full retention at the proposed aggregate cadence. Production traffic and mainnet remain unqualified.
 - [ ] **Public cutover · separate launch decision.** Provision a continuously operating ordinary mainnet pool with a synchronized Bitcoin Core node, approved reward policy and operator monitoring. Compare private snapshots with source counters through a full day, then enable public reads. Keep mining admission a separate decision. If publication fails, disable the feed and show an explicit unavailable state. Exercise the rollback without touching Stratum.
 
-Record the exact pool, library, configuration, collector, infrastructure and web revisions in [compatibility evidence](compatibility.md) for each rehearsal. The [staging build](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f/scripts/staging/build-pool#L4) pins Hydrapool `10ca404a`, while the reviewed P1 checkout is `95e9c11a`. Both use P2Poolv2 `409540dd`. The local proof used the P1 checkout. Production remains synthetic.
+Record the exact pool, library, configuration, collector, infrastructure and web revisions in [compatibility evidence](compatibility.md) for each rehearsal. The [staging build](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f/scripts/staging/build-pool#L4) pins Hydrapool `10ca404a`, while the reviewed P1 checkout is `95e9c11a`. Both use P2Poolv2 `409540dd`. The hosted proof used [Hydrapool 4e83500](https://github.com/bright-builds-llc/hydrapool/commit/4e83500b3183c152a36261df066cd82e71659b14). Production remains synthetic.

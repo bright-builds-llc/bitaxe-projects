@@ -1,0 +1,233 @@
+{
+  "dateUTC": "2026-12-30",
+  "region": "us-east-2",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "network": "regtest",
+  "ordinaryOnly": true,
+  "feeBasisPoints": 210,
+  "ignoreDifficulty": false,
+  "scaledDifficulty": false,
+  "hydrapoolCommit": "4e83500b3183c152a36261df066cd82e71659b14",
+  "p2poolv2Commit": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateHelperCommit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "infrastructureBase": "04d6c37d78c1af90722037d0435555311e36e727",
+  "webBase": "3bebc3f5f3e33ab3c1e7cea76dd1eed307626865",
+  "host": {
+    "type": "c7i.2xlarge",
+    "system": "Ubuntu 24.04 x86_64",
+    "encryptedGp3GiB": 50,
+    "inboundRules": 0,
+    "poolInterfaces": [
+      "lo"
+    ],
+    "metadata": "IMDSv2 required",
+    "rust": "1.91.1",
+    "node": "24.13.0",
+    "fixtureBackend": "Ubuntu Nettle 3.9.1 with OpenSSL cross-check",
+    "poolBinarySha256": "342e95ed8d871020b9c113642561fc0c30adf57eea5b0c82dfd60f0d9f592d26"
+  },
+  "retentionFixture": {
+    "fixtureRows": 40561,
+    "retained": 40321,
+    "bytes": 5443584,
+    "measuredWrites": 241,
+    "p95Ms": 11,
+    "maxMs": 14,
+    "elapsedMs": 153496
+  },
+  "outage": {
+    "readings": 43,
+    "sourceStartUtc": "2026-12-30T08:29:01.775Z",
+    "sourceEndUtc": "2026-12-30T08:39:31.775Z",
+    "sourceSpanMs": 630000,
+    "stratum": {
+      "network": "regtest",
+      "sessions": 1,
+      "assignments": [
+        2,
+        1
+      ],
+      "elapsedSeconds": 362,
+      "heights": [
+        133,
+        134
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "work": [
+        0,
+        2,
+        3
+      ]
+    },
+    "denied": 41,
+    "restartObservedAtSample": 41,
+    "lastGoodHeld": true,
+    "recoveryMatchedFiles": 5,
+    "connectionRefresh": "New S3 connection before each publication",
+    "manualPolicyRefresh": false
+  },
+  "endurance": {
+    "readings": 243,
+    "sourceStartUtc": "2026-12-30T08:40:15.481Z",
+    "sourceEndUtc": "2026-12-30T09:40:45.481Z",
+    "sourceSpanMs": 3630000,
+    "stratum": {
+      "network": "regtest",
+      "sessions": 1,
+      "assignments": [
+        2,
+        1
+      ],
+      "elapsedSeconds": 242,
+      "heights": [
+        133,
+        134
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "work": [
+        0,
+        2,
+        3
+      ]
+    },
+    "denied": 0,
+    "firstReadUtc": "2026-12-30T08:40:17.711Z",
+    "lastReadUtc": "2026-12-30T09:40:49.832Z",
+    "readSpanMs": 3632121,
+    "monotonicReadSpanMs": 3632114.369,
+    "monotonicPublishSpanMs": 3631025,
+    "matchingBundleHashes": 243,
+    "cacheHits": 987,
+    "maxEdgeReadGapMs": 18607,
+    "maxSourceToReadMs": 8921,
+    "minSourceIntervalMs": 14999,
+    "maxSourceIntervalMs": 15001,
+    "finalFiveMinuteHs": 0,
+    "finalHourHs": 3579139.4133333336,
+    "finalHourShares": 2,
+    "finalLiveRows": 241,
+    "finalHistoryPoints": {
+      "1H": 241,
+      "6H": 62,
+      "24H": 17,
+      "7D": 4
+    }
+  },
+  "delivery": {
+    "origin": "Private S3 with distribution-scoped OAC",
+    "viewer": "CloudFront signed cookies, RSA-2048 and SHA-256",
+    "cacheTtlSeconds": 3,
+    "cacheCeilingSeconds": 5,
+    "successfulSignedRead": 200,
+    "anonymousStatus": 403,
+    "expiredStatus": 403,
+    "invalidSignatureStatus": 403,
+    "privatePathsWithSignedViewer": 403,
+    "directOrigin": 403,
+    "browserWidths": [
+      1366,
+      390
+    ],
+    "views": [
+      "Overview",
+      "Ambient",
+      "Activity"
+    ],
+    "ranges": [
+      "1H",
+      "6H",
+      "24H",
+      "7D"
+    ],
+    "delayedUI": true,
+    "viewerRecovery": [
+      200,
+      403,
+      200
+    ]
+  },
+  "attempts": [
+    "An inherited sysfs listing rejected a loopback-only namespace. The corrected netlink check rejected the host and accepted only the isolated namespace.",
+    "A warm S3 connection continued writing after a policy change. A fresh connection observed denial. The original Linux worker stopped near its 650-second deadline before earning a share. Neither attempt counted.",
+    "The operator restarted the isolated harness on the same disposable host using Systems Manager. The final session used fresh publication connections and a fixture-only library adapter. Temporary diagnostic permissions were removed before the successful live sessions."
+  ],
+  "scope": "Private ordinary regtest only. CPU work stopped after two consecutive blocks per session. Independent live delivery continued during idle time. Capacity was accelerated. No mainnet qualification, public feed or mining admission.",
+  "infrastructureSha256": {
+    "scripts/pool-stats/hosted/README.md": "b0b4d385caffe81de14b1edfd2311736ec08506a5a1c0cf3aba65be4120fb455",
+    "scripts/pool-stats/hosted/base.yml": "b031dc91d3d572bf3b0842b406e89c9d00d571b4c999c31ff59c9081280235e3",
+    "scripts/pool-stats/hosted/bootstrap": "662438435b1648050470f464ea7598a7da46facc7ad49bc10831e2919c518148",
+    "scripts/pool-stats/hosted/boundary": "9a694a57e994c5cfcad092f9d73bafeaae1b861c0a2545d9bba83529547d81a7",
+    "scripts/pool-stats/hosted/build": "b2fc2ece123c7f8c94e7881ae03c29ee57faa5985ad6700b6a2bb528145375bc",
+    "scripts/pool-stats/hosted/capacity.mjs": "5a063728d0f99070f92db4c4c7a5050fd14198170668011c5215531bef8f2309",
+    "scripts/pool-stats/hosted/check-digest.c": "8906abffe9aab536ef851bd888382f1a43b35ac092efcd09c3bcd3d4e04a1069",
+    "scripts/pool-stats/hosted/confirm.mjs": "871eb78793e84d038dc309f34f2ffe993ca9a0fa977c62dcbdc816a8eb1b3cda",
+    "scripts/pool-stats/hosted/context": "bd72885f7c7fa24ed9a980a671cb59db413af6fc278017f6b793e50e7602d4a8",
+    "scripts/pool-stats/hosted/control.py": "2fb0c73fef72c5615b49750e192ad4ca8408227d708341ff9cdbffdfd87d623f",
+    "scripts/pool-stats/hosted/deploy-edge": "551ba23695c149c14efb010a63df293b5c658fb6e3d22076f2eb3503e2f58b16",
+    "scripts/pool-stats/hosted/destroy": "d44295c9c5137cc71ee8c29c7d3bc5fc911ac4f22a13fad75ef57a9d159b7171",
+    "scripts/pool-stats/hosted/edge.yml": "07f1e3a0b015c908be64d72c2e2bf39168f5c1fbcaea963c3ce973109707e1d0",
+    "scripts/pool-stats/hosted/fixture-cc": "33c0c86fb8623de0017f1a030069a9f94952abd3654ca0ac7a9e72f6f2fe981d",
+    "scripts/pool-stats/hosted/isolate": "0b52cae47e82f4540bc3261418e5fb5b006da8bedddf55948bffc8ec3a0b6315",
+    "scripts/pool-stats/hosted/launch": "70bcd188fc7fa414a47e157040d565e9cb54b009e2db6a516278f3dc2d93b9af",
+    "scripts/pool-stats/hosted/linux-digest.h": "4161473d9265fd96594ee85ea1864d18038a22a48536037e44a6cbbf83723b43",
+    "scripts/pool-stats/hosted/local-core": "c56388b719aa7a9e63dbbe1fd7f36cedc6f6adbc8ef1600147e865f4003edf5e",
+    "scripts/pool-stats/hosted/observe.mjs": "33ee3434039b5d232892522f78d27196a40e47842b4aa021a7e31e3e667d5da5",
+    "scripts/pool-stats/hosted/operate.py": "e30dc757c6cae63c3c340df7e9500958d6a55101d51377b21ab9d967d2ca7558",
+    "scripts/pool-stats/hosted/projections.py": "34f51c2f9ecab2e2d2e6b011964f658a2dfd81d474d319ab574a2681a8a8d2eb",
+    "scripts/pool-stats/hosted/publish-site": "f260db2d0587ee134a33614c792a3d48e1221d05fbac7afa4f5016c920650dce",
+    "scripts/pool-stats/hosted/session": "079215df923a46547419e3ba6501e49e5ea4555c646398b4fef2a370676cce51",
+    "scripts/pool-stats/hosted/start-sessions": "c6d5fbc358adf68005eb57bf0336c0605cb0f2fba23ff2b022ae0bd6db37d53e",
+    "scripts/pool-stats/hosted/test_projections.py": "7f651c2299e7169f35a108a0328fbae80c7ab03faacdf2db0b9af3bcf30897c7",
+    "scripts/pool-stats/hosted/verify": "ea3ec9acaec0bd6daec723e9e393afb97091d0151969ec107328b737a67e62cd",
+    "scripts/pool-stats/hosted/viewer.mjs": "93b806c0ca13a8a4750b5b9f02eaf9990128b12dda538f7d8dc9ebb273dcd7de",
+    "scripts/pool-stats/hosted/viewer.test.mjs": "0ad72041f6b6f4e35a91944bfc2b63d87cb5beacc7b9301274e33e971e89d583"
+  },
+  "webSha256": {
+    "edge-proof.test.ts": "838f2010bd17b5c602ed767aa882dff7f1b3044bdb53c74f0d9f84aa22d82248",
+    "edge-proof.ts": "001d7e2ed85104e1359080dc49667041576f7f2f3a8aac24807f4d3e3756658f",
+    "edge-recovery.ts": "8aace8dc2635ac43c184549f0b9b4ea87c68b4d4a4c34325c0958d794db2337f",
+    "src/edge.test.ts": "aba3f2a93ac109da767616b7ee7dba50a3de511587f94269647cec9949789eab",
+    "src/edge.ts": "1a735474b53fa7fcefc1d213922b74cf6228f2358581937be9b93326053c4368",
+    "ORDINARY.md": "e78dea15b5ef1f4f131ccd109e85141e6262d96c33488c1c5e1b814c1e58cd0a",
+    "src/history-panel.tsx": "385eac28886467b6f1d762821ec96fe18676657b5544c17e9fc6b4d00e1380c4",
+    "src/main.tsx": "465212e45ea750c8aa39a4501f4ef492baea6d45317fbc62645d8af596facddf",
+    "src/regtest-panels.tsx": "9784e9e12a57dda89caded9f4eb72e71f9a2e6706a681b31a9040017108338fd",
+    "src/regtest.ts": "dd9902792eef12a2bfc4211090edae93177d8c65b5cba2f695c61bd8370ca018"
+  },
+  "cleanup": {
+    "stacksDeleted": 2,
+    "temporaryHost": "terminated",
+    "remainingTaggedVolumes": 0,
+    "remainingTemporarySecurityGroups": 0,
+    "remainingTemporaryBuckets": 0,
+    "remainingTemporaryRoles": 0,
+    "remainingInstanceProfiles": 0,
+    "removedCloudFrontResources": [
+      "distribution",
+      "trusted key group",
+      "public key",
+      "origin access control",
+      "response headers policy",
+      "cache policy"
+    ],
+    "localPrivateKeyRemoved": true,
+    "existingPilotHosts": [
+      "stopped",
+      "stopped"
+    ],
+    "publicFeed": "synthetic"
+  },
+  "publishedRevisions": {
+    "infrastructure": "fdecddb7afab7a7ee808a76791f6b03419cce9b9",
+    "web": "2c9f7ecb1139e5833592cd40ddf858aff6a9204b"
+  }
+}
