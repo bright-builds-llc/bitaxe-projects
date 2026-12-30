@@ -1,0 +1,115 @@
+{
+  "dateUTC": "2026-12-30",
+  "region": "us-east-2",
+  "scope": "Private Lambda and S3 with IAM invocation only. Local Core and Hydrapool, no public CDN route.",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "network": "regtest",
+  "ordinaryOnly": true,
+  "feeBasisPoints": 210,
+  "ignoreDifficulty": false,
+  "scaledDifficulty": false,
+  "hydrapoolCommit": "4e83500b3183c152a36261df066cd82e71659b14",
+  "p2poolv2Commit": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateHelperCommit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "webBase": "a1fd1e763365f099174252cafd44877f815ae0b1",
+  "infrastructureBase": "0abfdd54aa9d7f0833b618fd4b5ad8eebdd4686f",
+  "runtime": "nodejs24.x",
+  "replay": {
+    "lambdaPackageSha256": "cd890b03e13a18f5ccc1bc005d70eb0f848324b0f74776c14c204fed7e386267",
+    "observations": 31,
+    "elapsedMs": 450001,
+    "work": "3",
+    "accepted": "2",
+    "rateHs": 42949672.96,
+    "lastGoodHeld": true,
+    "recoveryInputRows": 0,
+    "byteIdenticalFiles": 5,
+    "deleted": true
+  },
+  "live": {
+    "lambdaPackageSha256": "a4848c5fe58d151f6b0de748e24b1132cfdb15526511b92ec7fecd39e1094f58",
+    "observations": 34,
+    "elapsedMs": 495002,
+    "work": "3",
+    "accepted": "2",
+    "rateHs": 42949386.6307558,
+    "lastGoodHeld": true,
+    "recoveryInputRows": 0,
+    "byteIdenticalFiles": 5,
+    "deleted": true,
+    "deniedWrites": 22,
+    "stratum": {
+      "network": "regtest",
+      "sessions": 1,
+      "assignments": [
+        2,
+        1
+      ],
+      "elapsedSeconds": 300,
+      "heights": [
+        133,
+        134
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "work": [
+        0,
+        2,
+        3
+      ]
+    },
+    "firstDenialBeforeFirstAcceptance": true
+  },
+  "isolation": {
+    "publicFunctionUrls": 0,
+    "eventMappings": 0,
+    "anonymousReadStatus": 403,
+    "checkpointReaderDenied": true,
+    "publicationReaderWriteDenied": true,
+    "pilotHosts": "stopped",
+    "temporaryResourcesRemaining": 0
+  },
+  "verification": {
+    "browserWidths": [
+      1366,
+      390
+    ],
+    "views": [
+      "Overview",
+      "Ambient",
+      "Activity"
+    ],
+    "historyRanges": [
+      "1H",
+      "6H",
+      "24H",
+      "7D"
+    ],
+    "separateAcceleratedSamples": 40321,
+    "acceleratedIntervalSeconds": 15,
+    "fixtureHourShares": 86
+  },
+  "limits": "Not a full wall-clock hour. The live bridge verified a single local source and forwarded six fields. The AWS adapter used a synthetic process ID. The first suspension needed a manual function configuration refresh after earlier writes succeeded. Recovery used an automated refresh. The final runner automates both. No hosted pool, mainnet, CDN delivery or production storage qualification.",
+  "infrastructureSha256": {
+    "scripts/pool-stats/README.md": "4c66f31b346dbebd6168dcd4bf53b8b174a6d6f340fb243daf623edb7b12d96f",
+    "scripts/pool-stats/driver.mjs": "909260c9d150f15f259975fc62afb7f7f1ccfcfd2b5a93acf4d6a8f52bb50fcb",
+    "scripts/pool-stats/handler.mjs": "e7aaf0b4fbf4dd0d4531c32cca5c2a440a1cf59dea6b8883a2fc92b6722fb6ee",
+    "scripts/pool-stats/live.mjs": "af4beb122c6482e542398be1e85a489b330f2b7aa1b60bd3ad848f3a30ba379a",
+    "scripts/pool-stats/run": "c3e3a42463e391033e5e711e9d5a163a471ff3eb2f75a050e60a8a628db85041",
+    "scripts/pool-stats/stack.yml": "b2eff3c6ed171650bf2081eb27257688fa7c5905cb14f3524d0452186090389a",
+    "scripts/pool-stats/stream.mjs": "b07dfd260dd00540d6106ced96319f42dff05ef86f6fba839678237999721b99",
+    "scripts/pool-stats/stream.test.mjs": "16dd9269ed7b4ddcb17c2af0eb364a6c8bc5db90f4b3adc0d290d5f62e74ef65",
+    "scripts/pool-stats/teardown": "e03e7809cff5f3c1996cbb7bf8b4784f2c8cff53420ad368da765b41950315e1"
+  },
+  "browserProofSha256": {
+    "aws-rehearsal-proof.test.ts": "fb39542a9449ec4f79492cd1cdcbbf241a9185638fef213930c15070756b87ef",
+    "aws-rehearsal-proof.ts": "eda8e6ad2048ad723d0198b782c275481104bef8aa0adca452e57e8f04e28aea",
+    "aws-rehearsal-view.ts": "256565a6ed4a7965ae6687e82da64e948c7613cd8f90e3d63a137859adbe27ed"
+  },
+  "infrastructureCommit": "345069e39bec25865ea03b4082f016625d13b440",
+  "webCommit": "b5e031c41690062ae4dc6ce0711618009f039df1"
+}

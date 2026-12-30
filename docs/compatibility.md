@@ -2,6 +2,18 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Private AWS pool statistics
+
+**December 30 UTC · [Replay and live delivery evidence](evidence/2026-12-30-private-pool-delivery.json).** The [infrastructure rehearsal](https://github.com/bright-builds-llc/bitaxe-infrastructure/commit/345069e39bec25865ea03b4082f016625d13b440) and [browser proof](https://github.com/bright-builds-llc/degen-pool-web/commit/b5e031c41690062ae4dc6ce0711618009f039df1) used two disposable Ohio stacks with separate IAM-only Lambda functions for collection and reading, with private S3 storage. The collector used the [ordinary statistics modules](https://github.com/bright-builds-llc/hydrapool/tree/4e83500b3183c152a36261df066cd82e71659b14/scripts/stats) and a SQLite checkpoint. The reader received a single publication containing all five dashboard projections. Anonymous S3 reads, reader writes and reader checkpoint access failed. No Lambda URL or event source mapping was configured.
+
+1. **Replay.** The collector reconstructed the preceding 31-sample [retarget capture](#ordinary-retarget-and-dashboard) at its observation times. The policy denied the update carrying the second acceptance. A new invocation recovered the complete series from SQLite with no missing inputs resent.
+1. **Live input.** A new isolated local Core and Hydrapool session supplied 34 observations over 495.002 seconds. A bridge validated the process and forwarded only six timestamp and counter fields. The AWS adapter replaced the process identifier. Hydrapool confirmed blocks 133 and 134 across an automatic change from difficulty 2 to 1. Both arrived during 22 consecutive denied publication writes. The checkpoint reached two shares and three assigned units. The prior publication remained byte-identical throughout the outage.
+1. **Recovery.** After publication resumed, both runs returned all five files byte for byte against their local sources. Operator-side Chrome loaded the recovered files through loopback and verified Overview, Ambient, Activity and four time ranges at 1,366 and 390 pixels. A separate accelerated seven-day replay covered 40,321 observations per run at 15-second cadence.
+
+The first live policy change did not immediately stop writes by the running function. A separate S3 write was denied before the collector observed denial. We refreshed the temporary collector configuration and required an actual denied write before the first qualifying share. The runner now includes a refresh on both transitions. The automatic suspension refresh still needs its own repeat run.
+
+Both stacks reached deletion completion. No rehearsal functions, buckets, roles or log groups remained. The pilot hosts stayed stopped and production stayed synthetic. A continuous one-hour run, an AWS-hosted ordinary pool source and private CDN delivery remain open.
+
 ## Ordinary retarget and dashboard
 
 **December 30 UTC · [Accepted work across an automatic adjustment](evidence/2026-12-30-retarget.json).** A single CPU worker connected directly to Hydrapool on isolated Bitcoin Core 31.1 regtest. The solo split was 210 basis points. Start and maximum difficulty were 2, minimum 1. Scaling and the difficulty bypass were disabled. One rejected submission started the timer without earning credit. The harness held the first valid solution until the adjustment interval elapsed. The pool accepted the block at difficulty 2, then sent `mining.set_difficulty` for 1 after 242 seconds. The same connection submitted a second valid block on a fresh job. Both headers matched Core's tip at heights 133 and 134.
