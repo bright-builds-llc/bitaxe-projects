@@ -1,0 +1,71 @@
+{
+  "dateUTC": "2026-12-30",
+  "scope": "Local ordinary solo statistics source and collector only",
+  "boards": [],
+  "operatingSystem": "macOS arm64",
+  "rust": "1.91.1",
+  "node": "24.13.0",
+  "bitcoinCore": "31.1",
+  "hydrapool": {
+    "baseCommit": "a9def8d6acc9066f1e5ea991f7607fffd83bc3af",
+    "fileSha256": {
+      "Cargo.toml": "4f7bb7333cae1346e2a42d661f4fa5bf5be159ac2549295312af3242c8a64111",
+      "Cargo.lock": "44b46e5124a9e069d9485c29eef7f7bde663538e68063a15f1f717a884046a12",
+      "src/main.rs": "2ef098bca7e0c508aa98d93e0572678874506ef6d66b1fb87175a55c66696f54",
+      "src/ordinary_stats.rs": "919b1a83d022968792d3fee597e34a889061c9fe0daa1fbff25390dd27db7a80",
+      "tests/ordinary_stats.rs": "f02abe6b1b7b8a2d2f583639ae05d8fe0a2d90aa7f65f4f996eb6c278ac5ba71",
+      "tests/fixtures/ordinary-v1.json": "2ab3a27fe55b5325c2fa037a9b5e77b76301c905c144a93235132a7039f3e5c1",
+      "scripts/p1/regtest.sh": "1658adcc26bca17d8a0bf859d470a4c15702b6e42abecf6bf76933be107e3272",
+      "scripts/p1/verify.mjs": "2d7f2d59ed627cc0a0f7866245c01e45af0ee8e03b397984bbb459eae4855566",
+      "scripts/p1/dashboard.mjs": "a44dd5e0bffd4b3999be0cf10575499277f72762564eca66f4d7083b9e1878af",
+      "scripts/stats/ordinary.mjs": "7d751e7a87f80be11a347d692877b25309894baff3c51cf57fbe36add4688823",
+      "scripts/stats/ordinary-collector.mjs": "b8c0b10070da4b607e24f26ea00dc6b936a1cbbb9d3216a40b265353fc4b4049",
+      "scripts/stats/ordinary.test.mjs": "9d5c7f499ae7bdc3e2b2f24cede0a9660dd4b0717dda259cc549c8aa8d307eea",
+      "scripts/stats/publish.mjs": "7aa507f22936ee2186bc9851ec194ad94fb6b5b8f058917923f2e8db0fdae31f",
+      "scripts/stats/history.mjs": "0738a4f6c4c0d941c4cffbf313d0a80585ebefaa103983553a5a6a77c9cd913f"
+    },
+    "publishedCommit": "752456b0a8705d9d75e9797ead75d282b2971993"
+  },
+  "p2poolv2": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateTemplate": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "strictStratum": {
+    "network": "regtest",
+    "feeBasisPoints": 210,
+    "ignoreDifficulty": false,
+    "scaled": false,
+    "minimum": 512,
+    "initial": 4096,
+    "fileMaximum": 16384,
+    "effectiveMaximum": 8192,
+    "assigned": [
+      512,
+      4096,
+      8192
+    ],
+    "lowSubmissionsRejected": 3,
+    "accepted": 0,
+    "creditedDifficulty": 0,
+    "collectorMode": "one-shot"
+  },
+  "mixedActorFixture": {
+    "acceptedAssignedDifficulties": [
+      32,
+      1024
+    ],
+    "best": 8192,
+    "rejected": 1,
+    "creditedDifficulty": 1056,
+    "windowSeconds": 300,
+    "expectedHs": 15118284881.92
+  },
+  "otherControls": {
+    "ordinaryRegtestHeights": [
+      133,
+      134
+    ],
+    "scaledRegtestClients": 2,
+    "rustTestsPassed": 17,
+    "nodeTestsPassed": 44
+  },
+  "limits": "No live mainnet work, automatic retarget acceptance trial, external publishing or hardware. The mixed actor and Node tests share a normalized fixture. Operators must isolate ordinary traffic."
+}

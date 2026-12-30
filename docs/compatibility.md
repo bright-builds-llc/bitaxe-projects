@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Ordinary pool difficulty and statistics
+
+**December 30 UTC · [Private variable-difficulty source check](evidence/2026-12-30-ordinary-statistics.json).** The [Hydrapool build](https://github.com/bright-builds-llc/hydrapool/commit/752456b0a8705d9d75e9797ead75d282b2971993) exported a strict solo regtest source after environment overrides. The file configured a maximum of 16,384. The override capped it at 8,192. Three successive Stratum clients received difficulties of 512, 4,096 and 8,192. All three low shares were refused. The next private export and the one-shot collector showed zero accepted work. The fixed payout and scaled controls also passed.
+
+A separate metrics-actor test supplied accepted difficulties 32 and 1,024 and a rejected share. The shared Rust and Node fixture recorded two acceptances, 1,056 units of assigned difficulty and best achieved difficulty 8,192. The collector used 1,056 for the five-minute rate. This checks the accounting interface. A live retarget with accepted shares on both sides, ordinary traffic isolation and the public reader still need qualification. Mainnet was tested only as an offline configuration and data label.
+
 ## Degen Pool persistent history
 
 **December 29–30 UTC · [Local collector restart passed](evidence/2026-12-30-hydrapool-history.json).** A separate Node collector stored only aggregate counters in SQLite. The same strict single-worker setup as the [first proof](#degen-pool-local-statistics) confirmed block 133. Chrome verified the 38.95 MH/s startup estimate. Ambient then displayed a complete five-minute estimate of 14.27 MH/s. The worker stayed connected and confirmed block 134 while the collector process was stopped. A new process reopened the same database. The web view retained the earlier measurements and restarted with two accepted shares and no rate across the 542.713-second gap.
