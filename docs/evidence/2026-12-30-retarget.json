@@ -1,0 +1,110 @@
+{
+  "dateUTC": "2026-12-30",
+  "scope": "Local regtest, dedicated ordinary solo process",
+  "platform": "macOS arm64",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "p2poolv2": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateTemplate": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "hydrapool": {
+    "baseCommit": "752456b0a8705d9d75e9797ead75d282b2971993",
+    "fileSha256": {
+      "scripts/p1/regtest.sh": "b2e7fe7ec33e1a675bc34f4cdf2fb0e3dab5e1ecea52c7694f42370fb7f37451",
+      "scripts/p1/dashboard.mjs": "2d7a1f5acbc09a50762c5b40e0c3ef9dc822c1326bc4e4174f992001e4d590a4",
+      "scripts/p1/retarget.mjs": "3c25a3106733107d87baba6b0e563715dc2e1f595cb4a3c0243532a6ed491f31",
+      "scripts/p1/verify.mjs": "442cfd88c92115c3b7a3a8d3ce81b7edd0fd56da273268f8c38becfcce4b4847",
+      "scripts/p1/regtest-worker.c": "91a326eb7564ecd67df69d6649de46b84639473a43fd3eff8b2b5922c1170bcc"
+    },
+    "cleanupGuardRevisionSha256": "bc41461cfaad89b2e58dd5135979038d2575179a8fd55194e612afc3de2cfc7d",
+    "postRunChange": "Initialize the collector PID before installing the cleanup trap and limit the launch marker to retarget runs. The preceding script hashes identify the original run.",
+    "publishedCommit": "4e83500b3183c152a36261df066cd82e71659b14"
+  },
+  "dashboard": {
+    "baseCommit": "c34851da57c0202b4e1d5801183d31dba693d5ce",
+    "fileSha256": {
+      "package.json": "f467e0b878cae3502f3f8c5e40b58dcf8e3ffcd5ea4d4c183250a46a50026e7d",
+      "local-pool.ts": "5375738a16f5e4df2ee4a7d430c4d904847e3d49bbe7a2e1f251e7eb7808fc02",
+      "local-ordinary.ts": "9da495017f9407f39e8ee4227b78b1378a2c7936eb269c46369645b5dfbb91d7",
+      "ordinary-reader.ts": "d0e16a168c790ac69746d8bebdefbcb8c5524d57b23c2d3a74b5627f0390c901",
+      "ordinary-proof.ts": "60d74d169f6c790e2fde10e458f64c15cfc331213eb93f28026f6f3edb598657",
+      "src/main.tsx": "556ebbf2ed63e2b6a41862cae20d0e5df158683d69bdc82320d76f6e71b3df59",
+      "src/chart.tsx": "ca20b905371457d81dbeb2f5731ec901b83999e8749c73ca346cf026ee8764fd",
+      "src/regtest.ts": "62a2369b15efc3da0403f681e6f6f1bbf428ebd8a1a17bc529aeffe10b816468",
+      "src/regtest-panels.tsx": "7ce17d0059ed2621a6e6b5725ff543be92ef94172e04ca564df274d67fe316c7",
+      "src/identity.tsx": "1da17b9c25c343728f160acf8a8f555df575d07bd7d37f3f143ceb91463f196d",
+      "src/energy.ts": "c7efafa403b55d1c6ef4293785341e88431394c52a8d6e1c85cba91e0b2b8464",
+      "src/history.ts": "44984c55239020e29f1bbed5216c6a668da4b89e122f6364b82df876959b7ad6",
+      "src/history-panel.tsx": "fd8b3580b438e558428ecea528af61af3174aba2c163e9f94843af3c6f61b070",
+      "src/regtest.css": "574051b06ffe45889f16da7dbfa595f44447d7f8f723e5306d5caa988db9a6c3",
+      "src/ordinary-activity.tsx": "9edd4d7ea7172a70e82ab10e4c833eac1ce36c495b3a3c498ba42a54a37b7c83",
+      "src/ordinary.ts": "28e3f690715b8f1ec71ab356fba62e50c3049a6600fede30e1a9332de067e2b2"
+    },
+    "publishedCommit": "a1fd1e763365f099174252cafd44877f815ae0b1"
+  },
+  "configuration": {
+    "minimum": 1,
+    "initial": 2,
+    "maximum": 2,
+    "ignoreDifficulty": false,
+    "scaled": false,
+    "soloBasisPoints": 210,
+    "clientDifficultyRequest": false
+  },
+  "stratum": {
+    "network": "regtest",
+    "sessions": 1,
+    "assignments": [
+      2,
+      1
+    ],
+    "elapsedSeconds": 242,
+    "heights": [
+      133,
+      134
+    ],
+    "accepted": [
+      0,
+      1,
+      2
+    ],
+    "work": [
+      0,
+      2,
+      3
+    ]
+  },
+  "control": "One rejected low share initialized timing. The first qualifying CPU result was held until the ordinary adjustment interval elapsed. No clock override or reconnect.",
+  "observations": 31,
+  "workIntervals": [
+    {
+      "observedMs": 1798590181909,
+      "acceptedChange": 1,
+      "workChange": 2
+    },
+    {
+      "observedMs": 1798590376910,
+      "acceptedChange": 1,
+      "workChange": 1
+    }
+  ],
+  "finalWindow": {
+    "elapsedMs": 300000,
+    "assignedDifficulty": 3,
+    "rateHs": 42949672.96,
+    "bestAchieved": "4"
+  },
+  "browser": {
+    "widths": [
+      1366,
+      390
+    ],
+    "views": [
+      "Overview",
+      "Ambient",
+      "Activity",
+      "1H history"
+    ],
+    "release": "local only"
+  },
+  "limits": "The short paced test demonstrates a downward adjustment and exact credit. It is not a hardware speed measurement, upward retarget, production connection or public deployment."
+}

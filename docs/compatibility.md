@@ -2,6 +2,20 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Ordinary retarget and dashboard
+
+**December 30 UTC · [Accepted work across an automatic adjustment](evidence/2026-12-30-retarget.json).** A single CPU worker connected directly to Hydrapool on isolated Bitcoin Core 31.1 regtest. The solo split was 210 basis points. Start and maximum difficulty were 2, minimum 1. Scaling and the difficulty bypass were disabled. One rejected submission started the timer without earning credit. The harness held the first valid solution until the adjustment interval elapsed. The pool accepted the block at difficulty 2, then sent `mining.set_difficulty` for 1 after 242 seconds. The same connection submitted a second valid block on a fresh job. Both headers matched Core's tip at heights 133 and 134.
+
+| Observation                | Accepted shares | Cumulative assigned difficulty |
+| -------------------------- | --------------- | ------------------------------ |
+| After the negative control | 0               | 0                              |
+| Block 133                  | 1               | 2                              |
+| Block 134                  | 2               | 3                              |
+
+The [retarget harness](https://github.com/bright-builds-llc/hydrapool/commit/4e83500b3183c152a36261df066cd82e71659b14) and [private ordinary reader](https://github.com/bright-builds-llc/degen-pool-web/commit/a1fd1e763365f099174252cafd44877f815ae0b1) used the collector's version 3 live snapshot and version 2 history. Chrome showed the separate work increments of 2 and 1. The final five-minute estimate used three assigned units over 300 seconds, or 42.95 MH/s. The best achieved difficulty was 4. The first response was deliberately paced, so the estimate is not a throughput benchmark. The saved capture passed desktop and mobile checks for Overview, Ambient, Activity and one-hour history.
+
+This covers a downward adjustment on regtest. No mainnet service, physical device, public statistics switch or hosted collector participated.
+
 ## Ordinary pool difficulty and statistics
 
 **December 30 UTC · [Private variable-difficulty source check](evidence/2026-12-30-ordinary-statistics.json).** The [Hydrapool build](https://github.com/bright-builds-llc/hydrapool/commit/752456b0a8705d9d75e9797ead75d282b2971993) exported a strict solo regtest source after environment overrides. The file configured a maximum of 16,384. The override capped it at 8,192. Three successive Stratum clients received difficulties of 512, 4,096 and 8,192. All three low shares were refused. The next private export and the one-shot collector showed zero accepted work. The fixed payout and scaled controls also passed.
