@@ -24,6 +24,14 @@ Both stacks reached deletion completion. No rehearsal functions, buckets, roles 
 
 Both temporary stacks were deleted. Anonymous requests returned 403, both pilot instances remained stopped and the public dashboard stayed synthetic. The next run moved the ordinary source to an isolated Linux host.
 
+## Private mainnet node sync
+
+**30 December 2026 UTC · [Private node measurements](evidence/2026-12-30-private-node-window.json).** The [node-only workflow](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/fdecddb7afab7a7ee808a76791f6b03419cce9b9/scripts/pool-stats/sync) started Bitcoin Core 31.1 at 19:11:09 UTC. The staging host had no inbound security group rules or public staging DNS record. Core exposed RPC only to loopback with no P2P listener. Hydrapool stayed disabled. Its first status showed zero blocks and zero headers. Preliminary header validation preceded ordinary block download.
+
+The aggregate-only observer recorded 10,294 blocks at 19:14:53 UTC and 232,232 at 19:19:58 UTC. The second reading came from the five-minute systemd timer, with nine outbound peers, 982,343 headers and initial download still active. Both records stayed on the encrypted disk. Verification progress cannot be estimated from block counts alone.
+
+The guest deadline was active for 2 January 2027 at 19:11:09 UTC. Guest shutdown was set to stop the instance. A future check must confirm the actual stop and disk retention. Full synchronization and private mainnet pool qualification remain unverified. A 5,761-row offline fixture passed the daily comparison and the previous real regtest hour was rejected as a mainnet input.
+
 ## Hosted ordinary pool and authenticated CloudFront
 
 **December 30 UTC · [Private AWS measurements and revisions](evidence/2026-12-30-hosted-ordinary.json).** One disposable Ohio host ran Bitcoin Core 31.1, the pinned Hydrapool build, a strict CPU worker and the SQLite collector. There were no inbound security group rules. The pool ran in a separate network namespace with only loopback. It received no Gate traffic or AWS credentials. The publisher outside the namespace uploaded one allowlisted JSON object containing the live series and four histories. Production stayed synthetic.

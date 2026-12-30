@@ -1,0 +1,71 @@
+{
+  "scope": "Private node only. Initial download in progress at observation. No wallet, miner or live pool.",
+  "bitcoinCore": "31.1",
+  "region": "us-east-2",
+  "boards": [],
+  "infrastructureCommit": "fdecddb7afab7a7ee808a76791f6b03419cce9b9",
+  "webCommit": "2c9f7ecb1139e5833592cd40ddf858aff6a9204b",
+  "coordinationBase": "a98066114c157d8be75330d8acf5d1251c70e63b",
+  "startedUtc": "2026-12-30T19:11:09Z",
+  "scheduledStopUtc": "2027-01-02T19:11:09Z",
+  "windowHours": 72,
+  "shutdownBehavior": "stop",
+  "timerStateAtObservation": "active",
+  "pruneTargetMiB": 50000,
+  "rootDiskGiB": 200,
+  "encrypted": true,
+  "inboundSecurityGroupRules": 0,
+  "coreP2pListener": false,
+  "rpcLoopbackOnly": true,
+  "publicHostRecord": false,
+  "poolBackendRunning": false,
+  "initialDownloadCompleteAtObservation": false,
+  "automaticStopVerified": false,
+  "observations": [
+    {
+      "blocks": 10294,
+      "headers": 982342,
+      "outbound": 10,
+      "freeMiB": 193729,
+      "receivedBytes": 158562040,
+      "sentBytes": 801858,
+      "utc": "2026-12-30T19:14:53Z"
+    },
+    {
+      "blocks": 232232,
+      "headers": 982343,
+      "outbound": 9,
+      "freeMiB": 185646,
+      "receivedBytes": 7603121263,
+      "sentBytes": 13964431,
+      "utc": "2026-12-30T19:19:58Z"
+    }
+  ],
+  "monitor": {
+    "intervalSeconds": 300,
+    "hostLocalOnly": true,
+    "periodicWriteObserved": true
+  },
+  "dayComparison": {
+    "fixtureRows": 5761,
+    "liveMainnetComparison": false,
+    "regtestRejected": true
+  },
+  "followUpSha256": {
+    "scripts/pool-stats/compare-day.mjs": "e2475f444879d599571c5b9a94363e91e4e56551e1d5006d79c9c230c21ddf35",
+    "scripts/pool-stats/compare-day.test.mjs": "cc1e86c46aa07b27247d4704fe1a3795829beaee51144db04116a0f70f3a926f",
+    "scripts/pool-stats/sync-monitor.test.mjs": "79d5fb3528fdaa8a5387da30729e6eed28015805f626f694997058fb697740bf",
+    "scripts/pool-stats/sync/monitor": "f6cc6bf1e8ad081dd5e88fdde051434fbd2677bbc51a1fc96c94ee163db4d31a",
+    "scripts/pool-stats/sync/probe": "f0884530ea9884d3be5c28f51ed61b9cf2118ad16ea638247055d08655b2c76d",
+    ".github/workflows/rehearsal.yml": "4f64692b4c22e9d19c0bde469858353fd9d2fbb812872bfacbe69727a08b5a16",
+    "scripts/pool-stats/README.md": "7eadf9004548aedba685739bffaae96f5790b4481189f8dd0a66d3f85077cc8e",
+    "scripts/pool-stats/hosted/observe.mjs": "02cbb878a0d255dd2b888de42da3657b0420230af27e747e6eddea061a6a8559",
+    "scripts/pool-stats/hosted/operate.py": "a8527a30a8918b1c6a5f2a00cb07b54bf7192b875d5af7fcb93d28d0f002c91f",
+    "scripts/pool-stats/sync-cli.test.mjs": "8c3daab0ae6ff68f170e45f3cdd5921c3c3bd3dae0239f226b037f3c0b27aafc",
+    "scripts/pool-stats/sync.mjs": "e582f69548cced0e55d1877c99205c8ef61127138c135e6df5d12cc30d1d8d38",
+    "scripts/pool-stats/sync.test.mjs": "0794b6d12c87af70c006aee4b49aba02ce5f823396efefdcb265b4d7c0f1bb9e",
+    "scripts/pool-stats/sync/README.md": "f6afb6c446d069bef0394d0ac458e6b2d9016b3a67253a9a6f41f73cd8d3330b",
+    "scripts/pool-stats/sync/mock-aws.mjs": "ca8207c3a29e4c7f2757c657a934b7b40ade4b1a16647b823f00dc5f2888200f"
+  },
+  "monitoringAndComparisonCommit": "e579fa1ce6403738c25b607da58192c7305d5973"
+}
