@@ -10,9 +10,19 @@
 1. **Live input.** A new isolated local Core and Hydrapool session supplied 34 observations over 495.002 seconds. A bridge validated the process and forwarded only six timestamp and counter fields. The AWS adapter replaced the process identifier. Hydrapool confirmed blocks 133 and 134 across an automatic change from difficulty 2 to 1. Both arrived during 22 consecutive denied publication writes. The checkpoint reached two shares and three assigned units. The prior publication remained byte-identical throughout the outage.
 1. **Recovery.** After publication resumed, both runs returned all five files byte for byte against their local sources. Operator-side Chrome loaded the recovered files through loopback and verified Overview, Ambient, Activity and four time ranges at 1,366 and 390 pixels. A separate accelerated seven-day replay covered 40,321 observations per run at 15-second cadence.
 
-The first live policy change did not immediately stop writes by the running function. A separate S3 write was denied before the collector observed denial. We refreshed the temporary collector configuration and required an actual denied write before the first qualifying share. The runner now includes a refresh on both transitions. The automatic suspension refresh still needs its own repeat run.
+The first live policy change did not immediately stop writes by the running function. A separate S3 write was denied before the collector observed denial. We refreshed the temporary collector configuration and required an actual denied write before the first qualifying share. The runner now includes a refresh on both transitions. The follow-up below exercised both automatic refreshes.
 
-Both stacks reached deletion completion. No rehearsal functions, buckets, roles or log groups remained. The pilot hosts stayed stopped and production stayed synthetic. A continuous one-hour run, an AWS-hosted ordinary pool source and private CDN delivery remain open.
+Both stacks reached deletion completion. No rehearsal functions, buckets, roles or log groups remained. The pilot hosts stayed stopped and production stayed synthetic.
+
+## Automated suspension and continuous delivery
+
+**December 30 UTC · [Two further private AWS runs](evidence/2026-12-30-pool-endurance.json).** The same pinned local Core, Hydrapool and SQLite collector supplied real regtest observations to private Ohio Lambda functions and S3. The record includes source revisions and file digests for the local endurance runner and browser checks.
+
+1. **Automated suspension.** After four successful publications, the committed runner refreshed the temporary collector configuration. The next 48 publication writes were denied, including both accepted shares. The checkpoint advanced from zero to three units of work. The reader returned the same last good publication before and after the two blocks. Automatic resume recovered all 52 observations without resending any rows. All five files matched the local collector.
+1. **Continuous delivery.** A fresh stack received 241 observations at intervals of 14.998 to 15.002 seconds. Verified reads spanned 3,602.132 seconds, with a maximum gap of 15.622 seconds. Every generation matched all five local files byte for byte. The worker stopped after blocks 133 and 134 across the change from difficulty 2 to 1. Core, Hydrapool, both collectors and the reader continued through the quiet period.
+1. **Dashboard.** The five-minute rate returned to zero after 12 minutes. The first complete hour showed two shares and 3.579 MH/s from three assigned units over 3,600.012 seconds. The first baseline was 12 milliseconds outside the one-hour chart, leaving 240 points in that range. Independent checks reproduced both rolling estimates and all four history ranges. Chrome verified Overview, Ambient and Activity on loopback at 1,366 and 390 pixels.
+
+Both temporary stacks were deleted. Anonymous requests returned 403, both pilot instances remained stopped and the public dashboard stayed synthetic. AWS-hosted pool operation, production storage and private edge delivery remain open.
 
 ## Ordinary retarget and dashboard
 

@@ -1,0 +1,166 @@
+{
+  "dateUTC": "2026-12-30",
+  "region": "us-east-2",
+  "scope": "Private Lambda and S3 with IAM invocation only. Local Core and Hydrapool, no public CDN route.",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "network": "regtest",
+  "ordinaryOnly": true,
+  "feeBasisPoints": 210,
+  "ignoreDifficulty": false,
+  "scaledDifficulty": false,
+  "hydrapoolCommit": "4e83500b3183c152a36261df066cd82e71659b14",
+  "p2poolv2Commit": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateHelperCommit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "runtime": "nodejs24.x",
+  "suspensionInfrastructureCommit": "345069e39bec25865ea03b4082f016625d13b440",
+  "enduranceInfrastructureBase": "345069e39bec25865ea03b4082f016625d13b440",
+  "webBase": "b5e031c41690062ae4dc6ce0711618009f039df1",
+  "automatedSuspension": {
+    "lambdaPackageSha256": "956f181c05152ffd7bf5cf8820269bb341021cf1a9fe3aab34532f4dcd064a6f",
+    "observations": 52,
+    "sourceStartUtc": "2026-12-30T06:27:13.096Z",
+    "sourceEndUtc": "2026-12-30T06:39:58.098Z",
+    "sourceElapsedMs": 765002,
+    "finalFiveMinuteHs": 14316509.931633562,
+    "finalOneHourHs": null,
+    "finalOneHourShares": null,
+    "finalMatchingFiles": 5,
+    "mode": "--live",
+    "stratum": {
+      "network": "regtest",
+      "sessions": 1,
+      "assignments": [
+        2,
+        1
+      ],
+      "elapsedSeconds": 390,
+      "heights": [
+        133,
+        134
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "work": [
+        0,
+        2,
+        3
+      ]
+    },
+    "automaticRefresh": {
+      "suspendedUtc": "2026-12-30T06:28:12Z",
+      "firstDeniedSampleUtc": "2026-12-30T06:28:13.097Z",
+      "resumedUtc": "2026-12-30T06:41:06Z",
+      "manualIntervention": false
+    },
+    "consecutiveDeniedWrites": 48,
+    "initialSuccessfulWrites": 4,
+    "lastGoodHeld": true,
+    "recoveryInputRows": 0,
+    "readerCheckpointAndWriteProbesDenied": true,
+    "separateAcceleratedWeekPassed": true
+  },
+  "endurance": {
+    "lambdaPackageSha256": "1a44e62b6c96b1ea2f7bdee8c531aaa4ab6a0452c8481dc50e4fc4422daf422f",
+    "observations": 241,
+    "sourceStartUtc": "2026-12-30T06:44:03.908Z",
+    "sourceEndUtc": "2026-12-30T07:44:03.920Z",
+    "sourceElapsedMs": 3600012,
+    "finalFiveMinuteHs": 0,
+    "finalOneHourHs": 3579127.4829083905,
+    "finalOneHourShares": 2,
+    "finalMatchingFiles": 5,
+    "mode": "--endurance",
+    "stratum": {
+      "network": "regtest",
+      "sessions": 1,
+      "assignments": [
+        2,
+        1
+      ],
+      "elapsedSeconds": 335,
+      "heights": [
+        133,
+        134
+      ],
+      "accepted": [
+        0,
+        1,
+        2
+      ],
+      "work": [
+        0,
+        2,
+        3
+      ]
+    },
+    "firstReadUtc": "2026-12-30T06:44:07.482Z",
+    "lastReadUtc": "2026-12-30T07:44:09.614Z",
+    "readElapsedMs": 3602132,
+    "monotonicElapsedMs": 3602120.41,
+    "sourceIntervalMs": {
+      "min": 14998,
+      "max": 15002
+    },
+    "maxReadGapMs": 15622,
+    "maxSourceToReadMs": 5818,
+    "verifiedGenerations": 241,
+    "fileComparisons": 1205,
+    "historyPointCounts": {
+      "1H": 240,
+      "6H": 62,
+      "24H": 17,
+      "7D": 4
+    },
+    "retainedLiveSamples": 241,
+    "deliveryGaps": 0,
+    "manualIntervention": false
+  },
+  "verification": {
+    "browserWidths": [
+      1366,
+      390
+    ],
+    "views": [
+      "Overview",
+      "Ambient",
+      "Activity"
+    ],
+    "historyRanges": [
+      "1H",
+      "6H",
+      "24H",
+      "7D"
+    ],
+    "hourBaseline": "Recalculated rates, shares and history bins using every original observation.",
+    "anonymousReadStatus": 403,
+    "publicFunctionUrls": 0,
+    "eventSourceMappings": 0,
+    "stacksDeleted": 2,
+    "remainingTemporaryResources": 0,
+    "pilotHosts": "stopped"
+  },
+  "limits": "Local CPU mining ended after the strict two-block retarget. Core, Hydrapool and the reference collector remained live through the idle interval. This measures private delivery, not an hour of continuous hashing, AWS-hosted mining, production storage or edge delivery. The AWS adapter substituted a synthetic process ID.",
+  "enduranceInfrastructureSha256": {
+    "scripts/pool-stats/README.md": "b8ca893a6d5e1561c604a0d3e0bd5e8f20ba099e2677d7281d69f775d3674b63",
+    "scripts/pool-stats/driver.mjs": "9d7719061ebc04fa88fed15a4c82c342f6827cf3698a2151733d6c4070818007",
+    "scripts/pool-stats/handler.mjs": "e7aaf0b4fbf4dd0d4531c32cca5c2a440a1cf59dea6b8883a2fc92b6722fb6ee",
+    "scripts/pool-stats/hour-pool": "d3278e0025bc9545dc9971698ddf1134dc5baf255c78eeed52152938b7336887",
+    "scripts/pool-stats/hour.mjs": "04e977b799f5cc955adc2e99a588e6a323c4463fd6335caaea0a949ff90dc97f",
+    "scripts/pool-stats/hour.test.mjs": "4e547fd579ffc4c6b6a25859e2d5b250073a59b857de97fd7d91437890c31642",
+    "scripts/pool-stats/live.mjs": "59a419e280c545562ab1606bd096a77dfacb4b1fdf62f134db2909c195813256",
+    "scripts/pool-stats/run": "858d3ddff585533fe5bd66dbed1cfce5362779fc17828c80fdf402afb4e97aba",
+    "scripts/pool-stats/stack.yml": "b2eff3c6ed171650bf2081eb27257688fa7c5905cb14f3524d0452186090389a",
+    "scripts/pool-stats/stream.mjs": "b07dfd260dd00540d6106ced96319f42dff05ef86f6fba839678237999721b99",
+    "scripts/pool-stats/stream.test.mjs": "16dd9269ed7b4ddcb17c2af0eb364a6c8bc5db90f4b3adc0d290d5f62e74ef65",
+    "scripts/pool-stats/teardown": "e03e7809cff5f3c1996cbb7bf8b4784f2c8cff53420ad368da765b41950315e1"
+  },
+  "browserProofSha256": {
+    "aws-rehearsal-proof.test.ts": "3cda944853eaf26609c9b777752421be2ce33fa792f22a49bece016354a895ce",
+    "aws-rehearsal-proof.ts": "64814c6eab8b9782ee67584b4db46e72feb41a746ed9e527387a38cb10970e49",
+    "aws-rehearsal-view.ts": "4d91461d1d78dbcc824ede73d2545e91de17ecfd1c4d1cb231370494c468d7ab"
+  }
+}
