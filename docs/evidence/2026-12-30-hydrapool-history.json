@@ -1,0 +1,82 @@
+{
+  "scope": "Private Phase 2 statistics rehearsal, macOS arm64, 29–30 December 2026 UTC",
+  "network": "regtest",
+  "boards": [],
+  "bitcoinCore": "31.1",
+  "runtime": "Node 24.13.0 and Bun 1.4.2",
+  "difficulty": 1,
+  "ignoreDifficulty": false,
+  "regtestScaledDifficulty": false,
+  "soloBasisPoints": 210,
+  "hydrapool": {
+    "baseCommit": "393485c176a7eb718cb8d2aa17ace929a201135e",
+    "fileSha256": {
+      "scripts/stats/collect.mjs": "c4a86c0dbe78fff1281e752b0fe72a52f117df1f23e0a7d20a2eabbca961c0ec",
+      "scripts/stats/history.mjs": "99ae75b5d87485f6b3cee2cd7f14cd20810063f7449cb260aa0f96c9002a6183",
+      "scripts/stats/metrics.mjs": "c950249c41c6e062e6ca5a900c64d8344d86c8360ad599127cf228cb18738263",
+      "scripts/stats/publish.mjs": "1fa62d4b3a14a2cd5d8459c36eb823c5a203ec68b97eb0d599d56130bb53d82d"
+    },
+    "publishedCommit": "a9def8d6acc9066f1e5ea991f7607fffd83bc3af"
+  },
+  "p2poolv2": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateTemplate": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "degenPoolWeb": {
+    "baseCommit": "601682349495304b71a4e5ff8fcdb69797454d4f",
+    "fileSha256": {
+      "local-history.ts": "9b6fbb98b079da835ba3fde8027ab4f16ccc95ed8075141589829ed5a3659c25",
+      "local-run.ts": "8e220e7ce0be10adb3246eaae94fc5031df3f4494afb5293b3a54efa2799a55c",
+      "local-pool.ts": "c2577a13abf5e703d2cab7aa75d2fd26a2f37e8e7c8f4f79ec69afc7fc24fdf3",
+      "local-proof.ts": "03603ce73f100d0adf4c4f80b96fb4b781ce636f92a4f61416c164bcac6347c1",
+      "package.json": "17c08996de34a2c31f3b0dd03642d806d5c5f68b97cc90d8b3a2863ba368f311",
+      "src/history.ts": "3bd6ab4db9d3553bd9bc57885579686fe505815325a4fd3df99a96505e66ecfb",
+      "src/history-panel.tsx": "bfa32c4f19113adbb41531606821d7e8d5a82d682d687b9185f1882f44415d5c",
+      "src/main.tsx": "52479cd1570391d6ef86d14f92738314d08358224bfd77c655a7b3c3b9f14b6b",
+      "src/regtest.ts": "431b2508f7aef61ec1cf00e5cfdd851c0b96cd387cdca474523a2aca991fc8fa",
+      "src/regtest-panels.tsx": "3efd1650c26226cb2302883d8c466f3345a586819aee069627734c0adee3f92a",
+      "src/regtest.css": "787c564c0c4344b23bcc9e89e9d24404105ae20d097cad38f19469a9e5e271cb"
+    },
+    "publishedCommit": "c34851da57c0202b4e1d5801183d31dba693d5ce"
+  },
+  "qualification": "File hashes describe the local result. The live run started before the fitted view and archive refinements. The collector reopened with the updated sampling policy. Verified the final archive against the saved readings.",
+  "strictRun": {
+    "workerCount": 1,
+    "lowSharesRejected": 1,
+    "confirmedBlockHeights": [
+      133,
+      134
+    ],
+    "acceptedCounts": [
+      0,
+      1,
+      2
+    ],
+    "startupMHs": 38.95,
+    "priorImportedObservations": 124,
+    "newObservations": 165,
+    "priorToStop": 163,
+    "postRestart": 2,
+    "lastCompleteFiveMinuteMHs": 14.27,
+    "unobservedIntervalMs": 542713,
+    "secondBlockWhileCollectorStopped": true,
+    "rateImmediatelyAfterRestart": null,
+    "verifiedArchiveWidths": [
+      1366,
+      390,
+      320
+    ],
+    "closedPool": true
+  },
+  "separateSyntheticReplay": {
+    "samples": 302401,
+    "intervalMs": 2000,
+    "databaseBytes": 18264064,
+    "ranges": [
+      "1H",
+      "6H",
+      "24H",
+      "7D"
+    ],
+    "pointsPerRange": 361,
+    "oneHourShares": 85
+  }
+}

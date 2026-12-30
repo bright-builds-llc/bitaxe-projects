@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Cross-repository work](../ORCHESTRATION.md)
 
+## Degen Pool persistent history
+
+**December 29–30 UTC · [Local collector restart passed](evidence/2026-12-30-hydrapool-history.json).** A separate Node collector stored only aggregate counters in SQLite. The same strict single-worker setup as the [first proof](#degen-pool-local-statistics) confirmed block 133. Chrome verified the 38.95 MH/s startup estimate. Ambient then displayed a complete five-minute estimate of 14.27 MH/s. The worker stayed connected and confirmed block 134 while the collector process was stopped. A new process reopened the same database. The web view retained the earlier measurements and restarted with two accepted shares and no rate across the 542.713-second gap.
+
+The [collector](https://github.com/bright-builds-llc/hydrapool/commit/a9def8d6acc9066f1e5ea991f7607fffd83bc3af) and [dashboard](https://github.com/bright-builds-llc/degen-pool-web/commit/c34851da57c0202b4e1d5801183d31dba693d5ce) revisions include the final archive refinements. The store included 124 observations from earlier private trials and 165 new ones. The saved viewer passed all four ranges in Overview and Ambient at 1,366, 390 and 320 pixels. A separate accelerated replay used 302,401 synthetic samples at two-second intervals and verified the one-hour trend and all four historical views after a database reopen. The rehearsal did not run for a week or publish test data to the public site.
+
 ## Degen Pool local statistics
 
 **December 29 UTC · [Private dashboard proof](hydrapool-dashboard-plan.md).** The local web build read an isolated Hydrapool instance backed by pruned Bitcoin Core 31.1 on macOS arm64. One CPU worker used a single ordinary Stratum connection, a 210-basis-point solo profile and fixed difficulty one. Scaling and the difficulty bypass were both off. No Gate, account, physical board, production pool or AWS service participated.
