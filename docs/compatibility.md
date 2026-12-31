@@ -32,6 +32,16 @@ The aggregate-only observer recorded 10,294 blocks at 19:14:53 UTC and 232,232 a
 
 The guest deadline was active for 2 January 2027 at 19:11:09 UTC. Guest shutdown was set to stop the instance. A future check must confirm the actual stop and disk retention. Full synchronization and private mainnet pool qualification remain unverified. A 5,761-row offline fixture passed the daily comparison and the previous real regtest hour was rejected as a mainnet input.
 
+On 31 December, unattended package maintenance restarted Core. The process reloaded its offline default and the original relative shutdown timer shifted. We restored the original 2 January cutoff using a UTC calendar timer and re-enabled outbound networking on the already running process. Validation advanced from 812,609 to 812,811 with ten outbound peers. The [launcher](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/828c57d8ef88e7e3ecd05d83226337030fc3d0ba/scripts/pool-stats/sync/guest) now verifies a fixed deadline before startup.
+
+## Ordinary production source checks
+
+**30 December 2026 UTC · [Qualification evidence and revisions](evidence/2026-12-30-source-qualification.json).** Two clean, networkless Linux regtests used the pinned Hydrapool and Core binaries in the [source qualification workflow](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/828c57d8ef88e7e3ecd05d83226337030fc3d0ba/scripts/pool-stats/qualification). The first checked ownership of the four required loopback listeners and the test template's additional peer port. The closed layout disabled that peer listener. Each run observed two consecutive fresh exports, verified difficulty assignments of 512, 4,096 and 8,192, and rejected three low shares with no credited work. The checks refused an unexpected direct client and the extra staging-style listener pair. They passed again after removal of those controls. No Gate service ran.
+
+The solo profile cannot rely on Hydrapool's share-chain wait to establish Bitcoin Core readiness. The isolated startup with that wait enabled timed out. A separate read-only check of the AWS node correctly withheld readiness during initial download. The node-only window also had legacy staging listeners and no local hash-block notification. Confirm an independently sourced tip and a dedicated topology before activating any private candidate. No real mainnet pool, approved payout configuration, production traffic or full-day qualification was tested.
+
+The observer missed one five-minute sample during a Core RPC timeout. Core did not restart. The updated probe retries a failed read once and the forecast flags gaps in recent history. Both five-minute sampling and the original stop timer remained active after the change.
+
 ## Hosted ordinary pool and authenticated CloudFront
 
 **December 30 UTC · [Private AWS measurements and revisions](evidence/2026-12-30-hosted-ordinary.json).** One disposable Ohio host ran Bitcoin Core 31.1, the pinned Hydrapool build, a strict CPU worker and the SQLite collector. There were no inbound security group rules. The pool ran in a separate network namespace with only loopback. It received no Gate traffic or AWS credentials. The publisher outside the namespace uploaded one allowlisted JSON object containing the live series and four histories. Production stayed synthetic.

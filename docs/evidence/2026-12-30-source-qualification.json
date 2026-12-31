@@ -1,0 +1,94 @@
+{
+  "dateUTC": "2026-12-30",
+  "infrastructureBase": "e579fa1ce6403738c25b607da58192c7305d5973",
+  "coordinationBase": "d6c624bf8c613c56b7b2d64da9e9b7e11e2d211f",
+  "hydrapoolCommit": "4e83500b3183c152a36261df066cd82e71659b14",
+  "p2poolv2Commit": "409540ddb425902b12fa1a26ca05e6528d242f60",
+  "gateTemplateCommit": "0ccc9435b5c32087cb9e8132b69393312d2a45da",
+  "boards": [],
+  "runtime": "local arm64 Linux container with no external network",
+  "poolSha256": "c95e39b709233223c6984ac16a2a3581f9d2b9c6df97fe6211456163b16ce092",
+  "coreArchiveSha256": "dcf1873f2208ba4f962f3398d47e154c39c0084be8f4553e05c940d0ace3d004",
+  "bitcoinCore": "31.1",
+  "rust": "1.91.1",
+  "node": "24.13.0",
+  "feeBasisPoints": 210,
+  "ignoreDifficulty": false,
+  "scaledDifficulty": false,
+  "templateWithLoopbackPeer": {
+    "network": "regtest",
+    "assigned": [
+      512,
+      4096,
+      8192
+    ],
+    "rejected": 3,
+    "credited": 0,
+    "privateListeners": 5,
+    "extraListenersRejected": true,
+    "unexpectedClientRejected": true,
+    "cleanRecheck": true,
+    "consecutiveExports": 2
+  },
+  "closedSolo": {
+    "network": "regtest",
+    "assigned": [
+      512,
+      4096,
+      8192
+    ],
+    "rejected": 3,
+    "credited": 0,
+    "privateListeners": 4,
+    "extraListenersRejected": true,
+    "unexpectedClientRejected": true,
+    "cleanRecheck": true,
+    "consecutiveExports": 2
+  },
+  "mainnetReadiness": {
+    "nodePrerequisitesMet": false,
+    "reasons": [
+      "initial-download",
+      "headers-ahead-or-invalid",
+      "tip-age",
+      "legacy-listeners",
+      "block-notifications",
+      "independent-tip"
+    ]
+  },
+  "limits": "Private Linux regtest with temporary wallet and no authorized mainnet candidates. The Gate control checks listeners and connections, not a running Gate service. No successful mainnet source inspection, mainnet mining or day of live comparison.",
+  "corrections": [
+    "The original four-socket check rejected the explicit private peer port. The regtest-only check now verifies its configured port and owner. The closed profile removes it.",
+    "An isolated share-chain wait trial timed out before the Stratum listener became available. Bitcoin node readiness is checked independently.",
+    "One five-minute node reading failed with an RPC timeout. Core had zero restarts. Subsequent reads continued. The probe now retries a failed read once."
+  ],
+  "sourceSha256": {
+    "scripts/pool-stats/qualification/Dockerfile": "4b2bda96a4dae51af54fcce1f86d52e2096b3b7d1f16446e6a084bf2575d3dcb",
+    "scripts/pool-stats/qualification/README.md": "3594d5971c8279fed85c171019883a8463910be22b78b50e98490bfe91f76f4f",
+    "scripts/pool-stats/qualification/build": "fa7474b53eb5cc6c33350db294fa7d36fcb97e09c58cafb629edc2a349e2ce09",
+    "scripts/pool-stats/qualification/core-readiness": "4f714568d0028e915ba544662fe97de8bead22a3f2f6d1b2019e831296b12dba",
+    "scripts/pool-stats/qualification/exercise.py": "3ed91804494cb541db96e34fec7c293c7598407d9e56313939da5c4e1d6e5a0c",
+    "scripts/pool-stats/qualification/inspect_source.py": "0df8b8412417b8200ce0e2cfd289b589b47725ef55b14fd4bb4ed433ea0f85ad",
+    "scripts/pool-stats/qualification/launch-fixture": "36487111a65e2b614f115a047643bc7f3b1c67541302f4ab204a62d9ef59ec62",
+    "scripts/pool-stats/qualification/local-core": "cbfc1b894cf38476d9173c9786884b48c825e4068b005cbf9cc9c9983854fbba",
+    "scripts/pool-stats/qualification/policy.py": "b7d1370a8a94120b73a13e0ff3866c53bbc8849151e27fb2752ede8378d28b9d",
+    "scripts/pool-stats/qualification/readiness.mjs": "7b52353a1a6a0891a49305582de8db8c902851a3529f2e87408d5c4a9b54b289",
+    "scripts/pool-stats/qualification/readiness.test.mjs": "a3e48404b2a124363964bf5e99789ac8f552c91762abb814ca3e2edca058c462",
+    "scripts/pool-stats/qualification/rehearse": "c4fed6b46bfc39504336d2a4f34ba28e31409b431c6977a16582b487ca34a28c",
+    "scripts/pool-stats/qualification/runtime.py": "49b0c03d857453895eee2c6d21deea20ec7d4d810be4a145b2e0319ec5139b9b",
+    "scripts/pool-stats/qualification/session": "ac79808be412ae035e97ba526c384158e56feccb155c20597fb52b989cfe38ac",
+    "scripts/pool-stats/qualification/test_policy.py": "b599a85af8a372405e644f54965abdc1407139a0308dbe5b76da421ad9940272",
+    "scripts/pool-stats/sync-eta.mjs": "07d9aa0d1a798a0b1b1953ddff2d812e65344e0556bc25044697301907948bb6",
+    "scripts/pool-stats/sync-eta.test.mjs": "3cbafefa00c24657e650a13d320199407dd5d895f3848533a00cbee3967b7f1f",
+    "scripts/pool-stats/sync/estimate": "f2292494b33ad9369b0299c0c1f9b2f8a84fb4399c1bb731361297b6a891f553",
+    "scripts/pool-stats/sync/probe-test": "b0c9c62e51bd6607b928565232ba73256d4c88b539908cd99d5bc8b886b12aa8",
+    ".github/workflows/rehearsal.yml": "d9734baedb5afbc03807ca99214b15e73bd1aba23f136da226fc2f4f4e3820a3",
+    "scripts/pool-stats/README.md": "190709cf93555d8a9b87e096e0354b4c61fbc0750c88121269300e5e07fa5a98",
+    "scripts/pool-stats/sync.mjs": "28dc56d0af43837b401ae103c9272f3242d989665825d5e50103dc22f79ec0ff",
+    "scripts/pool-stats/sync/README.md": "fc3b0945791ad2754cd7fc93d16583539f3e7e3a96125ea28f84458118974d55",
+    "scripts/pool-stats/sync/monitor": "be0d8ced9164ea69799121ac399c0d7a050978e961e0f3bdf818b193495c5e5d",
+    "scripts/pool-stats/sync/probe": "a0dd252f9d0a00bc1040d8cb0a516b42cbd981289d44fd924c6bf657b631b24e"
+  },
+  "publishedInfrastructureCommit": "828c57d8ef88e7e3ecd05d83226337030fc3d0ba",
+  "publicationNote": "The original file hashes describe the qualification run. The later publication also includes the December 31 UTC deadline fix, its test, and corresponding CI and sync runbook updates."
+}
