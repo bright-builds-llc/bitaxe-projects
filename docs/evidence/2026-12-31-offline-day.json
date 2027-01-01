@@ -1,0 +1,97 @@
+{
+  "fixture": true,
+  "scope": "Offline only. Synthetic counters and simulated clocks. HTTP on loopback using a disposable viewer key. Chrome used intercepted responses with an explicit fixture banner. No AWS deployment or live mainnet source.",
+  "dateUTC": "2026-12-31",
+  "boards": [],
+  "infrastructureBase": "828c57d8ef88e7e3ecd05d83226337030fc3d0ba",
+  "webBase": "2c9f7ecb1139e5833592cd40ddf858aff6a9204b",
+  "publishedRevisions": {
+    "infrastructure": "4f1e592bc21df8b4519cae4f4da512329c36bcda",
+    "web": "4d4802ee78ca1dc3b216b602c37380269489a4bf"
+  },
+  "collectorCommit": "4e83500b3183c152a36261df066cd82e71659b14",
+  "simulatedDurationMs": 86430002,
+  "observations": 5763,
+  "matchedBundleHashes": 5763,
+  "acceptedDelta": "2058",
+  "assignedWorkDelta": "8780800",
+  "databaseReopenAfter": 2880,
+  "liveComparatorRefusedFixture": true,
+  "deniedRequests": [
+    "unsigned",
+    "expired",
+    "invalid"
+  ],
+  "browserWidths": [
+    1366,
+    390
+  ],
+  "ranges": [
+    "1H",
+    "6H",
+    "24H",
+    "7D"
+  ],
+  "browserChecks": [
+    "Overview",
+    "Ambient",
+    "Activity",
+    "minute CSV",
+    "sample CSV",
+    "403",
+    "stale",
+    "regtest",
+    "mixed generation",
+    "recovery"
+  ],
+  "privateBuildCombinations": 2,
+  "isolatedBuildCombinations": 10,
+  "fixtureSha256": {
+    "bundle.json": "717aabc5225a58326d01236f191e3d1b25d5fc624f9f51fe8736f9943cc25b9c",
+    "edge.json": "244b655c41df37d67c1b61f8870c8d68d36c9c16e1431b5bbe0f9557ad175f38",
+    "host.json": "2861aa0c50c301ecd1355f7de163e98ce0189eb5b53284e453970e30eb024be5",
+    "summary.json": "eb955c786a7bfa338b9eb37ea1886bfed4a10fa571d1f2924f8aa55df8dd7b01"
+  },
+  "infrastructureSha256": {
+    "scripts/pool-stats/compare-day.mjs": "ce53a6228fc83154bdb2efb7085197efce35492898df285160df2711fd2a5ab0",
+    "scripts/pool-stats/compare-day.test.mjs": "2d084d8cd1a33ace67dafbf62e2cb1727a771ae89a8cfa87e7bd2ab282407cf9",
+    "scripts/pool-stats/stream.mjs": "b07dfd260dd00540d6106ced96319f42dff05ef86f6fba839678237999721b99",
+    "scripts/pool-stats/hour.mjs": "04e977b799f5cc955adc2e99a588e6a323c4463fd6335caaea0a949ff90dc97f",
+    "scripts/pool-stats/hosted/viewer.mjs": "93b806c0ca13a8a4750b5b9f02eaf9990128b12dda538f7d8dc9ebb273dcd7de",
+    "scripts/pool-stats/day/README.md": "e9d8761deddb89d21e0b5cf097d0bbb5e96891befb8c4f3cd9a45e5832202572",
+    "scripts/pool-stats/day/loopback.mjs": "a25b0e575f572851861831947adfdb9d64d8fe06d0d93db5338a24e765d950a1",
+    "scripts/pool-stats/day/offline.mjs": "60eb7a70f8c1801042025f74610883b622b64b7d8a2e10562cb0e149d936677c",
+    "scripts/pool-stats/day/record.mjs": "ae9db6e5d8bbbbbb10a7d4300000b1c26bda86293dfed82fc1c5fa97f76ce499",
+    "scripts/pool-stats/day/record.test.mjs": "d12f2b0c7c6511ccdfd8ecb79d7743322e154c19565b0e1d141229cf4606cd7b",
+    "scripts/pool-stats/day/rehearse": "5d1cc031d15e9b37568ff11725cc4d4a38ba8382bde38050f8671ca60aab7cc6",
+    "scripts/pool-stats/day/capture.mjs": "3d24c70e67bd2967942c2f6fcb77f276edf5cfe9ddfe808855b7650e19878446",
+    "scripts/pool-stats/day/capture.test.mjs": "654b286da2a08641d2d838dd3781e984e43fa3f24ab4f9df87aee22cafc9e46e",
+    "scripts/pool-stats/day/independent.mjs": "aa285cc017ab428ce797ae778e27322aed279f3cbc6fb032c710ff093a10ed2a",
+    "scripts/pool-stats/day/pin.mjs": "a3bb078fbba53e21b22ad1aa20cc25e91ece219392c68c81d096d31a72760aee"
+  },
+  "dashboardSha256": {
+    "mainnet-fixture-proof.ts": "a9ad5d2f8266a1d9f4b828a9c7526782af2b8522ffe04f4c9f8fbd014d0deec4",
+    "ORDINARY.md": "d47ab2415fad7c622924590904525f7708db3dc76bfe897b51ab78a95ad195ff",
+    "edge-proof.test.ts": "88bcec7dce695913a07ec3406fcf4af6de5996011cea784fc4344b677b78115b",
+    "edge-proof.ts": "cd7c1248e92282cb94602c61a78b7ce42aa8669bc4b7d68061dc8b4dd1439f69",
+    "edge-recovery.ts": "291858a3b2741d657be34a6ab6f136252f71d240b60899b65f983b826d2bdb1c",
+    "src/edge.test.ts": "03f0bf37b0ee060a519472c8f63bb9b2bdf2008bf0277027c25de60447ef04ab",
+    "src/edge.ts": "bc5a5c5fb9cd7e98e8ac602e51ed1f283f50473be94894dade39966a078ea695",
+    "src/regtest.ts": "c64e18b5fc7f6cd7acfa9645033bc8159535dc82fa17ba35c41d345877f5d305"
+  },
+  "sealedJournalChecks": {
+    "sourceRows": 5763,
+    "edgeReceipts": 5763,
+    "bothMatchAppendLogs": true,
+    "ownerOnly": true
+  },
+  "separatePollingControl": {
+    "fixture": true,
+    "sourcePolls": 63,
+    "viewerPolls": 61,
+    "unique": 5,
+    "sourceSpanMs": 60000,
+    "firstReadLagMs": 2318,
+    "partialOnly": true
+  }
+}

@@ -30,9 +30,46 @@ Both temporary stacks were deleted. Anonymous requests returned 403, both pilot 
 
 The aggregate-only observer recorded 10,294 blocks at 19:14:53 UTC and 232,232 at 19:19:58 UTC. The second reading came from the five-minute systemd timer, with nine outbound peers, 982,343 headers and initial download still active. Both records stayed on the encrypted disk. Verification progress cannot be estimated from block counts alone.
 
-The guest deadline was active for 2 January 2027 at 19:11:09 UTC. Guest shutdown was set to stop the instance. A future check must confirm the actual stop and disk retention. Full synchronization and private mainnet pool qualification remain unverified. A 5,761-row offline fixture passed the daily comparison and the previous real regtest hour was rejected as a mainnet input.
+The guest deadline was active for 2 January 2027 at 19:11:09 UTC. Guest shutdown was set to stop the instance. [Completion and disk retention](#mainnet-sync-completion) were later verified. Private mainnet pool qualification is still pending. A 5,761-row offline fixture passed the daily comparison and the previous real regtest hour was rejected as a mainnet input.
 
 On 31 December, unattended package maintenance restarted Core. The process reloaded its offline default and the original relative shutdown timer shifted. We restored the original 2 January cutoff using a UTC calendar timer and re-enabled outbound networking on the already running process. Validation advanced from 812,609 to 812,811 with ten outbound peers. The [launcher](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/828c57d8ef88e7e3ecd05d83226337030fc3d0ba/scripts/pool-stats/sync/guest) now verifies a fixed deadline before startup.
+
+The [automatic recovery check](evidence/2026-12-31-automatic-sync-resume.json) then restarted only the private Core service. The first RPC probe arrived before Core was ready. A later read confirmed networking was off at block 813,289. A transient timer verified the new invocation and restored outbound networking. By 06:34:08 UTC the node had ten outbound peers, zero inbound peers and 813,383 validated blocks. The journal showed one automatic recovery across multiple checks. The cutoff remained 2 January at 19:11:09 UTC. This covers service restarts within the active boot only.
+
+## Temporary sync acceleration
+
+**31 December 2026 UTC · [Performance evidence](evidence/2026-12-31-sync-performance.json).** After a clean shutdown, the same EC2 instance restarted on r7i.xlarge with its original encrypted gp3 root and an 8,192 MiB Core cache. Public staging DNS, inbound rules and mining settings remained unchanged. The original stop was verified at 2 January 2027, 19:11:09 UTC. The new boot has a separate observation series, recovery timer and early completion check.
+
+| Measurement                             |   m7i.large |  r7i.xlarge |
+| --------------------------------------- | ----------: | ----------: |
+| Core database cache                     |       1 GiB |       8 GiB |
+| Verification percentage points per hour |        2.28 |        8.40 |
+| Blocks validated per hour               |       9,466 |      40,566 |
+| Mean EBS reads                          | 66.92 MiB/s |  3.46 MiB/s |
+| Mean EBS writes                         | 11.87 MiB/s | 49.36 MiB/s |
+| Network traffic in                      |  4.55 MiB/s | 19.89 MiB/s |
+
+Core's observed verification rate increased 3.68 times across successive chain segments. The baseline covered 32 minutes 44 seconds and the new window covered 30 minutes 23 seconds. One RPC timeout left a ten-minute gap between samples. The rate includes that elapsed time. The EBS and network figures use two full 30-minute CloudWatch windows. The changes to CPU, memory and cache occurred together, and different blocks require different amounts of work.
+
+The host is configured to stop after two healthy tip checks about five minutes apart. The first observed incomplete checks correctly left it running. A temporary AWS event rule and restricted function are configured to restore m7i.large after a matching guest shutdown, without starting it. Permission dry run, event matching and offline tests passed. The separate [completion check](#mainnet-sync-completion) verified the final result.
+
+## Mainnet sync completion
+
+**31 December 2026 UTC · [Completion evidence](evidence/2026-12-31-sync-complete.json).** Bitcoin Core passed its two tip checks at 12:48:36 and 12:53:37 UTC. The recorded final observation showed 982,460 validated blocks and matching headers, verification progress of 1.0, ten outbound peers and 127.1 GiB free. The checks were 301 seconds apart. The second check was 17 hours 42 minutes after the original start, about 54 hours ahead of the scheduled stop.
+
+The EC2 state showed an operating-system shutdown. CloudTrail confirmed that the temporary automation restored the stopped instance to m7i.large at 12:54:19 UTC. Read-only checks matched the original 200 GiB encrypted gp3 volume to the same host. CloudFormation reported deletion of the return rule, function, invocation permission and role. The node is parked. The final sanitized record excludes the block hash. Compare a fresh tip with an independent reference at the next authorized boot.
+
+## Offline ordinary day
+
+The published [day recorders](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/4f1e592bc21df8b4519cae4f4da512329c36bcda/scripts/pool-stats/day) and [dashboard](https://github.com/bright-builds-llc/degen-pool-web/blob/4d4802ee78ca1dc3b216b602c37380269489a4bf/ORDINARY.md) match the file hashes in the offline evidence. The earlier recovery and acceleration records retain the hashes from their individual trials. The infrastructure release includes subsequent changes to the launcher, documentation and CI.
+
+**31 December 2026 UTC · [Offline evidence and source hashes](evidence/2026-12-31-offline-day.json).** A simulated day exercised the pinned export reader, SQLite store and one signed loopback read per generation. Across 5,763 observations, the independent reader matched every host digest and all six source fields. Recalculated five-minute and hourly estimates and share counts agreed. The database was closed and reopened halfway through. The fixture credited 2,058 synthetic shares and 8,780,800 assigned units. Unauthenticated, expired and invalid requests failed.
+
+The final 241-sample view passed Chrome at 1,366 and 390 pixels with a visible fixture label. Checks included both display modes, all four histories, Activity, both CSV groupings, stale data, lost access, wrong-network refusal and recovery. The live comparison command rejected the marked fixture. Only the two intended private builds included the bundle endpoint across 12 build combinations.
+
+Both private day journals matched their append logs. A separate real-time control used two independent polling loops and synthetic source data. The viewer started 2.3 seconds later. Both sides observed the same five updates over one minute. Cancellation preserved owner-only partial logs and produced no completed journals.
+
+No cloud service was started and no data was published. Elapsed source time and request delays for the day were simulated. This run does not establish live routing, deployed authentication, uptime, throughput or mainnet readiness.
 
 ## Ordinary production source checks
 

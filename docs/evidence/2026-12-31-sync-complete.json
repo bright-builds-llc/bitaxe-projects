@@ -1,0 +1,30 @@
+{
+  "scope": "Private pruned Bitcoin Core 31.1 only. No pool, wallet, mining admission or public feed.",
+  "startedUtc": "2026-12-30T19:11:09Z",
+  "firstTipCheckUtc": "2026-12-31T12:48:36Z",
+  "secondTipCheckUtc": "2026-12-31T12:53:37Z",
+  "elapsedSeconds": 63748,
+  "originalCutoffUtc": "2027-01-02T19:11:09Z",
+  "secondsBeforeCutoff": 195452,
+  "verifiedHeight": 982460,
+  "headers": 982460,
+  "verificationProgress": 1,
+  "outbound": 10,
+  "freeMiB": 130134,
+  "checksApartSeconds": 301,
+  "guestShutdown": true,
+  "parkedType": "m7i.large",
+  "automatedReturnUtc": "2026-12-31T12:54:19Z",
+  "sameEncryptedRootGiB": 200,
+  "inboundRules": 0,
+  "mainnetDnsRecord": false,
+  "returnStackDeleted": true,
+  "returnResourcesDeleted": [
+    "event rule",
+    "function",
+    "invoke permission",
+    "role"
+  ],
+  "independentHashVerified": false,
+  "limits": "The final aggregate marker proves two local checks reached a matching tip. It does not contain a block hash. Verify a fresh independent tip on a future authorized run."
+}

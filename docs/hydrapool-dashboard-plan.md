@@ -1,6 +1,6 @@
 # Connecting Degen Pool to Hydrapool
 
-Private mainnet node sync started · 30 December 2026 · [Roadmap](../ROADMAP.md#p1-prove-independent-solo-mining) · [Dashboard](https://degenpool.us/)
+Private mainnet node synchronized and parked · 31 December 2026 · [Roadmap](../ROADMAP.md#p1-prove-independent-solo-mining) · [Dashboard](https://degenpool.us/)
 
 **First milestone.** Run a private copy of Overview and Ambient against one isolated Hydrapool process. Submit known work, see it on the chart, then stop the statistics publisher and prove that ordinary mining continues. Keep the public site labeled synthetic until a verified mainnet source exists.
 
@@ -26,9 +26,20 @@ The [ordinary Activity build](https://github.com/bright-builds-llc/degen-pool-we
 
 ## Private node synchronization
 
-The [72-hour node window](compatibility.md#private-mainnet-node-sync) began on 30 December 2026. Bitcoin Core is the only mainnet component activated for this test. The scheduled stop is 2 January 2027 at 19:11:09 UTC, whether or not initial download has finished. The [monitoring runbook](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/e579fa1ce6403738c25b607da58192c7305d5973/scripts/pool-stats/sync#progress-during-an-approved-window) explains how to read the five-minute samples. Check the actual host state after the deadline. Do not assume completion, extend the window or enable Hydrapool automatically.
+The [private node window](compatibility.md#private-mainnet-node-sync) began on 30 December 2026. Core [finished initial download and parked](compatibility.md#mainnet-sync-completion) on 31 December. The two tip checks matched height 982,460. The original encrypted disk remained attached and the machine returned to m7i.large while stopped. The original 72-hour authorization ended early. No monitoring heartbeat or active pool remains.
 
-Before moving to private pool qualification, verify completed initial download, an independently checked chain tip, sufficient remaining disk space and the approved reward destinations. Establish dedicated ordinary routing separately from Gate traffic. Capture a full day of private source and authenticated viewer observations. The [daily comparison tests](https://github.com/bright-builds-llc/bitaxe-infrastructure/blob/e579fa1ce6403738c25b607da58192c7305d5973/scripts/pool-stats/README.md#compare-a-private-day-before-public-cutover) use a fixture and cannot qualify a live feed. Public statistics and mining admission still require separate launch decisions.
+Keep the node stopped until a separate window is authorized. At the next boot it must catch up to the current chain, then verify a fresh block hash against an independent source. The completion marker contains no hash. Review dedicated ordinary routing, available space and approved reward destinations before activating a private candidate. Capture a day of independent source and authenticated viewer observations. Public statistics and mining admission require separate launch decisions.
+
+## Payout review before a private mainnet window
+
+Approval is pending. Keep all destination values and the signed review outside the repositories.
+
+1. Confirm a version of the [solo reward policy](../README.md#solo-reward-policy). The current candidate pays the service 210 basis points of subsidy plus transaction fees, rounded down to whole satoshis. The miner gets the remainder. Keep terms fixed for each session.
+1. Name the controller of each destination. Verify two distinct mainnet receive addresses on the controlling wallet. Set `fee_address` to the service destination and use the other address for both `bootstrap_address` and `solo_address`. Keep keys off the host. Check the decoded output scripts are distinct.
+1. Record the approver, date and policy version privately alongside the [reviewed configuration and executable hashes, paths and difficulty bounds](https://github.com/bright-builds-llc/bitaxe-infrastructure/tree/4f1e592bc21df8b4519cae4f4da512329c36bcda/scripts/pool-stats/qualification). Review any change before reuse. The profile check alone cannot establish control of a wallet.
+1. During a separately authorized private window, inspect a job for a controlled test miner before allowing hashing. The [prepared template](https://github.com/bright-builds-llc/p2poolv2/blob/409540ddb425902b12fa1a26ca05e6528d242f60/p2poolv2_lib/src/stratum/work/notify.rs#L46-L51) uses the bootstrap address. The [session job](https://github.com/bright-builds-llc/p2poolv2/blob/409540ddb425902b12fa1a26ca05e6528d242f60/p2poolv2_lib/src/stratum/server.rs#L580-L627) requires a miner address. Independently decode the coinbase and verify both destinations and exact amounts. Stop on a missing miner address, any unexpected spendable output or any discrepancy.
+
+Payout review does not authorize starting AWS, admitting miners or publishing statistics.
 
 ## Proposed public flow
 
@@ -62,8 +73,9 @@ Use the pool start time and counter continuity to detect restarts. [Some totals 
 - [x] **Private AWS delivery rehearsal.** [Two Ohio runs](compatibility.md#private-aws-pool-statistics) covered recorded and fresh local regtest inputs, access separation, denied publication during mining, checkpoint recovery, browser verification and accelerated seven-day replay.
 - [x] **Automated suspension and one-hour delivery.** [Two fresh private stacks](compatibility.md#automated-suspension-and-continuous-delivery) verified recovery after 48 denied writes and a separate uninterrupted hour with all 241 live observations from a local regtest source.
 - [x] **Hosted endurance and delivery.** [Dedicated ordinary regtest on AWS](compatibility.md#hosted-ordinary-pool-and-authenticated-cloudfront) verified 243 consecutive signed updates, a real publication denial and collector restart, and full retention at the proposed aggregate cadence. Production traffic and mainnet remain unqualified.
-- [ ] **Mainnet node synchronization.** [Private sync started](#private-node-synchronization). Verify the chain tip, completed initial download, scheduled stop and disk retention.
+- [x] **Mainnet node synchronization.** [Verified initial download, guest shutdown, encrypted disk retention and automatic return](compatibility.md#mainnet-sync-completion).
 - [x] **Source checks on isolated regtest.** [Two private Linux runs](compatibility.md#ordinary-production-source-checks) tested effective settings, listener ownership, fresh state and refusal of unexpected routes.
+- [x] **Offline day rehearsal.** [Synthetic journals and a private client build](compatibility.md#offline-ordinary-day) passed a full simulated day through the pinned collector, signed loopback delivery and browser checks. The live verifier refuses this fixture.
 - [ ] **Production source qualification.** Verify the completed Bitcoin chain against an independent tip. Provide a dedicated environment free of staging listeners, enable private block notifications there and verify approved payout settings. Repeat the source checks on the intended deployment. Confirm cadence, retention, failure handling and load before public use.
 - [ ] **Public cutover · separate launch decision.** Provision a continuously operating ordinary mainnet pool with a synchronized Bitcoin Core node, approved reward policy and operator monitoring. Compare private snapshots with source counters through a full day, then enable public reads. Keep mining admission a separate decision. If publication fails, disable the feed and show an explicit unavailable state. Exercise the rollback without touching Stratum.
 

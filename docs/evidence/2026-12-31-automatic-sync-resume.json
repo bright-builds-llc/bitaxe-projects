@@ -1,0 +1,54 @@
+{
+  "dateUtc": "2026-12-31",
+  "chain": "main",
+  "bitcoinCore": "31.1",
+  "infrastructureBase": "828c57d8ef88e7e3ecd05d83226337030fc3d0ba",
+  "boards": [],
+  "scope": "One controlled restart of the running private Bitcoin Core service. No instance reboot, wallet, miner, Hydrapool or public feed.",
+  "before": {
+    "utc": "06:32:47",
+    "blocks": 813283
+  },
+  "serviceStartUtc": "06:32:53",
+  "firstRpcProbe": "Not yet ready",
+  "beforeRecovery": {
+    "utc": "06:33:00",
+    "blocks": 813289,
+    "networkActive": false,
+    "peers": 0
+  },
+  "automaticResumeObserved": {
+    "utc": "06:33:21",
+    "blocks": 813301,
+    "outbound": 2,
+    "inbound": 0,
+    "networkActive": true
+  },
+  "followUp": {
+    "utc": "06:34:08",
+    "blocks": 813383,
+    "outbound": 10,
+    "inbound": 0,
+    "networkActive": true,
+    "sameInvocation": true,
+    "automaticResumes": 1,
+    "observerActive": true,
+    "rpcLoopbackOnly": true,
+    "initialDownload": true
+  },
+  "scheduledStopUtc": "2027-01-02T19:11:09Z",
+  "timerSeconds": 30,
+  "limitations": "Tests service restarts within this boot only. The scheduled shutdown and completion of initial download remain unverified.",
+  "sha256": {
+    ".github/workflows/rehearsal.yml": "726347056a56ff9cb3cbdfa343527c38a6cad4c0f42efea9288274ed866a343d",
+    "scripts/pool-stats/sync-cli.test.mjs": "bac907b9943f6e5acb7a8044ad1fecad8d1d4aa277bb1308ee8068f492bfea66",
+    "scripts/pool-stats/sync.mjs": "555a1d770767b0707cd6edfad91703a10657d952432304bda72c511d4d68ec92",
+    "scripts/pool-stats/sync.test.mjs": "0a001d0f5237866c726235da188c27837717bfb595bcefede4b1cfaa6a74ac08",
+    "scripts/pool-stats/sync/README.md": "30c5fdf08fbe3fe196bc4667022e508d3faf44086f4964914f2f101771c43bcc",
+    "scripts/pool-stats/sync/guest": "32f414b9b558b66d8842b34c134622d58789c071107361d80c293b6b14cab83a",
+    "scripts/pool-stats/sync/mock-aws.mjs": "8ec75d34f967a8fdc335ad45decad28d173abbd2848f0a1cd2a4379bf938b50a",
+    "scripts/pool-stats/sync/protect": "8d85fa097e921ca129ec58f4a0ef2c50432c30d16078ab2cd96ee59e2b7f80ca",
+    "scripts/pool-stats/sync/resume": "d4b99ae2a5072d5a2656c27b7a207adb747bd79f99b1734cdf549f8bdd931e27",
+    "scripts/pool-stats/sync/resume-test": "3761591bd9470e37bcd515d50f5c6a65b1ec179d570dd7eadf22a07f2b994055"
+  }
+}
