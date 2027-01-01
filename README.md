@@ -48,7 +48,9 @@ Plan for Bright Builds to cover early hosting costs. Revisit service economics w
 
 ### Solo reward policy
 
-For every block found under the initial policy, pay **97.9% to the miner and 2.1% to the service** directly in the coinbase transaction. Apply one split to the available block reward, including transaction fees. The same terms apply throughout the session. Never switch to a time window in which the service receives the whole block.
+**Degen Pool v1.** On 1 January 2027 the operator approved the reward split including transaction fees. The 2.1% fee is a nod to Bitcoin’s 21 million BTC supply limit. See the [fee decision and market comparison](docs/research/2027-01-01-degen-pool-fees.md). [Destination approval and deployment](docs/hydrapool-dashboard-plan.md#payout-review-before-a-private-mainnet-window) remain separate decisions.
+
+For every block found under this policy, pay **97.9% to the miner and 2.1% to the service** directly in the coinbase transaction. Apply one split to the available block reward, including transaction fees. The same terms apply throughout the session. Never switch to a time window in which the service receives the whole block.
 
 #### Proposed rules for the public pool and dedicated sessions
 
